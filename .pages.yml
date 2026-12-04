@@ -45,12 +45,25 @@ content:
         order: desc
     fields: *postFields
 
+  - name: reviews
+    label: "리뷰 (Reviews)"
+    type: file
+    path: src/_data/reviews.json
+    list: true
+    fields:
+      - { name: name, label: "이름 (예: 김**, Sarah K.)", type: string, required: true }
+      - { name: source, label: "출처 (Google / Naver / Kakao)", type: string }
+      - { name: tag, label: "안경 종류 (예: Progressive lenses / 누진다초점)", type: string }
+      - { name: text_ko, label: "리뷰 내용 (한국어)", type: text }
+      - { name: text_en, label: "Review text (English)", type: text }
+      - { name: image, label: "리뷰 캡처 이미지 (선택)", type: image }
+
   - name: settings
     label: "매장 정보 (Shop info)"
     type: file
     path: src/_data/site.json
     fields:
-      - { name: url, label: "Website address (e.g. https://www.uncommon-grandseoul.com)", type: string }
+      - { name: url, label: "Website address (e.g. https://www.uncommongranseoul.com)", type: string }
       - { name: name_en, label: "Shop name (EN)", type: string }
       - { name: name_ko, label: "매장명 (KO)", type: string }
       - { name: optician_en, label: "Optician name (EN)", type: string }
