@@ -21,24 +21,13 @@
   "subway_ko": "1호선 종각역 — 그랑서울 지하 연결",
   "hours": [
     {
-      "days_en": "Mon – Fri",
-      "days_ko": "월 – 금",
-      "time": "10:30 – 20:00"
-    },
-    {
-      "days_en": "Sat",
-      "days_ko": "토",
-      "time": "11:00 – 19:00"
-    },
-    {
-      "days_en": "Sun",
-      "days_ko": "일",
-      "time": "Closed / 휴무"
+      "days_en": "Mon – Sun",
+      "days_ko": "월 – 일",
+      "time": "10:00 – 20:00"
     }
   ],
   "opening_hours_schema": [
-    "Mo-Fr 10:30-20:00",
-    "Sa 11:00-19:00"
+    "Mon-Sun 10:00-20:00"
   ],
   "youtube_url": "https://youtube.com/channel/UCtzqfIeiE9JZ0b44c3Nmmgw?si=obEfju10oa-xAzim",
   "google_review_url": "https://g.page/r/Cfw0HbZV5ZpQEAI/review"
