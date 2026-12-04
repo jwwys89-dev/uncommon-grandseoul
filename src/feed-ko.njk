@@ -1,0 +1,22 @@
+---
+permalink: /ko/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>{{ site.name_ko }}</title>
+  <link>{{ "/ko/" | absUrl(site.url) }}</link>
+  <description>{{ i18n.ko.blog.lead }}</description>
+  <language>ko</language>
+  {%- for post in collections.posts_ko | limit(20) %}
+  <item>
+    <title>{{ post.data.title }}</title>
+    <link>{{ post.url | absUrl(site.url) }}</link>
+    <guid>{{ post.url | absUrl(site.url) }}</guid>
+    <pubDate>{{ post.date.toUTCString() }}</pubDate>
+    <description>{{ post.data.description }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

@@ -1,0 +1,46 @@
+{
+  "url": "https://www.example.com",
+  "name_en": "Uncommon Eyewear Grand Seoul",
+  "name_ko": "언커먼아이웨어 그랑서울점",
+  "optician_en": "Won Yong-seon",
+  "optician_ko": "원용선",
+  "years": "15",
+  "phone": "+82-2-0000-0000",
+  "whatsapp": "821000000000",
+  "email": "",
+  "booking_url": "",
+  "naver_booking_url": "",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Uncommon+Eyewear+Grand+Seoul",
+  "naver_map_url": "https://map.naver.com/p/search/%EC%96%B8%EC%BB%A4%EB%A8%BC%EC%95%84%EC%9D%B4%EC%9B%A8%EC%96%B4%20%EA%B7%B8%EB%9E%91%EC%84%9C%EC%9A%B8",
+  "address_en": "B1, Grand Seoul, 33 Jong-ro, Jongno-gu, Seoul",
+  "address_ko": "서울 종로구 종로 33 그랑서울 지하 1층",
+  "postal_code": "03159",
+  "latitude": 37.5709,
+  "longitude": 126.984,
+  "subway_en": "Jonggak Station (Line 1) — connected underground to Grand Seoul",
+  "subway_ko": "1호선 종각역 — 그랑서울 지하 연결",
+  "hours": [
+    {
+      "days_en": "Mon – Fri",
+      "days_ko": "월 – 금",
+      "time": "10:30 – 20:00"
+    },
+    {
+      "days_en": "Sat",
+      "days_ko": "토",
+      "time": "11:00 – 19:00"
+    },
+    {
+      "days_en": "Sun",
+      "days_ko": "일",
+      "time": "Closed / 휴무"
+    }
+  ],
+  "opening_hours_schema": [
+    "Mo-Fr 10:30-20:00",
+    "Sa 11:00-19:00"
+  ],
+  "youtube_url": "",
+  "instagram_url": "",
+  "google_review_url": ""
+}

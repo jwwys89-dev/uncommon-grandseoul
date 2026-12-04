@@ -1,0 +1,7 @@
+<article class="post-card">
+  {%- if post.data.image %}<a href="{{ post.url }}" class="post-thumb"><img src="{{ post.data.image }}" alt="{{ post.data.imageAlt or '' }}" loading="lazy"></a>{% endif %}
+  <p class="post-meta">{{ post.date | dateDisplay(lang) }}{% if post.data.category %} · {{ post.data.category }}{% endif %}</p>
+  <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+  <p>{{ post.data.description }}</p>
+  <a class="link-arrow" href="{{ post.url }}">{{ i18n[lang].blog.read }} →</a>
+</article>

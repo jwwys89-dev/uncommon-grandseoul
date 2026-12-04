@@ -1,0 +1,171 @@
+---
+layout: base.njk
+faqSchema: true
+altEn: /
+altKo: /ko/
+---
+{%- set t = i18n[lang] -%}
+{%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
+{%- if lang == "en" -%}
+  {%- set bookLink = waLink -%}
+{%- else -%}
+  {%- set bookLink = site.naver_booking_url or ("tel:" + site.phone) -%}
+{%- endif -%}
+{%- set posts = collections.posts_en if lang == "en" else collections.posts_ko -%}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ t.hero.eyebrow }}</p>
+      <h1>{{ t.hero.title }}</h1>
+      <p class="lead">{{ t.hero.lead }}</p>
+      <div class="hero-ctas">
+        <a class="btn" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.hero.cta }}</a>
+        <a class="btn btn-ghost" href="#process">{{ t.hero.cta2 }}</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      {%- if heroImage %}
+      <img src="{{ heroImage }}" alt="" loading="eager">
+      {%- else %}
+      <svg viewBox="0 0 400 260" class="glasses-art">
+        <circle cx="120" cy="140" r="72" />
+        <circle cx="280" cy="140" r="72" />
+        <path d="M192 132c10-14 26-14 16 0" />
+        <path d="M48 120 L12 96" />
+        <path d="M352 120 L388 96" />
+      </svg>
+      <p class="hero-motto">WE KNOW GLASSES</p>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="trust">
+      {%- for item in t.trust %}
+      <li><strong>{{ item.k }}</strong><span>{{ item.v }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{{ t.why.title }}</h2>
+    <div class="grid-3">
+      {%- for item in t.why.items %}
+      <article class="card">
+        <span class="num">0{{ loop.index }}</span>
+        <h3>{{ item.t }}</h3>
+        <p>{{ item.d }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <h2>{{ t.services.title }}</h2>
+    <p class="section-lead">{{ t.services.lead }}</p>
+    <div class="grid-3 services">
+      {%- for item in t.services.items %}
+      <article class="service">
+        <h3>{{ item.t }}</h3>
+        <p>{{ item.d }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="technology">
+  <div class="wrap tech-grid">
+    <div>
+      <h2>{{ t.tech.title }}</h2>
+      <p class="section-lead">{{ t.tech.lead }}</p>
+    </div>
+    <div class="tech-list">
+      {%- for item in t.tech.items %}
+      <article class="tech-item">
+        <h3>{{ item.t }}</h3>
+        <p>{{ item.d }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="process">
+  <div class="wrap">
+    <h2>{{ t.process.title }}</h2>
+    <ol class="steps">
+      {%- for s in t.process.steps %}
+      <li><span class="step-n">{{ loop.index }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>
+      {%- endfor %}
+    </ol>
+    <a class="btn btn-light" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.hero.cta }}</a>
+  </div>
+</section>
+
+{%- if posts.length %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ t.blog.latest }}</h2>
+      <a class="link-arrow" href="{{ t.blogUrl }}">{{ t.blog.all }} →</a>
+    </div>
+    <div class="grid-3">
+      {%- for post in posts | limit(3) %}
+      {%- include "post-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section-alt" id="faq">
+  <div class="wrap narrow">
+    <h2>{{ t.faq.title }}</h2>
+    <div class="faq">
+      {%- for f in t.faq.items %}
+      <details>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <h2>{{ t.visit.title }}</h2>
+      <p class="badge">{{ t.visit.note }}</p>
+      <dl class="info">
+        <dt>{{ t.visit.address }}</dt>
+        <dd>{{ site.address_en if lang == "en" else site.address_ko }}{% if lang == "en" %}<br><span class="muted">{{ site.address_ko }}</span>{% endif %}</dd>
+        <dt>{{ t.visit.subway }}</dt>
+        <dd>{{ site.subway_en if lang == "en" else site.subway_ko }}</dd>
+        <dt>{{ t.visit.hours }}</dt>
+        <dd>
+          <table class="hours">
+            {%- for h in site.hours %}
+            <tr><th>{{ h.days_en if lang == "en" else h.days_ko }}</th><td>{{ h.time }}</td></tr>
+            {%- endfor %}
+          </table>
+        </dd>
+        <dt>{{ t.visit.contact }}</dt>
+        <dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a> · <a href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp</a></dd>
+      </dl>
+      <div class="hero-ctas">
+        <a class="btn" href="{{ site.google_maps_url }}" target="_blank" rel="noopener">{{ t.visit.maps }}</a>
+        <a class="btn btn-ghost" href="{{ site.naver_map_url }}" target="_blank" rel="noopener">{{ t.visit.naver }}</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q={{ site.address_ko | urlencode }}&z=17&hl={{ lang }}&output=embed"></iframe>
+    </div>
+  </div>
+</section>

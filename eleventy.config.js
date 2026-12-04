@@ -1,0 +1,34 @@
+export default function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+  eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
+
+  // Blog collections, newest first. Drafts are hidden from the live site.
+  const live = (p) => !p.data.draft;
+  eleventyConfig.addCollection("posts_en", (api) =>
+    api.getFilteredByGlob("src/en/blog/*.md").filter(live).sort((a, b) => b.date - a.date));
+  eleventyConfig.addCollection("posts_ko", (api) =>
+    api.getFilteredByGlob("src/ko/blog/*.md").filter(live).sort((a, b) => b.date - a.date));
+  eleventyConfig.addCollection("all_posts", (api) =>
+    api.getFilteredByGlob("src/*/blog/*.md").filter(live));
+
+  eleventyConfig.addFilter("dateDisplay", (d, lang) =>
+    new Date(d).toLocaleDateString(lang === "ko" ? "ko-KR" : "en-GB",
+      { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" }));
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
+  eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
+  eleventyConfig.addFilter("absUrl", (path, base) => new URL(path, base).href);
+  eleventyConfig.addFilter("readingTime", (content) => {
+    const text = String(content || "").replace(/<[^>]+>/g, " ");
+    const words = text.split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
+  });
+
+  return {
+    dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+  };
+}
