@@ -20,7 +20,7 @@
 
 ## 2단계. 도메인 연결 (권장)
 
-1. 가비아·Cloudflare·Namecheap 등에서 도메인 구매 (예: `uncommon-grandseoul.com`)
+1. 가비아·Cloudflare·Namecheap 등에서 도메인 구매 (예: `uncommongranseoul.com`)
 2. GitHub 저장소 **Settings → Pages → Custom domain** 에 `www.도메인.com` 입력 → 저장 → **Enforce HTTPS** 체크
 3. 도메인 구매처 DNS 설정에 추가:
    - `CNAME` 레코드: `www` → `아이디.github.io`
@@ -33,7 +33,7 @@
 
 | 항목 | 해야 할 일 |
 |---|---|
-| Website address | 2단계에서 산 주소 (예: `https://www.uncommon-grandseoul.com`) — **구글 검색에 꼭 필요** |
+| Website address | 2단계에서 산 주소 (예: `https://www.uncommongranseoul.com`) — **구글 검색에 꼭 필요** |
 | 전화번호 | `+82-2-xxxx-xxxx` 형식 |
 | WhatsApp 번호 | 국가번호 포함 숫자만. 010-1234-5678 → `821012345678` |
 | 영업시간 | 실제 시간으로 수정 (구글용 영업시간도 함께) |

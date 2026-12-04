@@ -1,0 +1,44 @@
+{%- set biz = {
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "@id": site.url + "/#store",
+  "name": site.name_en,
+  "alternateName": site.name_ko,
+  "url": site.url + "/",
+  "telephone": site.phone,
+  "image": site.url + "/images/og-default.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "B1, Gran Seoul, 33 Jong-ro",
+    "addressLocality": "Jongno-gu, Seoul",
+    "postalCode": site.postal_code,
+    "addressCountry": "KR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": site.latitude, "longitude": site.longitude },
+  "openingHours": site.opening_hours_schema,
+  "knowsLanguage": ["en", "ko"],
+  "hasMap": site.google_maps_url
+} -%}
+<script type="application/ld+json">{{ biz | json | safe }}</script>
+{%- if ogType == "article" %}
+{%- set art = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": page.date | isoDate,
+  "dateModified": (updated or page.date) | isoDate,
+  "inLanguage": lang,
+  "mainEntityOfPage": page.url | absUrl(site.url),
+  "author": { "@type": "Person", "name": author, "jobTitle": "Licensed Optician" },
+  "publisher": { "@id": site.url + "/#store" }
+} -%}
+<script type="application/ld+json">{{ art | json | safe }}</script>
+{%- endif %}
+{%- if faqSchema %}
+{%- set faqItems = [] -%}
+{%- for f in i18n[lang].faq.items -%}
+  {%- set _x = faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }) -%}
+{%- endfor -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqItems } | json | safe }}</script>
+{%- endif %}
