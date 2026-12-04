@@ -1,0 +1,84 @@
+# Pages CMS configuration — https://app.pagescms.org
+# Lets you write blog posts and edit shop info from a web editor (no coding).
+media:
+  input: src/images
+  output: /images
+
+content:
+  - name: blog_en
+    label: "Blog (English)"
+    type: collection
+    path: src/en/blog
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields: &postFields
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: "Summary (shown in Google & post list, ~150 chars)", type: text, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: category, label: Category, type: string }
+      - { name: image, label: "Cover image", type: image }
+      - { name: imageAlt, label: "Cover image description (alt text)", type: string }
+      - { name: draft, label: "Draft (hide from site)", type: boolean, default: false }
+      - { name: body, label: Body, type: rich-text }
+
+  - name: blog_ko
+    label: "블로그 (한국어)"
+    type: collection
+    path: src/ko/blog
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields: *postFields
+
+  - name: settings
+    label: "매장 정보 (Shop info)"
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: url, label: "Website address (e.g. https://www.uncommon-grandseoul.com)", type: string }
+      - { name: name_en, label: "Shop name (EN)", type: string }
+      - { name: name_ko, label: "매장명 (KO)", type: string }
+      - { name: optician_en, label: "Optician name (EN)", type: string }
+      - { name: optician_ko, label: "안경사 이름", type: string }
+      - { name: years, label: "경력(년)", type: string }
+      - { name: phone, label: "전화번호 (+82-2-...)", type: string }
+      - { name: whatsapp, label: "WhatsApp 번호 (국가번호 포함, 숫자만: 8210xxxxxxxx)", type: string }
+      - { name: email, label: Email, type: string }
+      - { name: booking_url, label: "구글 예약 링크 (선택)", type: string }
+      - { name: naver_booking_url, label: "네이버 예약 링크 (한국어 페이지 예약 버튼)", type: string }
+      - { name: google_maps_url, label: "구글 지도 링크", type: string }
+      - { name: naver_map_url, label: "네이버 지도 링크", type: string }
+      - { name: address_en, label: "Address (EN)", type: string }
+      - { name: address_ko, label: "주소 (KO)", type: string }
+      - { name: postal_code, label: "우편번호", type: string }
+      - { name: latitude, label: "위도", type: number }
+      - { name: longitude, label: "경도", type: number }
+      - { name: subway_en, label: "Subway (EN)", type: string }
+      - { name: subway_ko, label: "지하철 (KO)", type: string }
+      - name: hours
+        label: "영업시간"
+        type: object
+        list: true
+        fields:
+          - { name: days_en, label: "Days (EN)", type: string }
+          - { name: days_ko, label: "요일 (KO)", type: string }
+          - { name: time, label: "시간", type: string }
+      - { name: opening_hours_schema, label: "구글용 영업시간 (예: Mo-Fr 10:30-20:00)", type: string, list: true }
+      - { name: youtube_url, label: "YouTube 링크", type: string }
+      - { name: instagram_url, label: "Instagram 링크", type: string }
+      - { name: google_review_url, label: "구글 리뷰 링크", type: string }
