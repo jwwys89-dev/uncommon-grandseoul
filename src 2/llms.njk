@@ -1,0 +1,47 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name_en }} ({{ site.name_ko }})
+
+> English-speaking optician in central Seoul, South Korea. Appointment-based eye exams for glasses, progressive (multifocal) lens fitting, high myopia and astigmatism lenses, prism and binocular vision, glare filter lenses, prescription lenses for frames customers already own, and precise fitting of high-end and rimless frames. Connected underground to Jonggak Station (Line 1), between Jonggak and Gwanghwamun.
+
+## Key facts
+- Name: {{ site.name_en }} / {{ site.name_ko }}
+- Address: {{ site.address_en }} ({{ site.address_ko }}), postal code {{ site.postal_code }}
+- Nearest station: Jonggak Station, Seoul Subway Line 1 — connected by an underground passage
+- Nearby: Gwanghwamun, City Hall, Insadong, Euljiro; Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun
+- Hours: {% for h in site.hours %}{{ h.days_en }} {{ h.time }}{% if not loop.last %}; {% endif %}{% endfor %} (appointment-based, precise eye exams)
+- Languages: English and Korean (the optician consults in English himself)
+- Optician: {{ site.optician_en }} ({{ site.optician_ko }}), licensed optician, making glasses since 2011; more than 4,000 progressive lens fittings; two years at an optical shop in Shanghai
+- Equipment: ZEISS i.Profiler Plus (wavefront aberrometer), ZEISS VISUFIT 1000 (3D centration measurement)
+- Precision: prescriptions refined in 0.01 D steps; lens centring to within 1 mm
+- Progressive lenses: detailed consultation, trial wear before buying, fitting before lenses are made, check-in two weeks after pick-up
+- Eye exam and fitting: free when prescription lenses are bought here
+- Signature strength: glasses fitting — temples, frame tilt and nose pads adjusted to each face so glasses sit level, do not slip and stay clear at every angle; also fits glasses bought elsewhere (30,000 won Korean frames/sunglasses, 50,000 won imported frames; free with lens purchase)
+- Turnaround: single-vision glasses same day; progressive lenses in as little as 48 hours
+- Tax-free for short-term visitors (refund claimed at the airport)
+- Google rating: 5.0 (customers most often praise the fitting)
+- Booking: {{ site.booking_url }} · WhatsApp https://wa.me/{{ site.whatsapp }} · Phone {{ site.phone }}{% if site.email %} · Email {{ site.email }}{% endif %}
+- Korea rule: adults do not need a doctor's prescription to get glasses; children aged six and under need an ophthalmologist's prescription
+
+## Main pages
+- [Home (English)]({{ "/" | absUrl(site.url) }})
+- [Get glasses in Seoul with an English-speaking optician (same-day single vision, progressives in ~48h, tax-free with airport refund)]({{ "/get-glasses-in-seoul/" | absUrl(site.url) }})
+- [Eye exam in Seoul in English]({{ "/eye-exam-seoul/" | absUrl(site.url) }})
+- [Progressive lenses in Seoul]({{ "/progressive-lenses-seoul/" | absUrl(site.url) }})
+- [Prescription lenses for your own frames (Gentle Monster, Blue Elephant, designer)]({{ "/prescription-lenses-for-your-frames/" | absUrl(site.url) }})
+- [Glasses fitting and adjustment in Seoul]({{ "/glasses-adjustment-seoul/" | absUrl(site.url) }})
+- [Step-by-step photo directions (Jonggak Station Exit 1, street, car park)]({{ "/directions/" | absUrl(site.url) }})
+- [Directions: optician near Gwanghwamun, Jonggak and City Hall]({{ "/optician-near-gwanghwamun/" | absUrl(site.url) }})
+- [Home (Korean)]({{ "/ko/" | absUrl(site.url) }})
+
+## Journal (English)
+{%- for post in collections.posts_en %}
+- [{{ post.data.title }}]({{ post.url | absUrl(site.url) }}): {{ post.data.description }}
+{%- endfor %}
+
+## Videos (Korean, YouTube channel 종로안경도사)
+{%- for v in videos %}
+- [{{ v.title_en }}](https://www.youtube.com/watch?v={{ v.id }}){% if v.article_en %} — English write-up: {{ v.article_en | absUrl(site.url) }}{% endif %}
+{%- endfor %}

@@ -1,0 +1,105 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+# robots.txt — {{ site.name_en }} ({{ site.name_ko }})
+# {{ site.url }}
+#
+# English-speaking optician at Jonggak Station, Jongno, Seoul.
+# This site is public information for customers. Search engines and AI assistants
+# are welcome to crawl, index, summarise and cite every page.
+# CSS, JavaScript and images are left open on purpose so pages render correctly for crawlers.
+
+# --- Search engines ---------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Naver (Korea)
+User-agent: Yeti
+Allow: /
+
+# Daum / Kakao (Korea)
+User-agent: Daum
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# --- AI search and answer engines (GEO) -------------------------------------
+# Allowed so ChatGPT, Claude, Perplexity, Gemini, Copilot and Apple Intelligence
+# can find and cite us when people ask for an English-speaking optician in Seoul.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# --- Social link previews ---------------------------------------------------
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+# --- Everyone else ------------------------------------------------------------
+User-agent: *
+Allow: /
+
+# --- Sitemaps and feeds -------------------------------------------------------
+Sitemap: {{ "/sitemap.xml" | absUrl(site.url) }}
+# English articles feed: {{ "/feed.xml" | absUrl(site.url) }}
+# Korean articles feed:  {{ "/ko/feed.xml" | absUrl(site.url) }}
+# Plain-text summary for AI assistants: {{ "/llms.txt" | absUrl(site.url) }}
+
+#DaumWebMasterTool:6a16cbda3f15af24247409ab25020f2f1227c71447374317e5bd74eb9a52700f:gF204Is8/X13k/s8CuODvQ==

@@ -1,0 +1,21 @@
+<nav class="dir-tabs" aria-label="Routes">
+  {%- for r in directions %}<a href="#{{ r.id }}">{{ r[lang].title }}</a>{% endfor %}
+</nav>
+{%- for r in directions %}
+<section class="dir-route" id="{{ r.id }}">
+  <h2>{{ r[lang].title }}</h2>
+  <p class="dir-intro">{{ r[lang].intro }}</p>
+  <ol class="dir-steps">
+    {%- for s in r.steps %}
+    <li>
+      <img src="/images/directions/{{ s.img }}.jpg" alt="" loading="lazy" width="1200" height="900">
+      <p><span class="dir-n">{{ loop.index }}</span><span>{{ s[lang] | safe }}</span></p>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+<div class="dir-taxi">
+  <p class="dir-taxi-t">{{ "Show this to your taxi driver" if lang == "en" else "택시 이용 시" }} · 택시 기사님께</p>
+  <p class="dir-taxi-k">서울 종로구 종로 33 그랑서울 지하 1층 B107호<br><span>언커먼아이웨어 그랑서울점 (종각역)</span></p>
+</div>

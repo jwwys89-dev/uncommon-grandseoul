@@ -1,0 +1,41 @@
+{
+  "url": "https://www.uncommongranseoul.com",
+  "name_en": "Uncommon Eyewear Gran Seoul",
+  "name_ko": "언커먼아이웨어 그랑서울점",
+  "optician_en": "Won Yong-sun",
+  "optician_ko": "원용선",
+  "years": "15",
+  "phone": "+82-2-2158-7551",
+  "whatsapp": "821042395910",
+  "email": "gran_seoul@ucmeyewear.com",
+  "booking_url": "https://calendar.app.google/c7fYgVbqVg8Rmc3W9",
+  "naver_booking_url": "https://booking.naver.com/booking/6/bizes/1528314",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Uncommon+Eyewear+Gran+Seoul",
+  "naver_map_url": "https://map.naver.com/p/search/%EC%96%B8%EC%BB%A4%EB%A8%BC%EC%95%84%EC%9D%B4%EC%9B%A8%EC%96%B4%20%EA%B7%B8%EB%9E%91%EC%84%9C%EC%9A%B8",
+  "address_en": "B107, Gran Seoul B1, 33 Jong-ro, Jongno-gu, Seoul",
+  "address_ko": "서울 종로구 종로 33 그랑서울 지하 1층 B107호",
+  "postal_code": "03159",
+  "latitude": 37.5709,
+  "longitude": 126.984,
+  "subway_en": "Jonggak Station (Line 1) — connected underground to Gran Seoul",
+  "subway_ko": "1호선 종각역 — 그랑서울 지하 연결",
+  "hours": [
+    {
+      "days_en": "Mon – Sun",
+      "days_ko": "월 – 일",
+      "time": "10:00 – 20:00"
+    }
+  ],
+  "opening_hours_schema": [
+    "Mo-Su 10:00-20:00"
+  ],
+  "youtube_url": "https://youtube.com/channel/UCtzqfIeiE9JZ0b44c3Nmmgw?si=obEfju10oa-xAzim",
+  "instagram_url": "https://www.instagram.com/ucmeyewear_granseoul/",
+  "google_review_url": "https://g.page/r/Cfw0HbZV5ZpQEAI/review",
+  "optician_instagram_url": "https://www.instagram.com/optician_yongsun/",
+  "threads_url": "https://www.threads.com/@optician_yongsun",
+  "naver_blog_url": "https://blog.naver.com/ucm_granseoul",
+  "landmarks_en": "Connected underground to Jonggak Station (Line 1). Between Jonggak and Gwanghwamun, a short walk from the Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun.",
+  "naver_site_verification": "b5807d40f6d8598be93a333c99beff3d9e4f890e",
+  "bing_site_verification": "A27711206B8488A25DBFB7CEB327D777"
+}

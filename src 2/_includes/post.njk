@@ -1,0 +1,31 @@
+---
+layout: base.njk
+ogType: article
+---
+{%- set t = i18n[lang] -%}
+{%- set otherUrl = altKo if lang == "en" else altEn -%}
+{%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
+{%- set bookLink = (site.booking_url or waLink) if lang == "en" else (site.naver_booking_url or ("tel:" + site.phone)) -%}
+<article class="post">
+  <header class="post-header wrap narrow">
+    <a class="link-back" href="{{ t.blogUrl }}">← {{ t.blog.back }}</a>
+    <p class="post-meta">{{ page.date | dateDisplay(lang) }}{% if category %} · {{ category | topicLabel(t.topics.items) }}{% endif %} · {{ content | readingTime }} {{ "min read" if lang == "en" else "분 분량" }}</p>
+    <h1>{{ title }}</h1>
+    {%- if description %}<p class="lead">{{ description }}</p>{% endif %}
+    <p class="byline">{{ t.blog.by }} <strong>{{ author }}</strong>{% if lang == "en" %}, licensed optician{% endif %}</p>
+    {%- if otherUrl %}<p><a class="lang-pill" href="{{ otherUrl }}" hreflang="{{ 'ko' if lang == 'en' else 'en' }}">{{ t.blog.other }}</a></p>{% endif %}
+  </header>
+  {%- if image and not hideHero %}
+  <figure class="post-hero wrap"><img src="{{ image }}" alt="{{ imageAlt or '' }}"></figure>
+  {%- endif %}
+  <div class="prose wrap narrow">
+    {{ content | safe }}
+  </div>
+  <aside class="wrap narrow">
+    <div class="post-cta">
+      <h2>{{ t.blog.ctaTitle }}</h2>
+      <p>{{ t.blog.ctaText }}</p>
+      <a class="btn btn-primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.nav.book }}</a>
+    </div>
+  </aside>
+</article>
