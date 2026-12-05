@@ -27,10 +27,11 @@ content:
         label: "Topic / 주제"
         type: select
         options:
-          values: [guide, exam, fitting, progressive, myopia, binocular, surgery]
+          values: [story, guide, exam, fitting, progressive, myopia, binocular, surgery]
       - { name: image, label: "Cover image", type: image }
       - { name: imageAlt, label: "Cover image description (alt text)", type: string }
       - { name: draft, label: "Draft (hide from site)", type: boolean, default: false }
+      - { name: hideHero, label: "Hide cover image inside the article (use when the article starts with a video)", type: boolean, default: false }
       - { name: body, label: Body, type: rich-text }
 
   - name: blog_ko
@@ -61,6 +62,24 @@ content:
       - { name: text_ko, label: "리뷰 내용 (한국어)", type: text }
       - { name: text_en, label: "Review text (English)", type: text }
       - { name: image, label: "리뷰 캡처 이미지 (선택)", type: image }
+
+  - name: videos
+    label: "유튜브 영상 (Videos)"
+    type: file
+    path: src/_data/videos.json
+    list: true
+    fields:
+      - { name: id, label: "YouTube 영상 ID (주소의 v= 뒤 11자리)", type: string, required: true }
+      - { name: title_en, label: "Title (English)", type: string }
+      - { name: title_ko, label: "제목 (한국어)", type: string }
+      - { name: thumb, label: "썸네일 이미지 (비우면 유튜브 기본 썸네일)", type: image }
+      - { name: duration, label: "길이 (예: 9:05)", type: string }
+      - { name: duration_iso, label: "길이 - 구글용 (예: PT9M5S)", type: string }
+      - { name: upload_date, label: "업로드 날짜 (예: 2026-04-27)", type: string }
+      - { name: description_en, label: "Short description (English, for Google)", type: text }
+      - { name: description_ko, label: "짧은 설명 (한국어)", type: text }
+      - { name: article_en, label: "관련 영어 글 주소 (예: /blog/xxx/)", type: string }
+      - { name: article_ko, label: "관련 한국어 글 주소 (예: /ko/blog/xxx/)", type: string }
 
   - name: settings
     label: "매장 정보 (Shop info)"
@@ -99,3 +118,10 @@ content:
       - { name: youtube_url, label: "YouTube 링크", type: string }
       - { name: instagram_url, label: "Instagram 링크", type: string }
       - { name: google_review_url, label: "구글 리뷰 링크", type: string }
+      - { name: optician_instagram_url, label: "안경사 개인 Instagram 링크", type: string }
+      - { name: threads_url, label: "Threads 링크", type: string }
+      - { name: naver_blog_url, label: "네이버 블로그 링크", type: string }
+      - { name: landmarks_en, label: "Directions / landmarks (English)", type: text }
+      - { name: google_site_verification, label: "Google Search Console 인증코드 (content 값만)", type: string }
+      - { name: naver_site_verification, label: "네이버 서치어드바이저 인증코드 (content 값만)", type: string }
+      - { name: bing_site_verification, label: "Bing Webmaster 인증코드 (content 값만)", type: string }
