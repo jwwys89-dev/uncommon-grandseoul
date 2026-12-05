@@ -1,44 +1,146 @@
-{%- set biz = {
-  "@context": "https://schema.org",
-  "@type": "Optician",
-  "@id": site.url + "/#store",
+{#- Structured data (JSON-LD) for Google, Bing, Naver and AI answer engines. -#}
+{%- set base = site.url -%}
+{%- set pageUrl = page.url | absUrl(site.url) -%}
+{%- set sameAs = [] -%}
+{%- for u in [site.youtube_url, site.instagram_url, site.naver_blog_url, site.google_maps_url, site.naver_map_url] -%}{%- if u -%}{%- set _x = sameAs.push(u) -%}{%- endif -%}{%- endfor -%}
+{%- set personSame = [] -%}
+{%- for u in [site.youtube_url, site.optician_instagram_url, site.threads_url] -%}{%- if u -%}{%- set _x = personSame.push(u) -%}{%- endif -%}{%- endfor -%}
+{%- set graph = [] -%}
+
+{#- The shop -#}
+{%- set _x = graph.push({
+  "@type": ["Optician", "LocalBusiness"],
+  "@id": base + "/#store",
   "name": site.name_en,
-  "alternateName": site.name_ko,
-  "url": site.url + "/",
+  "alternateName": [site.name_ko, "UNCOMMON Eyewear Gran Seoul", "Uncommon Eyewear Granseoul", "언커먼 그랑서울"],
+  "description": "English-speaking optician at Jonggak Station in central Seoul (Jongno). Appointment-based eye exams for glasses, progressive lens fitting, high myopia and astigmatism lenses, prism and binocular vision, glare filter lenses, prescription lenses for frames you already own, and precise frame adjustment.",
+  "slogan": "We know glasses.",
+  "url": base + "/",
   "telephone": site.phone,
-  "image": site.url + "/images/og-default.jpg",
+  "email": site.email,
+  "image": [base + "/images/shop/storefront.jpg", base + "/images/shop/interior.jpg", base + "/images/shop/exam-room.jpg"],
+  "logo": base + "/assets/favicon.svg",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "B1, Gran Seoul, 33 Jong-ro",
-    "addressLocality": "Jongno-gu, Seoul",
+    "addressLocality": "Jongno-gu",
+    "addressRegion": "Seoul",
     "postalCode": site.postal_code,
     "addressCountry": "KR"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": site.latitude, "longitude": site.longitude },
+  "hasMap": site.google_maps_url,
   "openingHours": site.opening_hours_schema,
   "knowsLanguage": ["en", "ko"],
-  "hasMap": site.google_maps_url
-} -%}
-<script type="application/ld+json">{{ biz | json | safe }}</script>
-{%- if ogType == "article" %}
-{%- set art = {
-  "@context": "https://schema.org",
+  "currenciesAccepted": "KRW",
+  "areaServed": [
+    { "@type": "City", "name": "Seoul" },
+    { "@type": "AdministrativeArea", "name": "Jongno-gu" },
+    { "@type": "AdministrativeArea", "name": "Jung-gu" },
+    { "@type": "Place", "name": "Gwanghwamun" },
+    { "@type": "Place", "name": "Jonggak" },
+    { "@type": "Place", "name": "City Hall, Seoul" },
+    { "@type": "Place", "name": "Insadong" },
+    { "@type": "Place", "name": "Euljiro" }
+  ],
+  "founder": { "@id": base + "/#optician" },
+  "employee": { "@id": base + "/#optician" },
+  "sameAs": sameAs,
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Optical services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Eye exam for glasses in English", "url": base + "/eye-exam-seoul/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Progressive (multifocal) lens fitting with trial wear", "url": base + "/progressive-lenses-seoul/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prescription lenses for frames and sunglasses you already own", "url": base + "/prescription-lenses-for-your-frames/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glasses fitting and adjustment, including high-end and rimless frames", "url": base + "/glasses-adjustment-seoul/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glare filter lenses" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prism glasses and binocular vision assessment" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "High myopia and astigmatism lenses" } }
+    ]
+  }
+}) -%}
+
+{#- The optician -#}
+{%- set _x = graph.push({
+  "@type": "Person",
+  "@id": base + "/#optician",
+  "name": site.optician_en,
+  "alternateName": site.optician_ko,
+  "jobTitle": "Licensed Optician",
+  "worksFor": { "@id": base + "/#store" },
+  "knowsLanguage": ["en", "ko"],
+  "knowsAbout": ["Progressive lenses", "Optical fitting", "Refraction", "Binocular vision", "Prism lenses", "High myopia", "Astigmatism", "Glare filter lenses", "ZEISS i.Profiler Plus", "ZEISS VISUFIT 1000"],
+  "url": base + "/blog/my-fathers-eyes/",
+  "sameAs": personSame
+}) -%}
+
+{#- The website -#}
+{%- set _x = graph.push({
+  "@type": "WebSite",
+  "@id": base + "/#website",
+  "url": base + "/",
+  "name": site.name_en,
+  "inLanguage": ["en", "ko"],
+  "publisher": { "@id": base + "/#store" }
+}) -%}
+
+{#- Home page: videos -#}
+{%- if faqSchema and videos -%}
+{%- for v in videos -%}
+{%- if v.upload_date -%}
+{%- set _x = graph.push({
+  "@type": "VideoObject",
+  "name": v.title_en if lang == "en" else (v.title_ko or v.title_en),
+  "description": v.description_en if lang == "en" else (v.description_ko or v.description_en),
+  "thumbnailUrl": (v.thumb | absUrl(site.url)) if v.thumb else ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"),
+  "uploadDate": v.upload_date,
+  "duration": v.duration_iso,
+  "embedUrl": "https://www.youtube.com/embed/" + v.id,
+  "contentUrl": "https://www.youtube.com/watch?v=" + v.id,
+  "inLanguage": "ko",
+  "publisher": { "@id": base + "/#store" }
+}) -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{#- Articles -#}
+{%- if ogType == "article" -%}
+{%- set _x = graph.push({
   "@type": "BlogPosting",
+  "@id": pageUrl + "#article",
   "headline": title,
   "description": description,
+  "image": (image | absUrl(site.url)) if image else (base + "/images/og-default.jpg"),
   "datePublished": page.date | isoDate,
   "dateModified": (updated or page.date) | isoDate,
   "inLanguage": lang,
-  "mainEntityOfPage": page.url | absUrl(site.url),
-  "author": { "@type": "Person", "name": author, "jobTitle": "Licensed Optician" },
-  "publisher": { "@id": site.url + "/#store" }
-} -%}
-<script type="application/ld+json">{{ art | json | safe }}</script>
-{%- endif %}
-{%- if faqSchema %}
+  "mainEntityOfPage": pageUrl,
+  "author": { "@id": base + "/#optician" },
+  "publisher": { "@id": base + "/#store" }
+}) -%}
+{%- endif -%}
+
+{#- Breadcrumbs for articles and service pages -#}
+{%- if ogType == "article" or serviceFaq -%}
+{%- set homeName = "Home" if lang == "en" else "홈" -%}
+{%- set crumbs = [{ "@type": "ListItem", "position": 1, "name": homeName, "item": (i18n[lang].home | absUrl(site.url)) }] -%}
+{%- if ogType == "article" -%}
+{%- set _x = crumbs.push({ "@type": "ListItem", "position": 2, "name": i18n[lang].blog.title, "item": (i18n[lang].blogUrl | absUrl(site.url)) }) -%}
+{%- set _x = crumbs.push({ "@type": "ListItem", "position": 3, "name": title, "item": pageUrl }) -%}
+{%- else -%}
+{%- set _x = crumbs.push({ "@type": "ListItem", "position": 2, "name": title, "item": pageUrl }) -%}
+{%- endif -%}
+{%- set _x = graph.push({ "@type": "BreadcrumbList", "itemListElement": crumbs }) -%}
+{%- endif -%}
+
+{#- FAQ: home page and service pages -#}
+{%- set faqSource = serviceFaq if serviceFaq else (i18n[lang].faq.items if faqSchema else []) -%}
+{%- if faqSource.length -%}
 {%- set faqItems = [] -%}
-{%- for f in i18n[lang].faq.items -%}
-  {%- set _x = faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }) -%}
-{%- endfor -%}
-<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqItems } | json | safe }}</script>
-{%- endif %}
+{%- for f in faqSource -%}{%- set _x = faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }) -%}{%- endfor -%}
+{%- set _x = graph.push({ "@type": "FAQPage", "@id": pageUrl + "#faq", "mainEntity": faqItems }) -%}
+{%- endif -%}
+
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graph } | json | safe }}</script>

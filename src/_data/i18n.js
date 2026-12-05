@@ -6,7 +6,7 @@ export default {
     home: "/",
     blogUrl: "/blog/",
     nav: { help: "How we help", exam: "Eye exam", why: "Why us", topics: "Topics", reviews: "Reviews", blog: "Journal", visit: "Visit", book: "Book a visit" },
-    metaTitle: "English-Speaking Optician in Jongno, Seoul | Uncommon Eyewear Gran Seoul",
+    metaTitle: "English-Speaking Optician in Seoul (Jonggak) | Uncommon Eyewear",
     metaDescription: "English-speaking optician at Jonggak Station, Seoul. Precise fitting with ZEISS i.Profiler Plus and VISUFIT 1000 for progressive, high-myopia and astigmatism lenses, plus glare filter lenses. Book online or by WhatsApp.",
 
     hero: {
@@ -32,8 +32,8 @@ export default {
       more: "Read more",
       book: "Book",
       items: [
-        { t: "Eye exam & lens advice", d: "We look at your blur, eye strain and daily routine, then recommend the prescription and lenses that suit you.", link: "#exam" },
-        { t: "Glasses fitting", d: "Sliding glasses, pressure on the nose or behind the ears — we adjust width, nose pads and temples to your face.", link: "#why" },
+        { t: "Eye exam & lens advice", d: "We look at your blur, eye strain and daily routine, then recommend the prescription and lenses that suit you.", link: "/eye-exam-seoul/" },
+        { t: "Glasses fitting", d: "Sliding glasses, pressure on the nose or behind the ears — we adjust width, nose pads and temples to your face.", link: "/glasses-adjustment-seoul/" },
         { t: "Glare filter lenses", d: "For glare and light sensitivity after LASIK, or with cataract, glaucoma or retinal conditions.", link: "#filter" }
       ],
       all: "All specialties"
@@ -56,9 +56,13 @@ export default {
       title: "Questions foreigners often ask",
       items: [
         { q: "Do I need a doctor's prescription for glasses in Korea?", a: "No. In Korea, licensed opticians can test your eyes and make glasses for adults without a prescription from an eye doctor. Children aged six and under need an ophthalmologist's prescription. If we notice anything that needs a doctor, we will tell you." },
+        { q: "Where can I find an English-speaking optician in Seoul?", a: "Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno, central Seoul. The licensed optician runs the eye exam, lens consultation and fitting himself, in English." },
         { q: "Is the consultation really in English?", a: "Yes. The optician consults in English directly, from the eye exam through to lens selection and pick-up." },
         { q: "Can I walk in without a booking?", a: "We are appointment-based so we can give each person enough time. Please book online or message us first — we will do our best to fit you in." },
         { q: "How long does it take to get my glasses?", a: "It depends on the lenses. Many single-vision lenses are ready quickly; progressive and special-order lenses usually take several days. We give you a date at your visit." },
+        { q: "Can I get glasses the same day in Seoul?", a: "Many simple single-vision lenses can be ready quickly. Progressive, high-index, tinted and other made-to-order lenses usually take several days. We focus on getting the measurement and fitting right rather than on speed, and we give you a pick-up date at your visit." },
+        { q: "Can you put prescription lenses in my Gentle Monster or other frames?", a: "Usually, yes — depending on the frame's shape and condition. Bring frames or sunglasses you already own and we will check them first. The eye exam and fitting are free when you buy lenses from us." },
+        { q: "Do you adjust glasses bought somewhere else?", a: "Yes, including high-end and rimless frames such as Chrome Hearts and LINDBERG. Fitting is free with lenses bought from us; for frames bought elsewhere there is a fitting fee." },
         { q: "Can I bring my prescription from home?", a: "Yes. Bring your current glasses and any prescription you have. We compare it with our own measurements and explain any difference." },
         { q: "Can tourists get a tax refund?", a: "Short-term visitors may be eligible for a tax-free purchase. Bring your passport and ask us at checkout. Long-term residents are generally not eligible." }
       ]
@@ -131,12 +135,13 @@ export default {
 
     topics: {
       eyebrow: "What's bothering you?",
-      title: "Start from your problem",
+      title: "Start from your question",
       lead: "The same blur can have different causes. Pick the topic closest to what you're experiencing and read what your optician has written about it.",
       count: "articles",
       count1: "article",
       soon: "Coming soon",
       items: [
+        { key: "story", t: "About your optician", d: "Who I am, and why I take this work so seriously" },
         { key: "guide", t: "Getting glasses in Korea", d: "Prescriptions, eye exams, timing and costs for foreigners" },
         { key: "exam", t: "Eye exams", d: "What we measure, and why vision and prescription are different" },
         { key: "fitting", t: "Fitting", d: "Sliding frames, nose-pad marks, pain behind the ears" },
@@ -185,6 +190,22 @@ export default {
       ctaTitle: "Questions about your eyes?",
       ctaText: "Book an hour with the optician — in English.",
       other: "이 글을 한국어로 읽기"
+    },
+    about: {
+      eyebrow: "Your optician",
+      title: "My father's eyes",
+      quote: "An eye exam is not just a technique to me. It is care, trust and responsibility. When I look at your eyes, I always think of my father.",
+      body: "My father lost the sight in one eye to diabetes, and with it, much of his will to live. That is when I understood that losing your sight shakes everything — your balance, your dignity, the way you see yourself. It's why I fit every pair of glasses as carefully as I can.",
+      name: "Won Yong-sun",
+      role: "Licensed optician · Uncommon Eyewear Gran Seoul",
+      cta: "Read my story"
+    },
+    videos: {
+      eyebrow: "Watch",
+      title: "From our YouTube channel",
+      lead: "Short videos from the shop. They are in Korean — turn on captions and choose English auto-translate, or read the English write-up below each one.",
+      read: "Read in English",
+      channel: "YouTube · 종로안경도사"
     },
     photos: {
       examRoom: "Exam room — ZEISS VISUFIT 1000 and i.Profiler Plus",
@@ -328,12 +349,13 @@ export default {
 
     topics: {
       eyebrow: "어떤 불편이세요",
-      title: "고민에서 출발하는 일곱 갈래",
+      title: "고민에서 출발하는 갈래",
       lead: "같은 흐림도 원인이 다릅니다. 지금 겪는 불편에 가까운 갈래를 고르면 안경사가 정리한 글로 이어집니다.",
       count: "편",
       count1: "편",
       soon: "준비 중",
       items: [
+        { key: "story", t: "안경사 이야기", d: "제가 어떤 사람이고, 왜 이 일에 진심인지" },
         { key: "guide", t: "처음 안경 맞추기", d: "처방전, 검사 과정, 소요 시간" },
         { key: "exam", t: "시력검사", d: "무엇을 재는지, 시력과 도수는 어떻게 다른지" },
         { key: "fitting", t: "피팅", d: "흘러내림, 코받침 자국, 귀 뒤 통증" },
@@ -382,6 +404,22 @@ export default {
       ctaTitle: "눈 때문에 고민이신가요?",
       ctaText: "예약하시면 안경사와 1시간 동안 충분히 상담하실 수 있습니다.",
       other: "Read this article in English"
+    },
+    about: {
+      eyebrow: "안경사 이야기",
+      title: "아버지의 눈",
+      quote: "검안은 내게 기술이 아니다. 검안은 사랑이고, 신뢰이고, 책임이다. 당신의 눈을 볼 때, 나는 언제나 내 아버지를 떠올린다.",
+      body: "아버지는 당뇨로 한쪽 눈의 시력을 잃으셨고, 그 이후 삶의 의미를 놓아버리셨습니다. 그때 알았습니다. 눈을 잃는다는 건 삶의 균형과 자존감, 자신을 바라보는 시선까지 흔들리는 일이라는 것을. 그래서 한 분 한 분 진심을 다해 맞춥니다.",
+      name: "원용선",
+      role: "안경사 · 언커먼아이웨어 그랑서울점",
+      cta: "이야기 읽기"
+    },
+    videos: {
+      eyebrow: "영상",
+      title: "종로안경도사 유튜브",
+      lead: "매장에서 찍은 짧은 영상들입니다.",
+      read: "글로 읽기",
+      channel: "YouTube · 종로안경도사"
     },
     photos: {
       examRoom: "검사실 — ZEISS VISUFIT 1000, i.Profiler Plus",
