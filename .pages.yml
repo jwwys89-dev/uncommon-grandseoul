@@ -50,6 +50,62 @@ content:
         order: desc
     fields: *postFields
 
+  - name: cases_en
+    label: "사례 노트 (Case notes, English)"
+    type: collection
+    path: src/en/cases
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, order, category, featured, draft]
+      primary: title
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: "Title (English)", type: string, required: true }
+      - { name: description, label: "Summary (shown in Google & case list, ~150 chars; no names or identifying details)", type: text, required: true }
+      - { name: date, label: "Date published", type: date, required: true }
+      - { name: order, label: "Order in the list (1 = first)", type: number }
+      - { name: featured, label: "Show on the home page (keep to 3)", type: boolean, default: false }
+      - name: category
+        label: "Topic"
+        type: select
+        options:
+          values: [progressive, myopia, exam, fitting, binocular, surgery]
+      - { name: visit, label: "When the visit happened (English, e.g. August 2026)", type: string }
+      - { name: visit_ko, label: "방문 시기 (예: 2026년 8월)", type: string }
+      - { name: naver, label: "네이버 블로그 원문 주소", type: string }
+      - { name: ko_title, label: "제목 (한국어, 한국어 사례 목록에 표시)", type: string }
+      - { name: ko_summary, label: "요약 (한국어)", type: text }
+      - name: at
+        label: "At a glance (4 short lines)"
+        type: object
+        fields:
+          - { name: problem, label: "The problem", type: text }
+          - { name: measured, label: "What I measured", type: text }
+          - { name: chose, label: "What we chose", type: text }
+          - { name: result, label: "What happened", type: text }
+      - name: rx
+        label: "Prescription table (optional, anonymised)"
+        type: object
+        fields:
+          - { name: cols, label: "Columns (e.g. SPH, CYL, AXIS, ADD)", type: string, list: true }
+          - { name: r, label: "Right eye values (same order as the columns)", type: string, list: true }
+          - { name: l, label: "Left eye values (same order as the columns)", type: string, list: true }
+          - { name: note, label: "Note under the table", type: string }
+      - name: related
+        label: "Related pages"
+        type: object
+        list: true
+        fields:
+          - { name: t, label: "Link text", type: string }
+          - { name: url, label: "Address (e.g. /how-we-work/)", type: string }
+      - { name: draft, label: "Draft (hide from site)", type: boolean, default: false }
+      - { name: body, label: Body, type: rich-text }
+
   - name: reviews
     label: "리뷰 (Reviews)"
     type: file
@@ -62,6 +118,8 @@ content:
       - { name: text_ko, label: "리뷰 내용 (한국어)", type: text }
       - { name: text_en, label: "Review text (English)", type: text }
       - { name: image, label: "리뷰 캡처 이미지 (선택)", type: image }
+      - { name: home, label: "홈 화면에 표시", type: boolean }
+      - { name: pages, label: "표시할 서비스 페이지 (예: glasses-adjustment-seoul)", type: string, list: true }
 
   - name: videos
     label: "유튜브 영상 (Videos)"
