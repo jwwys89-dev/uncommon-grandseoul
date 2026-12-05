@@ -23,7 +23,11 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: description, label: "Summary (shown in Google & post list, ~150 chars)", type: text, required: true }
       - { name: date, label: Date, type: date, required: true }
-      - { name: category, label: Category, type: string }
+      - name: category
+        label: "Topic / 주제"
+        type: select
+        options:
+          values: [guide, exam, fitting, progressive, myopia, binocular, surgery]
       - { name: image, label: "Cover image", type: image }
       - { name: imageAlt, label: "Cover image description (alt text)", type: string }
       - { name: draft, label: "Draft (hide from site)", type: boolean, default: false }
