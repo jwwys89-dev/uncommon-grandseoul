@@ -2,7 +2,7 @@
 title: 처음 안경 맞추는 분께 — 안경원에서 실제로 무엇을 검사할까?
 description: 안과 처방전이 꼭 필요할까? 검사는 무엇을 하고, 얼마나 걸릴까? 15년 차 안경사가 안경 맞추는 과정을 처음부터 설명합니다.
 date: 2026-12-01
-category: 가이드
+category: guide
 image:
 imageAlt:
 draft: false

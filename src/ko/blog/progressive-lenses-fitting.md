@@ -2,7 +2,7 @@
 title: 누진다초점 적응 실패, 렌즈 브랜드보다 '피팅'이 문제입니다
 description: 누진다초점이 어지럽고 불편했던 이유는 대부분 측정과 피팅에 있습니다. 정밀 피팅의 조건과 체험 착용이 왜 도움이 되는지 설명합니다.
 date: 2026-11-24
-category: 렌즈
+category: progressive
 image:
 imageAlt:
 draft: false

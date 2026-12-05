@@ -2,7 +2,7 @@
 title: Still Blurry After LASIK, LASEK or SMILE? How Glasses Can Help
 description: Many people need a little help again after refractive surgery — for night driving, screens or reading. An optician explains why, and what kind of glasses work best.
 date: 2026-11-17
-category: Vision
+category: surgery
 image:
 imageAlt:
 draft: false

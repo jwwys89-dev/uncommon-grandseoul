@@ -2,7 +2,7 @@
 title: "Progressive Lenses: Why the Fitting Matters More Than the Brand"
 description: Most problems with progressive lenses come from measurement and fitting, not the lens itself. Here is what goes into a good fit — and why trial wear helps.
 date: 2026-11-24
-category: Lenses
+category: progressive
 image:
 imageAlt:
 draft: false

@@ -2,7 +2,7 @@
 title: How to Get Glasses in Seoul as a Foreigner — An Optician's Guide
 description: Do you need a doctor's prescription? What happens during the eye exam? How long does it take? A licensed optician in Jongno explains how getting glasses in Korea actually works.
 date: 2026-12-01
-category: Guide
+category: guide
 image:
 imageAlt:
 draft: false

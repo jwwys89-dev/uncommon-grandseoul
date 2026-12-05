@@ -8,199 +8,91 @@ altKo: /ko/
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
 {%- if lang == "en" -%}
   {%- set bookLink = site.booking_url or waLink -%}
+  {%- set quickLink = waLink -%}
 {%- else -%}
   {%- set bookLink = site.naver_booking_url or ("tel:" + site.phone) -%}
+  {%- set quickLink = "tel:" + site.phone -%}
 {%- endif -%}
+{%- set ext = 'target="_blank" rel="noopener"' -%}
 {%- set posts = collections.posts_en if lang == "en" else collections.posts_ko -%}
+{%- set stepIcons = [
+  '<svg viewBox="0 0 48 48"><path d="M6 10h24v14H16l-6 5v-5H6z"/><path d="M34 18h8v14h-4v5l-6-5H22v-4"/></svg>',
+  '<svg viewBox="0 0 48 48"><path d="M3 24s8-12 21-12 21 12 21 12-8 12-21 12S3 24 3 24z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1.5"/></svg>',
+  '<svg viewBox="0 0 48 48"><circle cx="14" cy="28" r="8"/><circle cx="34" cy="28" r="8"/><path d="M22 27c1-2 3-2 4 0"/><path d="M10 10h28M10 15h18"/></svg>',
+  '<svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="12"/><circle cx="19" cy="20" r="3.5"/><circle cx="29" cy="20" r="3.5"/><path d="M22.5 20h3"/><path d="M8 44c2-8 8-12 16-12s14 4 16 12"/></svg>',
+  '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M16 24l6 6 11-12"/></svg>'
+] -%}
 
+{# ---------- HERO ---------- #}
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">{{ t.hero.eyebrow }}</p>
-      <h1>{{ t.hero.title }}</h1>
-      <p class="lead">{{ t.hero.lead }}</p>
-      <div class="hero-ctas">
-        <a class="btn" href="{{ waLink if lang == 'en' else bookLink }}" {% if lang == 'en' or bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.hero.cta }}</a>
-        {%- if lang == "en" and site.booking_url %}
-        <a class="btn btn-ghost" href="{{ site.booking_url }}" target="_blank" rel="noopener">Book online</a>
-        {%- else %}
-        <a class="btn btn-ghost" href="#process">{{ t.hero.cta2 }}</a>
-        {%- endif %}
-      </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
+    <div class="hero-photo">
       {%- if heroImage %}
-      <img src="{{ heroImage }}" alt="" loading="eager">
+      <img src="{{ heroImage }}" alt="{{ t.hero.name }} — {{ t.hero.photoCaption }}" loading="eager" fetchpriority="high">
       {%- else %}
-      <svg viewBox="0 0 400 260" class="glasses-art">
-        <circle cx="120" cy="140" r="72" />
-        <circle cx="280" cy="140" r="72" />
-        <path d="M192 132c10-14 26-14 16 0" />
-        <path d="M48 120 L12 96" />
-        <path d="M352 120 L388 96" />
+      <svg viewBox="0 0 400 260" class="glasses-art" aria-hidden="true">
+        <circle cx="120" cy="140" r="72" /><circle cx="280" cy="140" r="72" />
+        <path d="M192 132c10-14 26-14 16 0" /><path d="M48 120 L12 96" /><path d="M352 120 L388 96" />
       </svg>
       <p class="hero-motto">WE KNOW GLASSES</p>
       {%- endif %}
+      <p class="photo-caption">{{ t.hero.photoCaption }}</p>
     </div>
-  </div>
-  <div class="wrap">
-    <ul class="trust">
-      {%- for item in t.trust %}
-      <li><strong>{{ item.k }}</strong><span>{{ item.v }}</span></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <h2>{{ t.why.title }}</h2>
-    <div class="grid-3 why-groups">
-      {%- for g in t.why.groups %}
-      <article class="card why-group">
-        <p class="why-h">{{ g.h }}</p>
-        <ul>
-          {%- for item in g.items %}
-          <li><strong>{{ item.t }}</strong><span>{{ item.d }}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt fit" id="fit">
-  <div class="wrap">
-    <h2>{{ t.fit.title }}</h2>
-    <p class="section-lead">{{ t.fit.lead }}</p>
-    <ol class="fit-steps">
-      {%- for item in t.fit.items %}
-      <li><span class="fit-n">{{ item.n }}</span><h3>{{ item.t }}</h3><p>{{ item.d }}</p></li>
-      {%- endfor %}
-    </ol>
-    <p class="fit-note">{{ t.fit.note }}</p>
-  </div>
-</section>
-
-{%- if reviews.length %}
-<section class="section" id="reviews">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>{{ t.reviews.title }}</h2>
-        <p class="section-lead flush">{{ t.reviews.lead }}</p>
+    <div class="hero-copy">
+      <p class="eyebrow">{{ t.hero.eyebrow }}</p>
+      <h1>{{ t.hero.title }}<span class="h1-sub">{{ t.hero.name }}</span></h1>
+      <p class="lead">{{ t.hero.lead }}</p>
+      <p class="hero-note">{{ t.hero.note }}</p>
+      <a class="btn btn-primary btn-block" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ t.hero.cta }} <span aria-hidden="true">→</span></a>
+      <div class="hero-links">
+        <a href="#visit">{{ t.hero.links.visit }} <span aria-hidden="true">↓</span></a>
+        <a href="{{ quickLink }}" {% if quickLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ t.hero.links.wa }} <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="review-links">
-        {%- if site.google_maps_url %}<a class="btn btn-ghost btn-sm" href="{{ site.google_maps_url }}" target="_blank" rel="noopener">{{ t.reviews.google }} →</a>{% endif %}
-        {%- if site.naver_map_url %}<a class="btn btn-ghost btn-sm" href="{{ site.naver_map_url }}" target="_blank" rel="noopener">{{ t.reviews.naver }} →</a>{% endif %}
-      </div>
-    </div>
-    <div class="reviews">
-      {%- for r in reviews %}
-      {%- set rtext = (r.text_en or r.text_ko) if lang == "en" else (r.text_ko or r.text_en) -%}
-      {%- if rtext %}
-      <figure class="review">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        {%- if r.tag %}<p class="review-tag">{{ r.tag }}</p>{% endif %}
-        <blockquote>{{ rtext }}</blockquote>
-        {%- if r.image %}<a href="{{ r.image }}" target="_blank" rel="noopener" class="review-shot"><img src="{{ r.image }}" alt="Review screenshot" loading="lazy"></a>{% endif %}
-        <figcaption>
-          <strong>{{ r.name }}</strong>{% if r.source %} · {{ r.source }}{% endif %}
-          {%- if lang == "en" and r.text_ko and r.text_en %}<span class="muted"> · {{ t.reviews.translated }}</span>{% endif %}
-        </figcaption>
-      </figure>
-      {%- endif %}
-      {%- endfor %}
+      <dl class="facts">
+        {%- for f in t.hero.facts %}
+        <div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>
+        {%- endfor %}
+      </dl>
     </div>
   </div>
 </section>
-{%- endif %}
 
-<section class="section section-alt" id="services">
+{# ---------- HOW CAN WE HELP ---------- #}
+<section class="section" id="help">
   <div class="wrap">
-    <h2>{{ t.services.title }}</h2>
-    <p class="section-lead">{{ t.services.lead }}</p>
-    <div class="grid-3 services">
-      {%- for item in t.services.items %}
-      <article class="service">
+    <p class="eyebrow">{{ t.help.eyebrow }}</p>
+    <h2>{{ t.help.title }}</h2>
+    <p class="section-lead">{{ t.help.lead }}</p>
+    <div class="help-grid">
+      {%- for item in t.help.items %}
+      <article class="help-item">
         <h3>{{ item.t }}</h3>
         <p>{{ item.d }}</p>
+        <div class="btn-pair">
+          <a class="btn btn-outline" href="{{ item.link }}">{{ t.help.more }} <span aria-hidden="true">›</span></a>
+          <a class="btn btn-primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ t.help.book }} <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
       {%- endfor %}
     </div>
-  </div>
-</section>
-
-<section class="section" id="technology">
-  <div class="wrap tech-grid">
-    <div>
-      <h2>{{ t.tech.title }}</h2>
-      <p class="section-lead">{{ t.tech.lead }}</p>
-      <div class="stat-row">
-        {%- for st in t.tech.stats %}<div class="stat"><strong>{{ st.k }}</strong><span>{{ st.v }}</span></div>{% endfor %}
+    <details class="all-specialties">
+      <summary>{{ t.help.all }} <span aria-hidden="true">›</span></summary>
+      <div class="spec-grid">
+        {%- for s in t.specialties.items %}
+        <div class="spec"><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div>
+        {%- endfor %}
       </div>
-    </div>
-    <div class="tech-list">
-      {%- for item in t.tech.items %}
-      <article class="tech-item">
-        <h3>{{ item.t }}</h3>
-        <p>{{ item.d }}</p>
-      </article>
-      {%- endfor %}
-    </div>
+    </details>
   </div>
 </section>
 
-
-<section class="section section-alt" id="filter">
-  <div class="wrap filter-grid">
+{# ---------- FAQ ---------- #}
+<section class="section section-tight" id="faq">
+  <div class="wrap split">
     <div>
-      <h2>{{ t.filter.title }}</h2>
-      <p class="section-lead">{{ t.filter.lead }}</p>
-      <a class="btn" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.filter.cta }}</a>
+      <p class="eyebrow">{{ t.faq.eyebrow }}</p>
+      <h2>{{ t.faq.title }}</h2>
     </div>
-    <div class="filter-card">
-      <h3>{{ t.filter.whoTitle }}</h3>
-      <ul class="checks">
-        {%- for w in t.filter.who %}<li>{{ w }}</li>{% endfor %}
-      </ul>
-      <p class="disclaimer">{{ t.filter.disclaimer }}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section-dark" id="process">
-  <div class="wrap">
-    <h2>{{ t.process.title }}</h2>
-    <ol class="steps">
-      {%- for s in t.process.steps %}
-      <li><span class="step-n">{{ loop.index }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>
-      {%- endfor %}
-    </ol>
-    <a class="btn btn-light" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.hero.cta }}</a>
-  </div>
-</section>
-
-{%- if posts.length %}
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>{{ t.blog.latest }}</h2>
-      <a class="link-arrow" href="{{ t.blogUrl }}">{{ t.blog.all }} →</a>
-    </div>
-    <div class="grid-3">
-      {%- for post in posts | limit(3) %}
-      {%- include "post-card.njk" %}
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<section class="section section-alt" id="faq">
-  <div class="wrap narrow">
-    <h2>{{ t.faq.title }}</h2>
     <div class="faq">
       {%- for f in t.faq.items %}
       <details>
@@ -212,35 +104,210 @@ altKo: /ko/
   </div>
 </section>
 
-<section class="section" id="visit">
-  <div class="wrap visit-grid">
-    <div>
-      <h2>{{ t.visit.title }}</h2>
-      <p class="badge">{{ t.visit.note }}</p>
-      <dl class="info">
-        <dt>{{ t.visit.address }}</dt>
-        <dd>{{ site.address_en if lang == "en" else site.address_ko }}{% if lang == "en" %}<br><span class="muted">{{ site.address_ko }}</span>{% endif %}</dd>
-        <dt>{{ t.visit.subway }}</dt>
-        <dd>{{ site.subway_en if lang == "en" else site.subway_ko }}</dd>
-        <dt>{{ t.visit.hours }}</dt>
-        <dd>
-          <table class="hours">
-            {%- for h in site.hours %}
-            <tr><th>{{ h.days_en if lang == "en" else h.days_ko }}</th><td>{{ h.time }}</td></tr>
-            {%- endfor %}
-          </table>
-        </dd>
-        <dt>{{ t.visit.contact }}</dt>
-        <dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a> · <a href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp</a>{% if site.email %}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</dd>
-      </dl>
-      <div class="hero-ctas">
-        <a class="btn" href="{{ site.google_maps_url }}" target="_blank" rel="noopener">{{ t.visit.maps }}</a>
-        <a class="btn btn-ghost" href="{{ site.naver_map_url }}" target="_blank" rel="noopener">{{ t.visit.naver }}</a>
+{# ---------- EXAM PROCESS ---------- #}
+<section class="section" id="exam">
+  <div class="wrap">
+    <p class="eyebrow">{{ t.exam.eyebrow }}</p>
+    <div class="split split-head">
+      <h2 class="display">{{ t.exam.title }}</h2>
+      <div>
+        <p class="section-lead">{{ t.exam.lead }}</p>
+        <div class="stat-row">
+          {%- for st in t.exam.stats %}<div class="stat"><strong>{{ st.k }}</strong><span>{{ st.v }}</span></div>{% endfor %}
+        </div>
       </div>
     </div>
-    <div class="map">
-      <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q={{ site.address_ko | urlencode }}&z=17&hl={{ lang }}&output=embed"></iframe>
+    <figure class="wide-photo">
+      <img src="/images/shop/exam-room.jpg" alt="{{ t.photos.examRoom }}" loading="lazy">
+      <figcaption>{{ t.photos.examRoom }}</figcaption>
+    </figure>
+    <ol class="steps">
+      {%- for s in t.exam.steps %}
+      <li>
+        <div class="step-icon" aria-hidden="true">{{ stepIcons[loop.index0] | safe }}</div>
+        <p class="step-tag">0{{ loop.index }} · {{ s.tag | upper }}</p>
+        <h3>{{ s.t }}</h3>
+        <p>{{ s.d }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ---------- WHY US ---------- #}
+<section class="section section-alt" id="why">
+  <div class="wrap">
+    <p class="eyebrow">{{ t.why.eyebrow }}</p>
+    <h2>{{ t.why.title }}</h2>
+    <div class="why-grid">
+      {%- for g in t.why.groups %}
+      <div class="why-group">
+        <p class="why-h">{{ g.h }}</p>
+        <ul>
+          {%- for item in g.items %}
+          <li><strong>{{ item.t }}</strong><span>{{ item.d }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- PRECISION ---------- #}
+<section class="section" id="precision">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.precision.eyebrow }}</p>
+      <h2>{{ t.precision.title }}</h2>
+      <p class="section-lead">{{ t.precision.lead }}</p>
+      <div class="stat-row big">
+        {%- for st in t.precision.stats %}<div class="stat"><strong>{{ st.k }}</strong><span>{{ st.v }}</span></div>{% endfor %}
+      </div>
+    </div>
+    <div>
+      <ol class="line-list numbered">
+        {%- for item in t.precision.items %}
+        <li><span class="n">0{{ loop.index }}</span><div><h3>{{ item.t }}</h3><p>{{ item.d }}</p></div></li>
+        {%- endfor %}
+      </ol>
+      <p class="fit-note">{{ t.precision.note }}</p>
+    </div>
+  </div>
+  <div class="wrap photo-row">
+    <figure><img src="/images/shop/iprofiler.jpg" alt="{{ t.photos.iprofiler }}" loading="lazy"><figcaption>{{ t.photos.iprofiler }}</figcaption></figure>
+    <figure><img src="/images/shop/fitting-measure.jpg" alt="{{ t.photos.measure }}" loading="lazy"><figcaption>{{ t.photos.measure }}</figcaption></figure>
+    <figure><img src="/images/shop/lindberg-fitting.jpg" alt="{{ t.photos.lindberg }}" loading="lazy"><figcaption>{{ t.photos.lindberg }}</figcaption></figure>
+  </div>
+</section>
+
+{# ---------- FILTER LENSES ---------- #}
+<section class="section section-dark" id="filter">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.filter.eyebrow }}</p>
+      <h2>{{ t.filter.title }}</h2>
+      <p class="section-lead">{{ t.filter.lead }}</p>
+      <a class="btn btn-primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ t.filter.cta }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <p class="why-h">{{ t.filter.whoTitle }}</p>
+      <ul class="checks">
+        {%- for w in t.filter.who %}<li>{{ w }}</li>{% endfor %}
+      </ul>
+      <p class="disclaimer">{{ t.filter.disclaimer }}</p>
+    </div>
+  </div>
+</section>
+
+{# ---------- TOPICS ---------- #}
+<section class="section" id="topics">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.topics.eyebrow }}</p>
+      <h2>{{ t.topics.title }}</h2>
+      <p class="section-lead">{{ t.topics.lead }}</p>
+    </div>
+    <div class="topic-grid">
+      {%- for tp in t.topics.items %}
+      {%- set n = posts | byCategory(tp.key) | length -%}
+      <a class="topic" href="{{ t.blogUrl }}#{{ tp.key }}">
+        <span class="topic-head"><strong>{{ tp.t }}</strong><em>{% if n %}{{ n }} {{ (t.topics.count1 if n == 1 else t.topics.count) }}{% else %}{{ t.topics.soon }}{% endif %}</em></span>
+        <span class="topic-d">{{ tp.d }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- REVIEWS ---------- #}
+{%- if reviews.length %}
+<section class="section section-alt" id="reviews">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.reviews.eyebrow }}</p>
+      <h2>{{ t.reviews.title }}</h2>
+      <p class="section-lead">{{ t.reviews.lead }}</p>
+      <div class="rating-line"><span>Google</span><strong>5.0</strong></div>
+      <div class="review-links">
+        {%- if site.google_maps_url %}<a class="btn btn-outline btn-sm" href="{{ site.google_maps_url }}" {{ ext | safe }}>{{ t.reviews.google }} ↗</a>{% endif %}
+        {%- if site.naver_map_url %}<a class="btn btn-outline btn-sm" href="{{ site.naver_map_url }}" {{ ext | safe }}>{{ t.reviews.naver }} ↗</a>{% endif %}
+      </div>
+    </div>
+    <div class="reviews">
+      {%- for r in reviews %}
+      {%- set rtext = (r.text_en or r.text_ko) if lang == "en" else (r.text_ko or r.text_en) -%}
+      {%- if rtext %}
+      <figure class="review">
+        <p class="review-meta"><span class="stars" aria-label="5 stars">★★★★★</span>{% if r.tag %}<span class="tag">{{ r.tag }}</span>{% endif %}</p>
+        <blockquote>{{ rtext }}</blockquote>
+        {%- if r.image %}<a href="{{ r.image }}" {{ ext | safe }} class="review-shot"><img src="{{ r.image }}" alt="Review screenshot" loading="lazy"></a>{% endif %}
+        <figcaption><strong>{{ r.name }}</strong>{% if r.source %} · {{ r.source }}{% endif %}{%- if lang == "en" and r.text_ko and r.text_en %}<span class="muted"> · {{ t.reviews.translated }}</span>{% endif %}</figcaption>
+      </figure>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{# ---------- JOURNAL ---------- #}
+{%- if posts.length %}
+<section class="section" id="journal">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{{ t.blog.eyebrow }}</p><h2>{{ t.blog.latest }}</h2></div>
+      <a class="link-arrow" href="{{ t.blogUrl }}">{{ t.blog.all }} →</a>
+    </div>
+    <div class="post-grid">
+      {%- for post in posts | limit(3) %}
+      {%- include "post-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{# ---------- GALLERY ---------- #}
+<section class="section" id="gallery">
+  <div class="wrap">
+    <p class="eyebrow">{{ t.photos.galleryEyebrow }}</p>
+    <h2>{{ t.photos.galleryTitle }}</h2>
+    <div class="gallery">
+      <figure><img src="/images/shop/interior.jpg" alt="{{ t.photos.interior }}" loading="lazy"><figcaption>{{ t.photos.interior }}</figcaption></figure>
+      <figure><img src="/images/shop/consultation.jpg" alt="{{ t.photos.consultation }}" loading="lazy"><figcaption>{{ t.photos.consultation }}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+{# ---------- VISIT ---------- #}
+<section class="section section-alt" id="visit">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.visit.eyebrow }}</p>
+      <h2>{{ t.visit.title }}</h2>
+      <p class="section-lead">{{ t.visit.lead }}</p>
+      <div class="map">
+        <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q={{ site.address_ko | urlencode }}&z=17&hl={{ lang }}&output=embed"></iframe>
+      </div>
+    </div>
+    <div>
+      <dl class="info">
+        <div><dt>{{ t.visit.address }}</dt><dd>{{ site.address_en if lang == "en" else site.address_ko }}{% if lang == "en" %}<br><span class="muted">{{ site.address_ko }}</span>{% endif %}<br><span class="muted">{{ site.subway_en if lang == "en" else site.subway_ko }}</span></dd></div>
+        <div><dt>{{ t.visit.hours }}</dt><dd>
+          {%- for h in site.hours %}{{ h.days_en if lang == "en" else h.days_ko }} {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+        </dd></div>
+        <div><dt>{{ t.visit.time }}</dt><dd>{{ t.visit.timeValue }}</dd></div>
+        <div><dt>{{ t.visit.contact }}</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% if site.email %}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</dd></div>
+      </dl>
+      <div class="book-list">
+        <a class="book-row primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}><span>{{ t.visit.bookExam }}</span><em>{{ "Online" if lang == "en" else "네이버" }}</em><b aria-hidden="true">↗</b></a>
+        <a class="book-row" href="{{ waLink }}" {{ ext | safe }}><span>{{ t.visit.wa }}</span><em>{{ "Chat" if lang == "en" else "English" }}</em><b aria-hidden="true">↗</b></a>
+        <a class="book-row" href="tel:{{ site.phone }}"><span>{{ t.visit.call }}</span><em>{{ site.phone }}</em><b aria-hidden="true">↗</b></a>
+        <a class="book-row" href="{{ site.google_maps_url }}" {{ ext | safe }}><span>{{ t.visit.maps }}</span><em></em><b aria-hidden="true">↗</b></a>
+        <a class="book-row" href="{{ site.naver_map_url }}" {{ ext | safe }}><span>{{ t.visit.naver }}</span><em></em><b aria-hidden="true">↗</b></a>
+      </div>
     </div>
   </div>
 </section>

@@ -9,7 +9,7 @@ ogType: article
 <article class="post">
   <header class="post-header wrap narrow">
     <a class="link-back" href="{{ t.blogUrl }}">← {{ t.blog.back }}</a>
-    <p class="post-meta">{{ page.date | dateDisplay(lang) }}{% if category %} · {{ category }}{% endif %} · {{ content | readingTime }} {{ "min read" if lang == "en" else "분 분량" }}</p>
+    <p class="post-meta">{{ page.date | dateDisplay(lang) }}{% if category %} · {{ category | topicLabel(t.topics.items) }}{% endif %} · {{ content | readingTime }} {{ "min read" if lang == "en" else "분 분량" }}</p>
     <h1>{{ title }}</h1>
     {%- if description %}<p class="lead">{{ description }}</p>{% endif %}
     <p class="byline">{{ t.blog.by }} <strong>{{ author }}</strong>{% if lang == "en" %}, licensed optician{% endif %}</p>
@@ -25,7 +25,7 @@ ogType: article
     <div class="post-cta">
       <h2>{{ t.blog.ctaTitle }}</h2>
       <p>{{ t.blog.ctaText }}</p>
-      <a class="btn btn-light" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.nav.book }}</a>
+      <a class="btn btn-primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.nav.book }}</a>
     </div>
   </aside>
 </article>

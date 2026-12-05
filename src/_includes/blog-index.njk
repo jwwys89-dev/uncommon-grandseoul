@@ -4,15 +4,43 @@ layout: base.njk
 {%- set t = i18n[lang] -%}
 {%- set posts = collections.posts_en if lang == "en" else collections.posts_ko -%}
 <section class="section page-head">
-  <div class="wrap">
-    <h1>{{ t.blog.title }}</h1>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.blog.eyebrow }}</p>
+      <h1>{{ t.blog.title }}</h1>
+    </div>
     <p class="section-lead">{{ t.blog.lead }}</p>
   </div>
+  <div class="wrap">
+    <nav class="chips" aria-label="Topics">
+      <a href="#all" class="chip">{{ t.blog.allTopics }} <em>{{ posts.length }}</em></a>
+      {%- for tp in t.topics.items %}
+      {%- set n = posts | byCategory(tp.key) | length -%}
+      {%- if n %}<a href="#{{ tp.key }}" class="chip">{{ tp.t }} <em>{{ n }}</em></a>{% endif %}
+      {%- endfor %}
+    </nav>
+  </div>
 </section>
-<section class="section section-tight">
-  <div class="wrap grid-3">
-    {%- for post in posts %}
-    {%- include "post-card.njk" %}
+<section class="section section-tight" id="all">
+  <div class="wrap">
+    {%- for tp in t.topics.items %}
+    {%- set group = posts | byCategory(tp.key) -%}
+    {%- if group.length %}
+    <div class="topic-block" id="{{ tp.key }}">
+      <div class="topic-block-head"><h2>{{ tp.t }}</h2><p>{{ tp.d }}</p></div>
+      <div class="post-grid">
+        {%- for post in group %}{% include "post-card.njk" %}{% endfor %}
+      </div>
+    </div>
+    {%- endif %}
     {%- endfor %}
+    {%- set others = [] -%}
+    {%- for post in posts %}{% set known = false %}{% for tp in t.topics.items %}{% if post.data.category == tp.key %}{% set known = true %}{% endif %}{% endfor %}{% if not known %}{% set _x = others.push(post) %}{% endif %}{% endfor %}
+    {%- if others.length %}
+    <div class="topic-block" id="other">
+      <div class="topic-block-head"><h2>{{ "More" if lang == "en" else "기타" }}</h2></div>
+      <div class="post-grid">{% for post in others %}{% include "post-card.njk" %}{% endfor %}</div>
+    </div>
+    {%- endif %}
   </div>
 </section>

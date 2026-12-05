@@ -2,7 +2,7 @@
 title: 라식·라섹·스마일 후 다시 흐려졌다면, 안경이 답이 될 수 있습니다
 description: 시력교정술 후 야간 빛번짐, 모니터 피로, 근거리 불편이 생기는 이유와 이를 보완하는 안경에 대해 안경사가 설명합니다.
 date: 2026-11-17
-category: 시력
+category: surgery
 image:
 imageAlt:
 draft: false
