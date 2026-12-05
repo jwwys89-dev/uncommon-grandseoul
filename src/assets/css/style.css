@@ -469,3 +469,4 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
 @media (max-width: 700px) { .dir-steps { grid-template-columns: 1fr 1fr; gap: 18px 12px; } .dir-steps p { font-size: .88rem; } }
 @media (max-width: 420px) { .dir-steps { grid-template-columns: 1fr; } }
 .prose .dir-steps { padding-left: 0; }
+

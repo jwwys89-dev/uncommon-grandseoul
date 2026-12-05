@@ -65,7 +65,7 @@
         <a href="{{ t.home }}#topics">{{ t.nav.topics }}</a>
         {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
         <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
-        <a href="{{ t.home }}#visit">{{ t.nav.visit }}</a>
+        <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
       </nav>
       <div class="header-actions">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ 'Menu' if lang == 'en' else '메뉴' }}"><span></span><span></span><span></span></button>
@@ -84,7 +84,7 @@
       <a href="{{ t.home }}#topics">{{ t.nav.topics }}</a>
       {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
       <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
-      <a href="{{ t.home }}#visit">{{ t.nav.visit }}</a>
+      <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
     </nav>
   </header>
 

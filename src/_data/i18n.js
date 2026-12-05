@@ -5,7 +5,8 @@ export default {
     langName: "English",
     home: "/",
     blogUrl: "/blog/",
-    nav: { help: "How we help", exam: "Eye exam", why: "Why us", topics: "Topics", reviews: "Reviews", blog: "Journal", visit: "Visit", book: "Book a visit" },
+    nav: { help: "How we help", exam: "Eye exam", why: "Why us", topics: "Topics", reviews: "Reviews", blog: "Journal", visit: "Find us", book: "Book a visit" },
+    dirUrl: "/directions/",
     metaTitle: "English-Speaking Optician in Seoul (Jonggak) | Uncommon Eyewear",
     metaDescription: "English-speaking optician at Jonggak Station, Seoul. Precise fitting with ZEISS i.Profiler Plus and VISUFIT 1000 for progressive, high-myopia and astigmatism lenses, plus glare filter lenses. Book online or by WhatsApp.",
 
@@ -174,6 +175,7 @@ export default {
       contact: "Contact",
       maps: "Google Maps",
       naver: "Naver Map",
+      dirBtn: "Directions (photos)",
       bookExam: "Book an eye exam",
       wa: "WhatsApp",
       call: "Call"
@@ -228,6 +230,7 @@ export default {
     home: "/ko/",
     blogUrl: "/ko/blog/",
     nav: { help: "서비스", exam: "검사 과정", why: "다른 이유", topics: "어떤 불편이세요", reviews: "리뷰", blog: "블로그", visit: "오시는 길", book: "방문 예약" },
+    dirUrl: "/ko/directions/",
     metaTitle: "종각역 안경원 | 누진다초점·고도근시·프리즘 전문 언커먼아이웨어 그랑서울점",
     metaDescription: "종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler Plus·VISUFIT 1000으로 0.01D, 1mm 단위까지 맞춥니다. 누진다초점·고도근시·난시 정밀 피팅, 라식 후·백내장·녹내장 눈부심 필터렌즈. 예약제 운영.",
 
@@ -390,6 +393,7 @@ export default {
       contact: "연락처",
       maps: "구글 지도",
       naver: "네이버 지도",
+      dirBtn: "찾아오시는 길 (사진)",
       bookExam: "검사·상담 예약",
       wa: "WhatsApp",
       call: "전화 상담"
