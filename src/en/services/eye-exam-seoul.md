@@ -2,17 +2,17 @@
 title: Eye Exam in Seoul in English
 h1: An English-speaking eye exam in Seoul
 eyebrow: Eye exam · Jonggak, Jongno
-description: Need an eye exam in Seoul in English? A licensed optician at Jonggak Station tests your eyes for glasses in English — about 1 hour, ZEISS equipment, no doctor's prescription needed.
+description: Need an eye exam in Seoul in English? A licensed optician at Jonggak Station tests your eyes for glasses in English — a precise exam with ZEISS equipment, no doctor's prescription needed.
 image: /images/shop/exam-room.jpg
 imageAlt: Our exam room with ZEISS VISUFIT 1000 and ZEISS i.Profiler Plus
-answer: "Yes — you can get an eye exam for glasses in English at Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno. A licensed optician tests your eyes himself, in English. It takes about an hour, it's by appointment, and adults don't need a doctor's prescription to get glasses in Korea."
+answer: "Yes — you can get an eye exam for glasses in English at Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno. A licensed optician tests your eyes himself, in English. It's a precise, unhurried exam by appointment, and adults don't need a doctor's prescription to get glasses in Korea."
 serviceFaq:
   - q: Do I need a doctor's prescription to get glasses in Korea?
     a: No. In Korea, licensed opticians can test your eyes and make glasses for adults without an ophthalmologist's prescription. Children aged six and under need a prescription from an eye doctor.
   - q: Is the eye exam really done in English?
     a: Yes. The optician runs the whole exam and consultation in English — from the first questions to choosing lenses and the final fitting.
-  - q: How long does an eye exam take?
-    a: About one hour, including the consultation, the eye exam and lens advice. We work by appointment so you are not rushed.
+  - q: Is the exam rushed?
+    a: No. We work by appointment, so the consultation, the eye exam and lens advice are never rushed. How long it takes depends on your eyes and what you need.
   - q: How much does an eye exam cost?
     a: The eye exam and fitting are free when you buy prescription lenses from us. If you only want an exam, please ask when you book.
   - q: Is an optician the same as an eye doctor?
@@ -26,7 +26,7 @@ related:
   - { t: "Why office workers need a focusing test", url: "/blog/focusing-test-office-workers/" }
 ---
 
-Many optical shops in Seoul can test your eyes in a few minutes. We take about an hour — because a prescription is only as good as the questions asked before it.
+Many optical shops in Seoul can test your eyes in a few minutes. We take the time a precise exam needs — because a prescription is only as good as the questions asked before it.
 
 ## What happens during the exam
 

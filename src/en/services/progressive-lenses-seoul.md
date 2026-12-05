@@ -14,7 +14,7 @@ serviceFaq:
   - q: Are expensive progressive lenses always better?
     a: Premium designs give wider clear areas and less distortion, but the fitting matters more than the price. Some people are perfectly comfortable with a more affordable design — trial wear shows you which.
   - q: How long does it take to make progressive lenses in Korea?
-    a: Progressive lenses are usually made to order and take several days. We give you a pick-up date at your visit.
+    a: Progressive lenses are made to order. At our shop they can be ready in as little as 48 hours; we give you a pick-up date at your visit.
   - q: How long does it take to get used to progressive lenses?
     a: Most people adapt within one to two weeks if the lenses are fitted correctly. We check in with every progressive wearer two weeks after pick-up.
   - q: Are progressives right for every job?

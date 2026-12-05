@@ -30,7 +30,7 @@ At a careful optical shop, an exam for glasses usually includes:
 4. **Binocular vision checks** to see how your two eyes work together. This is often skipped in quick exams, and it is the reason some people get headaches from "correct" glasses.
 5. **Frame and fitting measurements** so the optical centre of each lens sits in front of your pupil.
 
-At our shop we set aside about one hour per appointment, so none of these steps is rushed.
+At our shop every visit is by appointment, so none of these steps is rushed.
 
 ## How long does it take?
 
@@ -38,11 +38,10 @@ It depends on the lens:
 
 | Lens type | Typical timing |
 |---|---|
-| Common single-vision lenses | Often same day or next day |
-| High-index, tinted or special coatings | A few days |
-| Progressive (multifocal) lenses | Usually several days, made to order |
+| Single-vision lenses | Same day at our shop |
+| Progressive (multifocal) lenses | As little as 48 hours at our shop, made to order |
 
-We will always give you a pick-up date at the end of your visit.
+Special tints or coatings can take longer; we will always give you a pick-up date at the end of your visit. If you're visiting Seoul, see [getting glasses in Seoul as a visitor](/get-glasses-in-seoul/).
 
 ## What should I bring?
 
@@ -55,7 +54,7 @@ We will always give you a pick-up date at the end of your visit.
 
 Prices vary widely with the frame and lens, so be wary of any single "price for glasses." What matters is that the shop explains **what you are paying for** — lens material, thickness, coatings and design — before you decide. Ask for the total price including lenses before ordering.
 
-Long-term residents generally pay the standard price. Short-term visitors may be eligible for a tax-free purchase — bring your passport and ask at checkout.
+Long-term residents generally pay the standard price. Short-term visitors can buy tax-free and claim the refund at the airport when they leave.
 
 ## How to choose an optical shop
 

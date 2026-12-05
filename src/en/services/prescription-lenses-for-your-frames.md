@@ -14,7 +14,7 @@ serviceFaq:
   - q: Is the eye exam included?
     a: Yes. When you buy prescription lenses from us, the eye exam and the fitting are free.
   - q: How long does it take?
-    a: Simple single-vision lenses can be quick; tinted, high-index and progressive lenses are made to order and usually take several days. We give you a date at your visit.
+    a: Single-vision lenses are ready the same day. Progressive lenses take as little as 48 hours; special tints or coatings can take longer. We give you a date at your visit.
   - q: Can you make progressive lenses for my own frame?
     a: Often, yes — as long as the frame is tall enough for the reading zone and sits stably on your face. We fit the frame first, then measure.
 related:
@@ -28,7 +28,7 @@ Many visitors to Seoul fall in love with a pair of Korean frames or sunglasses �
 ## How it works
 
 1. **Bring the frame.** We check its condition, shape and lens curve, and tell you honestly whether it suits prescription lenses.
-2. **Eye exam in English.** About an hour, with ZEISS equipment — free when you buy lenses from us.
+2. **Precise eye exam in English.** With ZEISS equipment — free when you buy lenses from us.
 3. **Fit the frame first.** We adjust it to sit level on your face, then measure where each pupil sits.
 4. **Choose your lenses.** Clear, tinted for sunglasses, photochromic, high-index for strong prescriptions, or progressive.
 5. **Pick up and final fitting.**

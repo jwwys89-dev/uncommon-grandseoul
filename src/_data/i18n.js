@@ -14,7 +14,7 @@ export default {
       title: "English-speaking optician in Jongno, Seoul",
       name: "Uncommon Eyewear Gran Seoul",
       lead: "Eye exams, lens advice, fitting and follow-up — all explained in English. We listen to what bothers you, measure precisely, and finish your glasses to fit your face.",
-      note: "100% appointment-based · about 1 hour per visit",
+      note: "100% appointment-based · precise eye exams",
       cta: "Book an eye exam",
       links: { visit: "Location & hours", wa: "Message on WhatsApp" },
       facts: [
@@ -59,12 +59,12 @@ export default {
         { q: "Where can I find an English-speaking optician in Seoul?", a: "Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno, central Seoul. The licensed optician runs the eye exam, lens consultation and fitting himself, in English." },
         { q: "Is the consultation really in English?", a: "Yes. The optician consults in English directly, from the eye exam through to lens selection and pick-up." },
         { q: "Can I walk in without a booking?", a: "We are appointment-based so we can give each person enough time. Please book online or message us first — we will do our best to fit you in." },
-        { q: "How long does it take to get my glasses?", a: "It depends on the lenses. Many single-vision lenses are ready quickly; progressive and special-order lenses usually take several days. We give you a date at your visit." },
+        { q: "How long does it take to get my glasses?", a: "Single-vision glasses are ready the same day. Progressive lenses take as little as 48 hours; special tints or coatings can take longer. We give you a date at your visit." },
         { q: "Can I get glasses the same day in Seoul?", a: "Many simple single-vision lenses can be ready quickly. Progressive, high-index, tinted and other made-to-order lenses usually take several days. We focus on getting the measurement and fitting right rather than on speed, and we give you a pick-up date at your visit." },
         { q: "Can you put prescription lenses in my Gentle Monster or other frames?", a: "Usually, yes — depending on the frame's shape and condition. Bring frames or sunglasses you already own and we will check them first. The eye exam and fitting are free when you buy lenses from us." },
         { q: "Do you adjust glasses bought somewhere else?", a: "Yes, including high-end and rimless frames such as Chrome Hearts and LINDBERG. Fitting is free with lenses bought from us; for frames bought elsewhere there is a fitting fee." },
         { q: "Can I bring my prescription from home?", a: "Yes. Bring your current glasses and any prescription you have. We compare it with our own measurements and explain any difference." },
-        { q: "Can tourists get a tax refund?", a: "Short-term visitors may be eligible for a tax-free purchase. Bring your passport and ask us at checkout. Long-term residents are generally not eligible." }
+        { q: "Can tourists get a tax refund?", a: "Short-term visitors can buy tax-free; we give you the paperwork at checkout and you claim the refund at the airport. Long-term residents are generally not eligible." }
       ]
     },
 
@@ -72,7 +72,7 @@ export default {
       eyebrow: "Uncommon eye examination",
       title: "Good glasses start with listening",
       lead: "We hear how you live and work, examine your eyes, make sure you understand the results, and then finish your glasses to fit your face.",
-      stats: [ { k: "1 hour", v: "per appointment" }, { k: "5 steps", v: "from consultation to follow-up" } ],
+      stats: [ { k: "1:1", v: "one optician, start to finish" }, { k: "5 steps", v: "from consultation to follow-up" } ],
       steps: [
         { tag: "Listen", t: "We listen first", d: "Your work, hobbies, screens, driving — and what bothers you about your current glasses." },
         { tag: "Examine", t: "We examine carefully", d: "Refraction to 0.01 D, binocular balance, focusing and eye alignment." },
@@ -158,7 +158,9 @@ export default {
       lead: "Real reviews from customers who had their glasses made with us.",
       google: "Google reviews",
       naver: "Naver reviews",
-      translated: "Translated from Korean"
+      translated: "Translated from Korean",
+      original: "See the original review (Korean screenshot)",
+      serviceLead: "Real Naver reviews from customers who came for this service, translated from Korean."
     },
 
     visit: {
@@ -168,7 +170,7 @@ export default {
       address: "Address",
       hours: "Hours",
       time: "Time needed",
-      timeValue: "About 1 hour for an exam and consultation",
+      timeValue: "Precise exam and consultation, never rushed",
       contact: "Contact",
       maps: "Google Maps",
       naver: "Naver Map",
@@ -188,7 +190,7 @@ export default {
       back: "All articles",
       allTopics: "All",
       ctaTitle: "Questions about your eyes?",
-      ctaText: "Book an hour with the optician — in English.",
+      ctaText: "Book a visit with the optician — in English.",
       other: "이 글을 한국어로 읽기"
     },
     about: {
@@ -234,7 +236,7 @@ export default {
       title: "종각역 안경원",
       name: "언커먼아이웨어 그랑서울점",
       lead: "시력검사·렌즈 상담부터 피팅과 사후관리까지. 생활 속 불편을 듣고, 정밀하게 측정해, 얼굴에 맞게 안경을 완성합니다.",
-      note: "100% 예약제 · 1회 상담 약 1시간",
+      note: "100% 예약제 · 정밀 시력검사",
       cta: "시력검사·안경 상담 예약",
       links: { visit: "위치·영업시간", wa: "전화로 먼저 물어보기" },
       facts: [
@@ -276,7 +278,7 @@ export default {
       title: "방문 전 궁금한 점",
       items: [
         { q: "예약 없이 방문해도 되나요?", a: "예약제로 운영하고 있어 미리 연락 주시면 기다림 없이 충분한 시간을 드릴 수 있습니다. 방문 전 연락 주시면 최대한 시간을 맞춰 드립니다." },
-        { q: "상담 시간이 얼마나 걸리나요?", a: "검사와 상담에 약 1시간이 걸립니다." },
+        { q: "안경은 언제 받을 수 있나요?", a: "단초점 렌즈는 당일 완성되고, 누진다초점은 가장 빠르면 48시간 이내에 받으실 수 있습니다. 특수 착색·코팅은 더 걸릴 수 있습니다." },
         { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2주 뒤 적응까지 확인합니다." },
         { q: "안과 처방전이 있어야 하나요?", a: "만 6세 이하 아동을 제외하면 안경사가 직접 검사해 안경을 맞출 수 있습니다. 검사 중 안과 진료가 필요해 보이면 말씀드립니다." }
       ]
@@ -286,7 +288,7 @@ export default {
       eyebrow: "Uncommon eye examination",
       title: "좋은 안경은 충분히 듣는 데서 시작됩니다",
       lead: "생활 환경을 듣고, 눈의 상태를 검사하고, 결과를 함께 이해한 뒤 얼굴에 맞춰 완성합니다.",
-      stats: [ { k: "1시간", v: "예약당 전담 상담" }, { k: "5단계", v: "상담부터 사후관리까지" } ],
+      stats: [ { k: "1:1", v: "안경사 한 명이 처음부터 끝까지" }, { k: "5단계", v: "상담부터 사후관리까지" } ],
       steps: [
         { tag: "Listen", t: "먼저 듣습니다", d: "직업과 취미, 화면 사용, 운전, 지금 안경의 불편한 점을 충분히 듣습니다." },
         { tag: "Examine", t: "꼼꼼히 검사합니다", d: "0.01D 단위 굴절검사, 양안 균형, 조절력과 사위까지 확인합니다." },
@@ -372,7 +374,9 @@ export default {
       lead: "실제로 안경을 맞추신 분들이 남겨 주신 리뷰입니다.",
       google: "구글 리뷰",
       naver: "네이버 리뷰",
-      translated: "Translated from Korean"
+      translated: "Translated from Korean",
+      original: "리뷰 원문 캡처 보기",
+      serviceLead: "이 서비스를 받으신 분들이 네이버에 남겨 주신 실제 리뷰입니다."
     },
 
     visit: {
@@ -382,7 +386,7 @@ export default {
       address: "주소",
       hours: "시간",
       time: "소요",
-      timeValue: "검사·상담 약 1시간",
+      timeValue: "서두르지 않는 정밀 검사·상담",
       contact: "연락처",
       maps: "구글 지도",
       naver: "네이버 지도",
@@ -402,7 +406,7 @@ export default {
       back: "전체 글",
       allTopics: "전체",
       ctaTitle: "눈 때문에 고민이신가요?",
-      ctaText: "예약하시면 안경사와 1시간 동안 충분히 상담하실 수 있습니다.",
+      ctaText: "예약하시면 안경사와 충분히 상담하실 수 있습니다.",
       other: "Read this article in English"
     },
     about: {

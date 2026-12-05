@@ -1,0 +1,11 @@
+{%- set rtext = (r.text_en or r.text_ko) if lang == "en" else (r.text_ko or r.text_en) -%}
+{%- if rtext %}
+<figure class="review">
+  <p class="review-meta"><span class="stars" aria-label="5 stars">★★★★★</span>{% if r.tag %}<span class="tag">{{ r.tag }}</span>{% endif %}</p>
+  <blockquote>{{ rtext }}</blockquote>
+  <figcaption><strong>{{ r.name }}</strong>{% if r.source %} · {{ r.source }}{% endif %}{%- if lang == "en" and r.text_ko and r.text_en %}<span class="muted"> · {{ t.reviews.translated }}</span>{% endif %}</figcaption>
+  {%- if r.image %}
+  <details class="review-shot"><summary>{{ t.reviews.original }}</summary><img src="{{ r.image }}" alt="{{ t.reviews.original }}" loading="lazy" width="720"></details>
+  {%- endif %}
+</figure>
+{%- endif %}

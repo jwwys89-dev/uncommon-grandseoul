@@ -1,0 +1,20 @@
+---
+permalink: /book/
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit — {{ site.name_en }}</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ site.booking_url }}">
+<link rel="canonical" href="{{ site.url }}/">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#1a1a1a}a{color:#0b63ce}</style>
+</head>
+<body>
+<p>Opening our booking page… <a href="{{ site.booking_url }}">Book a visit</a> · <a href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a></p>
+<script>location.replace({{ site.booking_url | dump | safe }});</script>
+</body>
+</html>

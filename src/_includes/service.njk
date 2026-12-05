@@ -26,6 +26,21 @@ layout: base.njk
         {{ content | safe }}
       </div>
 
+      {%- set pageReviews = [] %}
+      {%- for r in reviews %}{% if r.pages and (page.fileSlug in r.pages) %}{% set pageReviews = (pageReviews.push(r), pageReviews) %}{% endif %}{% endfor %}
+      {%- if pageReviews.length %}
+      <section class="service-reviews" aria-labelledby="rev-h">
+        <h2 id="rev-h">{{ t.reviews.title }}</h2>
+        <p class="muted">{{ t.reviews.serviceLead }}</p>
+        <div class="reviews">
+          {%- for r in pageReviews %}
+          {% include "review-card.njk" %}
+          {%- endfor %}
+        </div>
+        <p><a href="{{ site.naver_map_url }}" target="_blank" rel="noopener">{{ t.reviews.naver }} ↗</a></p>
+      </section>
+      {%- endif %}
+
       {%- if serviceFaq %}
       <section class="service-faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Frequently asked questions</h2>

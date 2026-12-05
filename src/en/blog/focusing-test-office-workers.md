@@ -42,4 +42,4 @@ If your eyes feel tired by mid-afternoon, or text seems to blur after a long day
 
 ## Come and try it
 
-Don't just look at frames. Come and have a proper eye exam. Book a visit — the consultation is in English and takes about an hour.
+Don't just look at frames. Come and have a proper eye exam. Book a visit — the consultation is in English and never rushed.

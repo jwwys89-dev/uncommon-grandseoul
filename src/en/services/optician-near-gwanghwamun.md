@@ -16,6 +16,7 @@ serviceFaq:
   - q: Do you speak English?
     a: Yes. The optician consults in English throughout the eye exam, lens selection and fitting.
 related:
+  - { t: "Step-by-step photo directions", url: "/directions/" }
   - { t: "Eye exam in Seoul in English", url: "/eye-exam-seoul/" }
   - { t: "Progressive lenses in Seoul", url: "/progressive-lenses-seoul/" }
   - { t: "How to get glasses in Seoul as a foreigner", url: "/blog/getting-glasses-in-seoul/" }
@@ -34,6 +35,8 @@ Show the Korean address to a taxi driver, or search "언커먼아이웨어 그�
 - **By subway:** Jonggak Station (Line 1) — follow the underground passage to Gran Seoul and go to B1.
 - **From Gwanghwamun:** Gran Seoul is a short walk east along Jong-ro.
 - **Nearby hotels:** Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun are both close by.
+
+**→ [Step-by-step photo directions](/directions/)** from Jonggak Station, the street and the car park.
 
 ## Areas we often see customers from
 

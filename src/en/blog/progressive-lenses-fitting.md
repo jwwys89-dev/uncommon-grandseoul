@@ -55,4 +55,4 @@ If you have never worn progressive lenses, it is hard to know what to expect. We
 
 If something still doesn't feel right after a couple of weeks, come back. Small adjustments to the frame often solve it.
 
-Thinking about progressive lenses? Message us on WhatsApp to book an hour with the optician — in English.
+Thinking about progressive lenses? Message us on WhatsApp to book a visit with the optician — in English.
