@@ -65,4 +65,4 @@ Seoul has optical shops on almost every corner. A few signs of a good one:
 - They **check the fit on your face** when you pick up the glasses, and adjust it.
 - They are happy to **see you again** if something doesn't feel right.
 
-If you would like an exam and consultation in English, send us a message on WhatsApp. We are a few steps from Jonggak Station, in Grand Seoul B1.
+If you would like an exam and consultation in English, send us a message on WhatsApp. We are a few steps from Jonggak Station, in Gran Seoul B1.

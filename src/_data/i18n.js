@@ -5,9 +5,9 @@ export default {
     langName: "English",
     home: "/",
     blogUrl: "/blog/",
-    nav: { services: "Services", tech: "Technology", visit: "Visit", blog: "Journal", book: "Book a visit" },
-    metaTitle: "English-Speaking Optician in Jongno, Seoul | Uncommon Eyewear Grand Seoul",
-    metaDescription: "Eye exams and glasses in English near Jonggak Station, Seoul. Progressive lens specialist with ZEISS i.Profiler Plus and VisuFit 1000. Book by WhatsApp.",
+    nav: { services: "Services", tech: "Technology", reviews: "Reviews", visit: "Visit", blog: "Journal", book: "Book a visit" },
+    metaTitle: "English-Speaking Optician in Jongno, Seoul | Uncommon Eyewear Gran Seoul",
+    metaDescription: "English-speaking optician at Jonggak Station, Seoul. Precise fitting with ZEISS i.Profiler Plus and VisuFit 1000 for progressive, high-myopia and astigmatism lenses, plus glare filter lenses. Book by WhatsApp.",
     hero: {
       eyebrow: "Optician in Jongno, Seoul · English spoken",
       title: "Glasses made properly, explained in English.",
@@ -17,16 +17,28 @@ export default {
     },
     trust: [
       { k: "15 yrs", v: "licensed optician experience" },
-      { k: "1 hour", v: "dedicated time per appointment" },
-      { k: "ZEISS", v: "i.Profiler Plus & VisuFit 1000" },
+      { k: "4,000+", v: "progressive lens fittings" },
+      { k: "5.0", v: "Google rating" },
       { k: "English", v: "consultation, start to finish" }
     ],
     why: {
-      title: "Why expats in Seoul choose us",
-      items: [
-        { t: "No language barrier", d: "Your eye exam, lens options and fitting are explained in English by the optician himself — not through a translation app." },
-        { t: "Appointment-based", d: "We work by reservation so each person gets about an hour of uninterrupted attention. No rushed test, no queue." },
-        { t: "Glasses are medical devices", d: "We make sure you understand your prescription and why each lens choice matters before anything is ordered." }
+      title: "Why people choose us",
+      groups: [
+        { h: "The optician", items: [
+          { t: "15 years as an optician", d: "Making glasses since 2011." },
+          { t: "4,000+ progressive lens fittings", d: "Each one followed up two weeks later to make sure you've adapted." },
+          { t: "Two years at an optical shop in Shanghai", d: "I know what it's like to sort out glasses in a foreign language." }
+        ]},
+        { h: "The eye exam", items: [
+          { t: "ZEISS i.Profiler Plus", d: "Measures higher-order aberrations — one of the causes of glare and halos at night." },
+          { t: "ZEISS VISUFIT 1000", d: "A 3D scan of your face to place each lens precisely." },
+          { t: "Prism & binocular vision tests", d: "To find the cause of double vision and eye strain." }
+        ]},
+        { h: "The fitting", items: [
+          { t: "Google rating 5.0", d: "The thing customers praise most is the fit." },
+          { t: "Chrome Hearts, rimless and other high-end frames", d: "20–60 minutes of careful adjustment." },
+          { t: "Progressive lens trial wear", d: "Try progressives before you decide." }
+        ]}
       ]
     },
     services: {
@@ -38,16 +50,52 @@ export default {
         { t: "Prism & binocular vision", d: "Prism lenses for eye-alignment and binocular vision problems such as double vision, eye strain or headaches." },
         { t: "After LASIK / LASEK / SMILE", d: "Glasses for residual blur, night-driving glare or new near-vision needs after refractive surgery." },
         { t: "Eye exams for glasses", d: "Detailed refraction and binocular vision checks for an accurate glasses prescription." },
-        { t: "Repairs & adjustments", d: "Frame adjustments to fit your face — ears, nose and all-day comfort." }
+        { t: "Glare filter lenses", d: "Special filter lenses that can ease glare and light sensitivity — helpful after LASIK and for people with cataract, glaucoma or retinal conditions." }
       ]
     },
-    tech: {
-      title: "Measured, not guessed",
-      lead: "Good lenses can still feel wrong if they are measured badly. We use two ZEISS systems that most optical shops do not have.",
+    fit: {
+      title: "Sharp at every angle",
+      lead: "Our customers say it most often in their reviews: no blur when they look to the side, down to read, or through the edge of the lens. That comes from three things done in the right order.",
       items: [
-        { t: "ZEISS i.Profiler Plus", d: "Maps how your eye actually focuses light — including in low light — so your prescription can be refined beyond a standard test." },
-        { t: "ZEISS VisuFit 1000", d: "A 3D camera system that measures exactly where your eyes sit behind the frame, so the lens centre lines up with your pupil." }
+        { n: "1", t: "A level, stable fit", d: "We adjust the temples, frame tilt and nose pads to your face first, so the glasses sit level and don't slide down during the day." },
+        { n: "2", t: "Lens centre designed for that position", d: "Only then do we measure where each pupil sits behind the fitted frame, and design the optical centre of the lens to match — to the millimetre." },
+        { n: "3", t: "A prescription refined to 0.01 D", d: "Your prescription is fine-tuned in 0.01-dioptre steps, not just the usual 0.25 D steps, so the result is crisp rather than “close enough”." }
+      ],
+      note: "This matters most for progressive lenses, high myopia and astigmatism, where a small error is easy to see."
+    },
+    tech: {
+      title: "Measured to 0.01 D and 1 mm",
+      lead: "Good lenses can still look blurry if they are measured badly. We use two ZEISS systems that are rarely found together in optical shops in Korea.",
+      stats: [
+        { k: "0.01 D", v: "prescription precision" },
+        { k: "1 mm", v: "lens centring precision" }
+      ],
+      items: [
+        { t: "ZEISS i.Profiler Plus", d: "Measures how your eye actually focuses light across the whole pupil — including in low light — so your prescription can be refined in 0.01 D steps beyond a standard test." },
+        { t: "ZEISS VisuFit 1000", d: "A 3D camera system that measures exactly where your eyes sit behind your chosen frame, so the optical centre of each lens lines up with your pupil to within a millimetre." }
       ]
+    },
+    filter: {
+      title: "Less glare, more comfort",
+      lead: "Some eyes struggle with bright light: headlights at night, sunlight, office lighting or screens. We carry special filter lenses that cut the part of the light that causes most glare, which can make everyday vision more comfortable.",
+      whoTitle: "Often helpful for people with",
+      who: [
+        "Glare, halos or night-driving trouble after LASIK, LASEK or SMILE",
+        "Cataract (before or after surgery)",
+        "Glaucoma",
+        "Retinal conditions such as macular degeneration",
+        "General light sensitivity or eye strain"
+      ],
+      disclaimer: "Filter lenses do not treat eye disease. They are a comfort aid that works alongside your eye doctor's care. We'll let you try them in the shop before you decide.",
+      cta: "Ask about filter lenses"
+    },
+    reviews: {
+      title: "What our customers say",
+      lead: "Real reviews from customers who had their glasses made with us.",
+      more: "Read more reviews",
+      google: "Google reviews",
+      naver: "Naver reviews",
+      translated: "Translated from Korean"
     },
     process: {
       title: "How a visit works",
@@ -55,7 +103,7 @@ export default {
         { t: "Book", d: "Send us a WhatsApp message or book via Google Maps. Tell us briefly what you need." },
         { t: "Consult & test", d: "We talk through your daily life and vision, then run a full eye exam for glasses — about an hour." },
         { t: "Choose", d: "Pick a frame and lenses with clear explanations and prices, no pressure." },
-        { t: "Pick up & fit", d: "Most glasses are ready in a few days. We adjust them on your face and check your vision again." }
+        { t: "Pick up & fit", d: "Most glasses are ready in a few days. We adjust them on your face and check your vision again — and for progressives, we check in again two weeks later." }
       ]
     },
     faq: {
@@ -102,9 +150,9 @@ export default {
     langName: "한국어",
     home: "/ko/",
     blogUrl: "/ko/blog/",
-    nav: { services: "전문 분야", tech: "검사 장비", visit: "오시는 길", blog: "블로그", book: "예약하기" },
+    nav: { services: "전문 분야", tech: "검사 장비", reviews: "리뷰", visit: "오시는 길", blog: "블로그", book: "예약하기" },
     metaTitle: "종각역 안경원 | 누진다초점·고도근시·프리즘 전문 언커먼아이웨어 그랑서울점",
-    metaDescription: "종각역 그랑서울 지하 1층 안경원. 15년 경력 안경사가 ZEISS i.Profiler Plus, VisuFit 1000으로 정밀 측정합니다. 누진다초점, 고도근시, 프리즘, 시력교정술 후 안경 전문. 예약제 운영.",
+    metaDescription: "종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler Plus·VisuFit 1000으로 0.01D, 1mm 단위까지 맞춥니다. 누진다초점·고도근시·난시 정밀 피팅, 라식 후·백내장·녹내장 눈부심 필터렌즈. 예약제 운영.",
     hero: {
       eyebrow: "종각역 그랑서울 B1 · 예약제 안경원",
       title: "안경은 의료기기입니다. 제대로 이해하고 맞추세요.",
@@ -114,16 +162,28 @@ export default {
     },
     trust: [
       { k: "15년", v: "안경사 경력" },
-      { k: "1시간", v: "예약당 전담 상담" },
-      { k: "ZEISS", v: "i.Profiler Plus · VisuFit 1000" },
-      { k: "English", v: "외국인 영어 상담 가능" }
+      { k: "4,000건+", v: "누진다초점 피팅" },
+      { k: "5.0", v: "구글 리뷰 평점" },
+      { k: "1시간", v: "예약당 전담 상담" }
     ],
     why: {
       title: "언커먼아이웨어 그랑서울점이 다른 이유",
-      items: [
-        { t: "예약제 1:1 상담", d: "예약제로 운영해 한 분께 약 1시간을 온전히 씁니다. 서두르는 검사도, 기다리는 줄도 없습니다." },
-        { t: "이해하고 맞추는 안경", d: "처방이 왜 이렇게 나왔는지, 렌즈마다 무엇이 다른지 충분히 설명드린 뒤에 주문합니다." },
-        { t: "외국인 영어 상담", d: "검사부터 렌즈 선택, 수령까지 안경사가 직접 영어로 상담합니다. 외국인 동료·가족분께도 소개해 주세요." }
+      groups: [
+        { h: "사람", items: [
+          { t: "안경사 15년", d: "2011년부터 한 길" },
+          { t: "누진다초점 4,000건 이상", d: "착용 2주 뒤 적응까지 확인" },
+          { t: "상하이 안경원 2년", d: "외국어로 안경 맞추는 불편을 직접 겪어봄. 외국인 손님도 영어로 상담합니다." }
+        ]},
+        { h: "검사", items: [
+          { t: "ZEISS i.Profiler Plus", d: "야간 빛번짐의 원인 중 하나인 고위수차 분석" },
+          { t: "ZEISS VISUFIT 1000", d: "얼굴 3D 측정으로 렌즈 위치를 정밀하게 설계" },
+          { t: "프리즘·양안시 검사", d: "복시와 눈 피로의 원인 확인" }
+        ]},
+        { h: "피팅", items: [
+          { t: "구글 리뷰 5.0", d: "가장 많이 나온 칭찬이 \"피팅\"" },
+          { t: "크롬하츠, 림리스 등 고가 프레임", d: "20~60분 정밀 조정" },
+          { t: "누진다초점 체험착용", d: "써 보고 결정" }
+        ]}
       ]
     },
     services: {
@@ -135,16 +195,52 @@ export default {
         { t: "프리즘 · 양안시 이상", d: "사시·사위, 복시, 눈의 피로와 두통 등 양안시 문제를 프리즘 렌즈로 개선합니다." },
         { t: "시력교정술 후 안경", d: "라식·라섹·스마일 후 남은 흐림, 야간 빛번짐, 근거리 불편을 안경으로 보완합니다." },
         { t: "정밀 시력검사", d: "굴절검사와 양안시 기능 검사로 정확한 안경 도수를 찾습니다." },
-        { t: "안경 피팅 · 수리", d: "귀, 코, 하루 종일의 착용감까지 얼굴에 맞게 조정합니다." }
+        { t: "눈부심 필터렌즈", d: "빛번짐과 눈부심을 줄여 주는 특수 필터렌즈. 라식·라섹 후, 백내장·녹내장·망막 질환이 있는 분께 도움이 됩니다." }
       ]
     },
-    tech: {
-      title: "감이 아니라 측정으로",
-      lead: "좋은 렌즈도 측정이 틀리면 불편합니다. 대부분의 안경원에는 없는 ZEISS 장비 두 가지를 사용합니다.",
+    fit: {
+      title: "어느 방향으로 봐도 선명하게",
+      lead: "리뷰에서 가장 많이 듣는 말입니다. 옆을 볼 때도, 아래로 내려 읽을 때도, 렌즈 가장자리로 봐도 흐리지 않다는 것. 비결은 세 가지를 올바른 순서로 하는 데 있습니다.",
       items: [
-        { t: "ZEISS i.Profiler Plus", d: "어두운 환경을 포함해 눈이 실제로 빛을 어떻게 모으는지 분석해, 일반 검사보다 한 단계 더 정밀하게 도수를 다듬습니다." },
-        { t: "ZEISS VisuFit 1000", d: "3D 카메라로 테 안에서 눈의 위치를 정확히 측정해, 렌즈 중심을 동공에 정확히 맞춥니다." }
+        { n: "1", t: "수평이 맞고 흘러내리지 않는 피팅", d: "다리 각도, 경사각, 코받침을 얼굴에 먼저 맞춰 안경이 수평을 이루고 하루 종일 흘러내리지 않게 합니다." },
+        { n: "2", t: "그 위치에 맞춘 렌즈 초점 설계", d: "피팅이 끝난 상태에서 테 안의 동공 위치를 측정하고, 렌즈의 광학 중심을 1mm 단위로 그 위치에 맞춰 설계합니다." },
+        { n: "3", t: "0.01D 단위로 다듬은 도수", d: "일반적인 0.25D 단위가 아니라 0.01D 단위로 도수를 다듬어 '대충 맞는' 안경이 아니라 선명한 안경을 만듭니다." }
+      ],
+      note: "작은 오차도 바로 느껴지는 누진다초점, 고도근시, 난시 안경에서 특히 차이가 큽니다."
+    },
+    tech: {
+      title: "0.01D, 1mm까지 맞추는 장비",
+      lead: "좋은 렌즈도 측정이 틀리면 흐리게 보입니다. 전국에서도 함께 갖춘 곳이 드문 ZEISS 장비 두 가지를 사용합니다.",
+      stats: [
+        { k: "0.01D", v: "도수 정밀도" },
+        { k: "1mm", v: "렌즈 중심 정밀도" }
+      ],
+      items: [
+        { t: "ZEISS i.Profiler Plus", d: "어두운 환경을 포함해 동공 전체에서 눈이 빛을 어떻게 모으는지 분석해, 일반 검사보다 정밀하게 0.01D 단위로 도수를 다듬습니다." },
+        { t: "ZEISS VisuFit 1000", d: "3D 카메라로 고르신 테 안에서 눈의 위치를 측정해, 렌즈의 광학 중심을 동공에 1mm 이내로 맞춥니다." }
       ]
+    },
+    filter: {
+      title: "눈부심은 줄이고, 편안함은 높이고",
+      lead: "야간 운전 중 헤드라이트, 햇빛, 사무실 조명이나 모니터 빛이 유독 힘든 눈이 있습니다. 눈부심을 많이 일으키는 빛을 걸러 주는 특수 필터렌즈로 일상의 시야를 더 편안하게 만들어 드립니다.",
+      whoTitle: "이런 분들께 도움이 됩니다",
+      who: [
+        "라식·라섹·스마일 후 빛번짐, 달무리, 야간 운전 불편",
+        "백내장 (수술 전·후)",
+        "녹내장",
+        "황반변성 등 망막 질환",
+        "평소 빛에 예민하거나 눈이 쉽게 피로한 분"
+      ],
+      disclaimer: "필터렌즈는 눈 질환을 치료하는 것이 아니라, 안과 치료와 함께 일상의 불편을 덜어 주는 보조 도구입니다. 매장에서 직접 체험해 보신 뒤 결정하실 수 있습니다.",
+      cta: "필터렌즈 상담 예약"
+    },
+    reviews: {
+      title: "고객 리뷰",
+      lead: "실제로 안경을 맞추신 분들이 남겨 주신 리뷰입니다.",
+      more: "리뷰 더 보기",
+      google: "구글 리뷰",
+      naver: "네이버 리뷰",
+      translated: "Translated from Korean"
     },
     process: {
       title: "방문 과정",
@@ -152,7 +248,7 @@ export default {
         { t: "예약", d: "네이버·카카오맵 예약 또는 전화로 예약해 주세요." },
         { t: "상담 · 검사", d: "생활 환경과 불편한 점을 듣고 정밀 검사를 진행합니다. 약 1시간 소요됩니다." },
         { t: "선택", d: "테와 렌즈를 충분한 설명과 함께, 부담 없이 고르실 수 있습니다." },
-        { t: "수령 · 피팅", d: "완성된 안경을 얼굴에 맞게 조정하고 시력을 다시 확인합니다." }
+        { t: "수령 · 피팅", d: "완성된 안경을 얼굴에 맞게 조정하고 시력을 다시 확인합니다. 누진다초점은 2주 뒤 적응까지 확인합니다." }
       ]
     },
     faq: {

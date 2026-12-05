@@ -1,4 +1,4 @@
-/* Uncommon Eyewear Grand Seoul — site styles */
+/* Uncommon Eyewear Gran Seoul — site styles */
 :root {
   --ink: #1b1f1d;
   --ink-soft: #4a524e;
@@ -187,3 +187,41 @@ p { margin: 0 0 1em; }
   .lang-switch { padding: 4px 10px; font-size: .82rem; }
   .btn-sm { padding: 8px 12px; font-size: .82rem; }
 }
+
+/* Fit steps, stats, filter lenses, reviews */
+.section-alt + .section-alt { border-top: 1px solid var(--line); }
+.flush { margin-bottom: 0; }
+.fit-steps { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.fit-steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px; }
+.fit-steps p { color: var(--ink-soft); margin: 0; }
+.fit-n { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; align-items: center; justify-content: center; font-family: var(--serif); margin-bottom: 16px; }
+.fit-note { margin: 28px 0 0; font-weight: 500; }
+.stat-row { display: flex; gap: 40px; margin: -8px 0 8px; }
+.stat strong { display: block; font: 600 2.6rem/1 var(--serif); color: var(--accent); }
+.stat span { font-size: .9rem; color: var(--ink-soft); }
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.filter-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.checks { list-style: none; padding: 0; margin: 0 0 20px; }
+.checks li { padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); position: relative; }
+.checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+.disclaimer { font-size: .88rem; color: var(--ink-soft); margin: 0; }
+.review-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.reviews { columns: 3; column-gap: 24px; }
+.review { break-inside: avoid; margin: 0 0 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.stars { color: #e0a321; letter-spacing: 2px; font-size: .95rem; }
+.review-tag { display: inline-block; margin: 10px 0 0; font-size: .8rem; background: var(--paper-2); border-radius: 99px; padding: 2px 10px; color: var(--ink-soft); }
+.review blockquote { margin: 12px 0 16px; font-size: 1.02rem; line-height: 1.65; }
+.review-shot img { border-radius: 10px; border: 1px solid var(--line); margin-bottom: 14px; }
+.review figcaption { font-size: .88rem; }
+@media (max-width: 960px) {
+  .fit-steps { grid-template-columns: 1fr; }
+  .filter-grid { grid-template-columns: 1fr; }
+  .reviews { columns: 2; }
+}
+@media (max-width: 620px) { .reviews { columns: 1; } }
+.why-group .why-h { font: 600 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.why-group ul { list-style: none; padding: 0; margin: 0; }
+.why-group li { padding: 16px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.why-group li:last-child { border-bottom: 0; padding-bottom: 0; }
+.why-group li strong { font-size: 1.02rem; }
+.why-group li span { color: var(--ink-soft); font-size: .95rem; }

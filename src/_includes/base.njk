@@ -5,7 +5,7 @@
 {%- set canonical = page.url | absUrl(site.url) -%}
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
 {%- if lang == "en" -%}
-  {%- set bookLink = waLink -%}
+  {%- set bookLink = site.booking_url or waLink -%}
 {%- else -%}
   {%- set bookLink = site.naver_booking_url or ("tel:" + site.phone) -%}
 {%- endif -%}
@@ -44,11 +44,12 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="{{ t.home }}" aria-label="{{ shopName }}">
-        <span class="logo-mark">UNCOMMON</span><span class="logo-sub">EYEWEAR · GRAND SEOUL</span>
+        <span class="logo-mark">UNCOMMON</span><span class="logo-sub">EYEWEAR · GRAN SEOUL</span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="{{ t.home }}#services">{{ t.nav.services }}</a>
         <a href="{{ t.home }}#technology">{{ t.nav.tech }}</a>
+        {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
         <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
         <a href="{{ t.home }}#visit">{{ t.nav.visit }}</a>
       </nav>
@@ -70,7 +71,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="logo footer-logo"><span class="logo-mark">UNCOMMON</span><span class="logo-sub">EYEWEAR · GRAND SEOUL</span></p>
+        <p class="logo footer-logo"><span class="logo-mark">UNCOMMON</span><span class="logo-sub">EYEWEAR · GRAN SEOUL</span></p>
         <p class="muted">{{ t.footer.tag }}</p>
       </div>
       <div>
@@ -80,6 +81,8 @@
       <div class="footer-links">
         <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
         <a href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp</a>
+        {%- if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+        {%- if site.google_review_url %}<a href="{{ site.google_review_url }}" target="_blank" rel="noopener">{{ "Leave a Google review" if lang == "en" else "구글 리뷰 남기기" }}</a>{% endif %}
         {%- if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank" rel="noopener">YouTube · 종로안경도사</a>{% endif %}
         {%- if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
       </div>

@@ -5,7 +5,7 @@ ogType: article
 {%- set t = i18n[lang] -%}
 {%- set otherUrl = altKo if lang == "en" else altEn -%}
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
-{%- set bookLink = waLink if lang == "en" else (site.naver_booking_url or ("tel:" + site.phone)) -%}
+{%- set bookLink = (site.booking_url or waLink) if lang == "en" else (site.naver_booking_url or ("tel:" + site.phone)) -%}
 <article class="post">
   <header class="post-header wrap narrow">
     <a class="link-back" href="{{ t.blogUrl }}">← {{ t.blog.back }}</a>
