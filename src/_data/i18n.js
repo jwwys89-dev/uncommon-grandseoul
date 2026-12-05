@@ -5,10 +5,13 @@ export default {
     langName: "English",
     home: "/",
     blogUrl: "/blog/",
-    nav: { help: "How we help", exam: "Eye exam", why: "Why us", topics: "Topics", reviews: "Reviews", blog: "Journal", visit: "Find us", book: "Book a visit" },
+    nav: { help: "Services", how: "How we work", cases: "Case notes", reviews: "Reviews", blog: "Journal", visit: "Find us", book: "Book a visit" },
     dirUrl: "/directions/",
+    howUrl: "/how-we-work/",
+    techUrl: "/technology/",
+    casesUrl: "/cases/",
     metaTitle: "English-Speaking Optician in Seoul (Jonggak) | Uncommon Eyewear",
-    metaDescription: "English-speaking optician at Jonggak Station, Seoul. Precise fitting with ZEISS i.Profiler Plus and VISUFIT 1000 for progressive, high-myopia and astigmatism lenses, plus glare filter lenses. Book online or by WhatsApp.",
+    metaDescription: "English-speaking optician at Jonggak Station, Seoul. Careful eye exams and precise fitting for progressive lenses, high myopia and astigmatism, prism glasses and glare filter lenses. Book online or by WhatsApp.",
 
     hero: {
       eyebrow: "Jonggak Station · Gran Seoul B1",
@@ -21,7 +24,7 @@ export default {
       facts: [
         { k: "Google reviews", v: "5.0" },
         { k: "Experience", v: "15 years · 4,000+ progressive lens fittings" },
-        { k: "Equipment", v: "ZEISS i.Profiler Plus · ZEISS VISUFIT 1000" }
+        { k: "Equipment", v: "ZEISS i.Profiler plus · ZEISS VISUFIT 1000" }
       ],
       photoCaption: "Gran Seoul B1 · Jonggak Station, Line 1"
     },
@@ -60,11 +63,15 @@ export default {
         { q: "Where can I find an English-speaking optician in Seoul?", a: "Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno, central Seoul. The licensed optician runs the eye exam, lens consultation and fitting himself, in English." },
         { q: "Is the consultation really in English?", a: "Yes. The optician consults in English directly, from the eye exam through to lens selection and pick-up." },
         { q: "Can I walk in without a booking?", a: "We are appointment-based so we can give each person enough time. Please book online or message us first — we will do our best to fit you in." },
-        { q: "How long does it take to get my glasses?", a: "Single-vision glasses are ready the same day. Progressive lenses take as little as 48 hours; special tints or coatings can take longer. We give you a date at your visit." },
-        { q: "Can I get glasses the same day in Seoul?", a: "Many simple single-vision lenses can be ready quickly. Progressive, high-index, tinted and other made-to-order lenses usually take several days. We focus on getting the measurement and fitting right rather than on speed, and we give you a pick-up date at your visit." },
+        { q: "How long does it take to get my glasses?", a: "Single-vision glasses are ready the same day. Progressive lenses take as little as 48 hours; special tints or coatings, and very strong prescriptions, can take longer. We give you a date at your visit." },
         { q: "Can you put prescription lenses in my Gentle Monster or other frames?", a: "Usually, yes — depending on the frame's shape and condition. Bring frames or sunglasses you already own and we will check them first. The eye exam and fitting are free when you buy lenses from us." },
         { q: "Do you adjust glasses bought somewhere else?", a: "Yes, including high-end and rimless frames such as Chrome Hearts and LINDBERG. Fitting is free with lenses bought from us; for frames bought elsewhere there is a fitting fee." },
-        { q: "Can I bring my prescription from home?", a: "Yes. Bring your current glasses and any prescription you have. We compare it with our own measurements and explain any difference." },
+        { q: "Can I bring my prescription from home?", a: "Yes. Bring your current glasses and any prescription you have. We use them as a reference, measure your eyes again and explain any difference — a prescription from abroad often doesn't match the glasses you actually wear." },
+        { q: "Progressive lenses never worked for me. Can you help?", a: "Often the cause is measurement or fit rather than the lens itself — a distance prescription that was never fully corrected, a frame sitting in the wrong place, or a design that doesn't suit how you work. We start from scratch: your old pair is measured, you try several designs, and the frame is fitted before the lenses are made. We can't promise adaptation, and we'll tell you honestly if progressives aren't right for your day." },
+        { q: "Can you put prescription lenses in smart glasses such as Ray-Ban Meta?", a: "We have done it, but every model is different and the electronics limit how the frame can be handled. Message us the model and your prescription first and we'll tell you what is possible before you pay for anything. It is also worth asking the maker how third-party lenses affect your warranty." },
+        { q: "My child is short-sighted. Do you offer myopia control lenses?", a: "Yes. We fit myopia-control lenses such as ZEISS MyoCare and can explain how the other main designs compare. On average they slow progression; they do not stop it, and results vary. We test children from age 7; Korean law requires an eye doctor's prescription for ages 6 and under. See our children's glasses page for the evidence." },
+        { q: "Do blue-light lenses reduce eye strain?", a: "The best evidence so far says probably not: a 2023 Cochrane review of 17 trials found that blue-light filtering lenses may not reduce eye strain from computer work. If you like the look or the filtered colour, we can make them. If your eyes are tired by the end of the day, a focusing and prescription check is a better first step." },
+        { q: "When should I see an eye doctor instead?", a: "Please see an eye doctor first — the same day for sudden flashes, a shower of new floaters or a dark curtain across your vision — if your vision drops suddenly, if you have eye pain with redness or headache, if straight lines look bent, or if you have new double vision. We test eyes for glasses; we don't diagnose or treat eye disease." },
         { q: "Can tourists get a tax refund?", a: "Short-term visitors can buy tax-free; we give you the paperwork at checkout and you claim the refund at the airport. Long-term residents are generally not eligible." }
       ]
     },
@@ -73,12 +80,13 @@ export default {
       eyebrow: "Uncommon eye examination",
       title: "Good glasses start with listening",
       lead: "We hear how you live and work, examine your eyes, make sure you understand the results, and then finish your glasses to fit your face.",
+      more: "How we work: our standards for every visit",
       stats: [ { k: "1:1", v: "one optician, start to finish" }, { k: "5 steps", v: "from consultation to follow-up" } ],
       steps: [
         { tag: "Listen", t: "We listen first", d: "Your work, hobbies, screens, driving — and what bothers you about your current glasses." },
-        { tag: "Examine", t: "We examine carefully", d: "Refraction to 0.01 D, binocular balance, focusing and eye alignment." },
+        { tag: "Examine", t: "We examine carefully", d: "A wavefront scan as a starting point, then your prescription refined with you — plus binocular balance, focusing and eye alignment." },
         { tag: "Choose", t: "We choose together", d: "We explain the results and suggest lenses and frames for your daily life." },
-        { tag: "Fit", t: "We fit it to your face", d: "Frame adjusted level and stable first, then each lens centred to within 1 mm." },
+        { tag: "Fit", t: "We fit it to your face", d: "Frame adjusted level and stable first, then each pupil measured in 3D inside the frame you chose." },
         { tag: "Care", t: "We keep checking", d: "Final vision check at pick-up. Progressive wearers get a check-in after two weeks." }
       ]
     },
@@ -90,32 +98,34 @@ export default {
         { h: "The optician", items: [
           { t: "15 years as an optician", d: "Making glasses since 2011." },
           { t: "4,000+ progressive lens fittings", d: "Each one followed up two weeks later to make sure you've adapted." },
-          { t: "Two years at an optical shop in Shanghai", d: "I know what it's like to sort out glasses in a foreign language." }
+          { t: "Worked at an optical shop in Shanghai", d: "While studying Chinese (2014–2016) — I know what it's like to sort out glasses in a foreign language." }
         ]},
         { h: "The eye exam", items: [
-          { t: "ZEISS i.Profiler Plus", d: "Measures higher-order aberrations — one of the causes of glare and halos at night." },
-          { t: "ZEISS VISUFIT 1000", d: "A 3D scan of your face to place each lens precisely." },
-          { t: "Prism & binocular vision tests", d: "To find the cause of double vision and eye strain." }
+          { t: "Your old glasses, measured first", d: "We compare the new result with what you wear now and explain every difference." },
+          { t: "ZEISS i.Profiler plus", d: "A wavefront scan of up to 1,500 points per eye — a detailed starting point that we then confirm with you." },
+          { t: "Prism & binocular vision tests", d: "To see how your two eyes work together, which can explain eye strain, headaches and double vision." }
         ]},
         { h: "The fitting", items: [
           { t: "Google rating 5.0", d: "The thing customers praise most is the fit." },
-          { t: "Chrome Hearts, rimless and other high-end frames", d: "20–60 minutes of careful adjustment." },
-          { t: "Progressive lens trial wear", d: "Try progressives before you decide." }
+          { t: "ZEISS VISUFIT 1000", d: "Nine cameras measure where each pupil sits in the frame you chose." },
+          { t: "Chrome Hearts, rimless and other high-end frames", d: "20–60 minutes of careful adjustment." }
         ]}
-      ]
+      ],
+      more: "How we work"
     },
 
     precision: {
-      eyebrow: "Precision",
+      eyebrow: "Measured, not guessed",
       title: "Sharp at every angle",
       lead: "Customers say it most often in their reviews: no blur when they look to the side, down to read, or through the edge of the lens. It comes from doing three things in the right order.",
-      stats: [ { k: "0.01 D", v: "prescription precision" }, { k: "1 mm", v: "lens centring precision" } ],
+      stats: [ { k: "Up to 1,500", v: "wavefront points per eye · ZEISS i.Profiler plus" }, { k: "9 cameras", v: "3D frame measurement · ZEISS VISUFIT 1000" } ],
       items: [
         { t: "A level, stable fit", d: "Temples, frame tilt and nose pads are adjusted to your face first, so the glasses sit level and don't slide down." },
-        { t: "Lens centre designed for that position", d: "ZEISS VISUFIT 1000 measures where each pupil sits behind the fitted frame, and the optical centre is set to match." },
-        { t: "A prescription refined to 0.01 D", d: "ZEISS i.Profiler Plus lets us fine-tune your prescription beyond the usual 0.25 D steps." }
+        { t: "Lens position measured on your face", d: "ZEISS VISUFIT 1000 captures where each pupil sits behind the fitted frame in one 3D shot, and the lenses are ordered from those measurements." },
+        { t: "A prescription confirmed with you", d: "The wavefront scan is a detailed starting point; the final prescription is refined step by step with you. For ZEISS custom lenses it can be fine-tuned further with wavefront data (ZEISS i.Scription)." }
       ],
-      note: "This matters most for progressive lenses, high myopia and astigmatism, where a small error is easy to see."
+      note: "This matters most for progressive lenses, high myopia and astigmatism, where a small error is easy to see.",
+      more: "What each instrument can and can't do"
     },
 
     filter: {
@@ -134,12 +144,45 @@ export default {
       cta: "Ask about filter lenses"
     },
 
+    cases: {
+      eyebrow: "Case notes",
+      title: "Real situations, explained",
+      lead: "Why one pair of glasses worked when another didn't: what I measured, what we chose and what happened. Identifying details are removed.",
+      all: "All case notes",
+      back: "All case notes",
+      from: "Case from",
+      indexTitle: "Case notes",
+      indexLead: "Short write-ups of real visits: the problem, what I measured, what we chose and why. They show how decisions are made; they are not a promise of the same result for you.",
+      glance: { problem: "The problem", measured: "What I measured", chose: "What we chose", result: "What happened" },
+      rx: "Prescription (anonymised)",
+      foot: "Names and identifying details have been removed. Every pair of eyes is different, so this is an illustration of how we work, not a promise of the same result. Opticians do not diagnose eye disease; where an eye doctor was involved, they stayed in charge.",
+      original: "Read the original Korean post on Naver",
+      read: "Read the case",
+      how: "How these are written",
+      howText: "Each note is based on a real visit. I change or leave out anything that could identify the customer, keep the measurements as recorded, and say where a result is uncertain."
+    },
+    svc: {
+      home: "Home",
+      answer: "Short answer",
+      visit: "Visit us",
+      hours: "Hours",
+      language: "Language",
+      langValue: "English & Korean · appointment-based",
+      book: "Book an eye exam",
+      faq: "Frequently asked questions",
+      related: "Related",
+      cases: "Case notes",
+      casesLead: "Real situations that show how this works in practice.",
+      scope: "We are opticians: we test your eyes for glasses and fit them. We don't diagnose or treat eye disease — if something needs a doctor, we'll tell you."
+    },
     topics: {
       eyebrow: "What's bothering you?",
       title: "Start from your question",
       lead: "The same blur can have different causes. Pick the topic closest to what you're experiencing and read what your optician has written about it.",
       count: "articles",
       count1: "article",
+      caseCount: "case notes",
+      caseCount1: "case note",
       soon: "Coming soon",
       items: [
         { key: "story", t: "About your optician", d: "Who I am, and why I take this work so seriously" },
@@ -212,8 +255,8 @@ export default {
       channel: "YouTube · 종로안경도사"
     },
     photos: {
-      examRoom: "Exam room — ZEISS VISUFIT 1000 and i.Profiler Plus",
-      iprofiler: "ZEISS i.Profiler Plus",
+      examRoom: "Exam room — ZEISS VISUFIT 1000 and i.Profiler plus",
+      iprofiler: "ZEISS i.Profiler plus",
       measure: "Measuring frame position on the face",
       lindberg: "Fine-tuning a rimless LINDBERG frame",
       galleryEyebrow: "Inside the shop",
@@ -221,7 +264,7 @@ export default {
       interior: "Frame gallery",
       consultation: "Consultation and fitting desk"
     },
-    footer: { tag: "We know glasses.", rights: "All rights reserved." },
+    footer: { tag: "We know glasses.", rights: "All rights reserved.", services: "Services", about: "About" },
     waText: "Hello! I'd like to book an eye exam / glasses consultation."
   },
 
@@ -229,10 +272,13 @@ export default {
     langName: "한국어",
     home: "/ko/",
     blogUrl: "/ko/blog/",
-    nav: { help: "서비스", exam: "검사 과정", why: "다른 이유", topics: "어떤 불편이세요", reviews: "리뷰", blog: "블로그", visit: "오시는 길", book: "방문 예약" },
+    nav: { help: "서비스", how: "검사·피팅 기준", cases: "사례 노트", reviews: "리뷰", blog: "블로그", visit: "오시는 길", book: "방문 예약" },
     dirUrl: "/ko/directions/",
+    howUrl: "/ko/how-we-work/",
+    techUrl: "/ko/how-we-work/#equipment",
+    casesUrl: "/ko/cases/",
     metaTitle: "종각역 안경원 | 누진다초점·고도근시·프리즘 전문 언커먼아이웨어 그랑서울점",
-    metaDescription: "종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler Plus·VISUFIT 1000으로 0.01D, 1mm 단위까지 맞춥니다. 누진다초점·고도근시·난시 정밀 피팅, 라식 후·백내장·녹내장 눈부심 필터렌즈. 예약제 운영.",
+    metaDescription: "종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler plus·VISUFIT 1000으로 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다. 누진다초점·고도근시·난시·프리즘 안경, 눈부심 필터렌즈. 예약제 운영.",
 
     hero: {
       eyebrow: "종각역 그랑서울 지하 1층",
@@ -245,7 +291,7 @@ export default {
       facts: [
         { k: "구글 리뷰", v: "5.0" },
         { k: "경력", v: "안경사 15년 · 누진다초점 4,000건 이상" },
-        { k: "장비", v: "ZEISS i.Profiler Plus · ZEISS VISUFIT 1000" }
+        { k: "장비", v: "ZEISS i.Profiler plus · ZEISS VISUFIT 1000" }
       ],
       photoCaption: "그랑서울 지하 1층 · 1호선 종각역"
     },
@@ -281,9 +327,15 @@ export default {
       title: "방문 전 궁금한 점",
       items: [
         { q: "예약 없이 방문해도 되나요?", a: "예약제로 운영하고 있어 미리 연락 주시면 기다림 없이 충분한 시간을 드릴 수 있습니다. 방문 전 연락 주시면 최대한 시간을 맞춰 드립니다." },
-        { q: "안경은 언제 받을 수 있나요?", a: "단초점 렌즈는 당일 완성되고, 누진다초점은 가장 빠르면 48시간 이내에 받으실 수 있습니다. 특수 착색·코팅은 더 걸릴 수 있습니다." },
-        { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2주 뒤 적응까지 확인합니다." },
-        { q: "안과 처방전이 있어야 하나요?", a: "만 6세 이하 아동을 제외하면 안경사가 직접 검사해 안경을 맞출 수 있습니다. 검사 중 안과 진료가 필요해 보이면 말씀드립니다." }
+        { q: "안경은 언제 받을 수 있나요?", a: "단초점 렌즈는 당일 완성되고, 누진다초점은 가장 빠르면 48시간 이내에 받으실 수 있습니다. 특수 착색·코팅이나 도수가 아주 높은 경우는 더 걸릴 수 있습니다." },
+        { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2주 뒤 적응까지 확인합니다. 적응에는 개인차가 있습니다." },
+        { q: "예전에 누진다초점이 어지러워 포기했는데 다시 할 수 있을까요?", a: "원인이 렌즈보다 측정과 피팅인 경우가 많습니다. 처음부터 다시 측정하고, 체험 착용으로 여러 설계를 비교하고, 렌즈를 만들기 전에 피팅을 먼저 합니다. 적응을 장담할 수는 없고, 생활에 누진이 맞지 않으면 솔직히 말씀드립니다." },
+        { q: "안과 처방전이 있어야 하나요?", a: "만 6세 이하 아동을 제외하면 안경사가 직접 검사해 안경을 맞출 수 있습니다. 검사 중 안과 진료가 필요해 보이면 말씀드립니다." },
+        { q: "다른 곳에서 산 안경도 피팅만 받을 수 있나요?", a: "네. 크롬하츠·린드버그 같은 고가 프레임과 무테 프레임도 조정합니다. 저희에게서 렌즈를 맞추시면 피팅은 무료이고, 다른 곳에서 구입한 프레임만 피팅하실 때는 국산 프레임·선글라스 3만 원, 수입 프레임 5만 원입니다." },
+        { q: "해외에서 받은 처방전이나 예전 안경도 상담이 되나요?", a: "네. 지금 쓰는 안경과 처방전을 가져오시면 참고 자료로 보고 다시 측정해, 달라진 점을 설명드립니다. 오래되었거나 해외에서 받은 처방은 실제로 쓰는 안경과 다른 경우가 많습니다." },
+        { q: "아이 근시 진행 억제 렌즈도 가능한가요?", a: "ZEISS 마이오케어 등 근시 진행 억제 렌즈를 제작하고, 다른 설계와의 차이도 설명드립니다. 평균적으로 진행을 늦추는 것이지 멈추는 것은 아니며 개인차가 있습니다. 만 7세부터 검사하고, 만 6세 이하는 법에 따라 안과 처방이 필요합니다." },
+        { q: "블루라이트 차단 렌즈가 눈 피로에 도움이 되나요?", a: "2023년 코크란 체계적 문헌고찰(임상시험 17편)은 컴퓨터 작업 중 눈 피로를 줄이지 못할 수 있다고 정리했습니다. 색감이나 취향에 따라 원하시면 제작해 드리지만, 눈이 쉽게 피곤하다면 조절력과 도수 검사가 먼저입니다." },
+        { q: "안과에 먼저 가야 하는 경우는 언제인가요?", a: "번쩍임이나 날파리가 갑자기 많이 보이거나 시야 일부가 가려 보이면 당일 안과 진료를 권합니다. 시력이 갑자기 떨어졌을 때, 눈 통증과 심한 충혈·두통이 함께 있을 때, 직선이 휘어 보일 때, 새로 복시가 생겼을 때도 안과가 먼저입니다. 안경사는 진단이나 치료를 하지 않습니다." }
       ]
     },
 
@@ -291,12 +343,13 @@ export default {
       eyebrow: "Uncommon eye examination",
       title: "좋은 안경은 충분히 듣는 데서 시작됩니다",
       lead: "생활 환경을 듣고, 눈의 상태를 검사하고, 결과를 함께 이해한 뒤 얼굴에 맞춰 완성합니다.",
+      more: "검사·피팅 기준 자세히 보기",
       stats: [ { k: "1:1", v: "안경사 한 명이 처음부터 끝까지" }, { k: "5단계", v: "상담부터 사후관리까지" } ],
       steps: [
         { tag: "Listen", t: "먼저 듣습니다", d: "직업과 취미, 화면 사용, 운전, 지금 안경의 불편한 점을 충분히 듣습니다." },
-        { tag: "Examine", t: "꼼꼼히 검사합니다", d: "0.01D 단위 굴절검사, 양안 균형, 조절력과 사위까지 확인합니다." },
+        { tag: "Examine", t: "꼼꼼히 검사합니다", d: "파면 측정으로 출발점을 잡고, 도수는 함께 확인하며 다듬습니다. 양안 균형, 조절력, 눈의 정렬까지 봅니다." },
         { tag: "Choose", t: "함께 고릅니다", d: "결과를 설명하고 생활에 맞는 렌즈와 프레임을 제안합니다." },
-        { tag: "Fit", t: "얼굴에 맞춥니다", d: "먼저 수평과 착용감을 맞추고, 렌즈 중심을 1mm 이내로 맞춥니다." },
+        { tag: "Fit", t: "얼굴에 맞춥니다", d: "먼저 수평과 착용감을 맞춘 뒤, 고르신 프레임을 쓴 상태에서 동공 위치를 3D로 측정합니다." },
         { tag: "Care", t: "계속 살핍니다", d: "수령 시 시력을 다시 확인하고, 누진다초점은 2주 뒤 적응까지 확인합니다." }
       ]
     },
@@ -308,32 +361,34 @@ export default {
         { h: "사람", items: [
           { t: "안경사 15년", d: "2011년부터 한 길" },
           { t: "누진다초점 4,000건 이상", d: "착용 2주 뒤 적응까지 확인" },
-          { t: "상하이 안경원 2년", d: "외국어로 안경 맞추는 불편을 직접 겪어봄. 외국인 손님도 영어로 상담합니다." }
+          { t: "상하이 안경원 근무", d: "어학당을 다니며 일한 2014~2016년. 외국어로 안경 맞추는 불편을 직접 겪어봤고, 외국인 손님도 영어로 상담합니다." }
         ]},
         { h: "검사", items: [
-          { t: "ZEISS i.Profiler Plus", d: "야간 빛번짐의 원인 중 하나인 고위수차 분석" },
-          { t: "ZEISS VISUFIT 1000", d: "얼굴 3D 측정으로 렌즈 위치를 정밀하게 설계" },
-          { t: "프리즘·양안시 검사", d: "복시와 눈 피로의 원인 확인" }
+          { t: "지금 쓰는 안경부터 측정", d: "새 결과와 비교해 달라진 점을 하나씩 설명드립니다" },
+          { t: "ZEISS i.Profiler plus", d: "눈 한 쪽당 최대 1,500점의 파면 측정으로 출발점을 잡고, 결과는 함께 확인합니다" },
+          { t: "프리즘·양안시 검사", d: "두 눈이 함께 일하는 방식을 확인합니다. 눈 피로, 두통, 복시와 관련될 수 있습니다" }
         ]},
         { h: "피팅", items: [
           { t: "구글 리뷰 5.0", d: "가장 많이 나온 칭찬이 \"피팅\"" },
-          { t: "크롬하츠, 림리스 등 고가 프레임", d: "20~60분 정밀 조정" },
-          { t: "누진다초점 체험착용", d: "써 보고 결정" }
+          { t: "ZEISS VISUFIT 1000", d: "카메라 9대로 고른 프레임 안의 동공 위치를 측정" },
+          { t: "크롬하츠, 림리스 등 고가 프레임", d: "20~60분 정밀 조정" }
         ]}
-      ]
+      ],
+      more: "검사·피팅 기준 보기"
     },
 
     precision: {
       eyebrow: "Precision",
       title: "어느 방향으로 봐도 선명하게",
       lead: "리뷰에서 가장 많이 듣는 말입니다. 옆을 볼 때도, 아래로 내려 읽을 때도, 렌즈 가장자리로 봐도 흐리지 않다는 것. 비결은 세 가지를 올바른 순서로 하는 데 있습니다.",
-      stats: [ { k: "0.01D", v: "도수 정밀도" }, { k: "1mm", v: "렌즈 중심 정밀도" } ],
+      stats: [ { k: "최대 1,500점", v: "눈 한 쪽당 파면 측정 · ZEISS i.Profiler plus" }, { k: "카메라 9대", v: "3D 착용 측정 · ZEISS VISUFIT 1000" } ],
       items: [
         { t: "수평이 맞고 흘러내리지 않는 피팅", d: "다리 각도, 경사각, 코받침을 얼굴에 먼저 맞춰 안경이 수평을 이루고 흘러내리지 않게 합니다." },
-        { t: "그 위치에 맞춘 렌즈 초점 설계", d: "ZEISS VISUFIT 1000으로 피팅된 테 안의 동공 위치를 측정해 광학 중심을 맞춥니다." },
-        { t: "0.01D 단위로 다듬은 도수", d: "ZEISS i.Profiler Plus로 일반적인 0.25D 단위보다 정밀하게 도수를 다듬습니다." }
+        { t: "착용한 상태에서 측정한 렌즈 위치", d: "ZEISS VISUFIT 1000이 피팅된 테 안의 동공 위치를 3D로 한 번에 측정하고, 렌즈는 그 값으로 주문합니다." },
+        { t: "함께 확인하는 도수", d: "파면 측정은 상세한 출발점일 뿐, 최종 도수는 함께 단계적으로 다듬습니다. ZEISS 맞춤 렌즈는 파면 데이터를 반영해 더 세밀하게 다듬을 수 있습니다(ZEISS i.Scription)." }
       ],
-      note: "작은 오차도 바로 느껴지는 누진다초점, 고도근시, 난시 안경에서 특히 차이가 큽니다."
+      note: "작은 오차도 바로 느껴지는 누진다초점, 고도근시, 난시 안경에서 특히 차이가 큽니다.",
+      more: "장비가 무엇을 재고, 무엇은 못 하는지"
     },
 
     filter: {
@@ -352,12 +407,45 @@ export default {
       cta: "필터렌즈 상담 예약"
     },
 
+    cases: {
+      eyebrow: "사례 노트",
+      title: "실제로 이렇게 판단했습니다",
+      lead: "같은 도수인데 어떤 안경은 되고 어떤 안경은 안 됐을까. 무엇을 재고, 무엇을 골랐고, 어떻게 됐는지 정리했습니다. 개인을 알 수 있는 정보는 뺐습니다.",
+      all: "사례 전체 보기",
+      back: "사례 전체",
+      from: "사례 시기",
+      indexTitle: "사례 노트",
+      indexLead: "실제 방문 사례를 짧게 정리했습니다. 어떤 불편이 있었고, 무엇을 측정했고, 무엇을 왜 골랐는지 보여 드리기 위한 글이며, 같은 결과를 약속하는 글은 아닙니다. 아래 카드를 누르면 네이버 블로그 원문으로 이어집니다.",
+      glance: { problem: "불편", measured: "측정한 것", chose: "선택한 것", result: "결과" },
+      rx: "도수 (개인정보 제외)",
+      foot: "개인을 알 수 있는 정보는 뺐습니다. 눈은 사람마다 달라 같은 결과를 약속하지 않습니다. 안경사는 눈 질환을 진단하지 않으며, 안과 진료가 있는 경우 안과가 주도합니다.",
+      original: "네이버 블로그 원문 읽기",
+      read: "원문 읽기",
+      how: "사례를 쓰는 기준",
+      howText: "실제 방문을 바탕으로 쓰되, 고객을 알아볼 수 있는 정보는 바꾸거나 뺍니다. 측정값은 기록 그대로 쓰고, 확실하지 않은 부분은 그렇다고 적습니다."
+    },
+    svc: {
+      home: "홈",
+      answer: "요약",
+      visit: "방문 안내",
+      hours: "영업시간",
+      language: "언어",
+      langValue: "한국어·영어 · 예약제",
+      book: "시력검사·상담 예약",
+      faq: "자주 묻는 질문",
+      related: "관련 글",
+      cases: "사례 노트",
+      casesLead: "실제 사례로 보는 판단 과정입니다.",
+      scope: "안경사는 안경을 위한 시력검사와 피팅을 하며, 눈 질환을 진단하거나 치료하지 않습니다. 진료가 필요해 보이면 말씀드립니다."
+    },
     topics: {
       eyebrow: "어떤 불편이세요",
       title: "고민에서 출발하는 갈래",
       lead: "같은 흐림도 원인이 다릅니다. 지금 겪는 불편에 가까운 갈래를 고르면 안경사가 정리한 글로 이어집니다.",
       count: "편",
       count1: "편",
+      caseCount: "건",
+      caseCount1: "건",
       soon: "준비 중",
       items: [
         { key: "story", t: "안경사 이야기", d: "제가 어떤 사람이고, 왜 이 일에 진심인지" },
@@ -430,8 +518,8 @@ export default {
       channel: "YouTube · 종로안경도사"
     },
     photos: {
-      examRoom: "검사실 — ZEISS VISUFIT 1000, i.Profiler Plus",
-      iprofiler: "ZEISS i.Profiler Plus",
+      examRoom: "검사실 — ZEISS VISUFIT 1000, i.Profiler plus",
+      iprofiler: "ZEISS i.Profiler plus",
       measure: "얼굴 위 프레임 위치 측정",
       lindberg: "LINDBERG 무테 프레임 정밀 조정",
       galleryEyebrow: "매장 안",
@@ -439,7 +527,7 @@ export default {
       interior: "프레임 갤러리",
       consultation: "상담·피팅 테이블"
     },
-    footer: { tag: "We know glasses.", rights: "All rights reserved." },
+    footer: { tag: "We know glasses.", rights: "All rights reserved.", services: "서비스", about: "안내" },
     waText: "안녕하세요, 안경 상담 예약 문의드립니다."
   }
 };

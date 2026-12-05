@@ -1,0 +1,41 @@
+---
+layout: base.njk
+---
+{%- set t = i18n[lang] -%}
+{%- set cases = collections.cases_en -%}
+<section class="section page-head">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ t.cases.eyebrow }}</p>
+      <h1>{{ t.cases.indexTitle }}</h1>
+    </div>
+    <p class="section-lead">{{ t.cases.indexLead }}</p>
+  </div>
+  <div class="wrap">
+    <nav class="chips" aria-label="Topics">
+      {%- for tp in t.topics.items %}
+      {%- set n = cases | byCategory(tp.key) | length -%}
+      {%- if n %}<a href="#{{ tp.key }}" class="chip">{{ tp.t }} <em>{{ n }}</em></a>{% endif %}
+      {%- endfor %}
+    </nav>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    {%- for tp in t.topics.items %}
+    {%- set group = cases | byCategory(tp.key) -%}
+    {%- if group.length %}
+    <div class="topic-block" id="{{ tp.key }}">
+      <div class="topic-block-head"><h2>{{ tp.t }}</h2><p>{{ tp.d }}</p></div>
+      <div class="case-grid">
+        {%- for c in group %}{% include "case-card.njk" %}{% endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    <div class="method-note">
+      <p class="why-h">{{ t.cases.how }}</p>
+      <p>{{ t.cases.howText }} <a href="{{ t.howUrl }}">{{ t.nav.how }} →</a></p>
+    </div>
+  </div>
+</section>

@@ -26,7 +26,7 @@ You'll also find our own premium frame line, **美完鏡**. It means "glasses wh
 
 Together, the exam equipment cost about ₩100 million. That isn't to impress anyone — each piece does a job that matters for your glasses.
 
-**ZEISS i.Profiler Plus.** Think of it as a very detailed scan of how your eye focuses light, including the shape of the cornea. A standard auto-refractor gives a starting point; this gives a far more detailed and precise one.
+**ZEISS i.Profiler plus.** Think of it as a very detailed scan of how your eye focuses light, including the shape of the cornea. A standard auto-refractor gives a starting point; this gives a far more detailed and precise one.
 
 **Phoropter.** The instrument full of lenses that clicks between options while you say "one or two?" It's how we fine-tune the prescription with you.
 

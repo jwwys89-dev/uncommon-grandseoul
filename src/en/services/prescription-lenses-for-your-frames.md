@@ -5,6 +5,7 @@ eyebrow: Lens replacement · Gentle Monster · Blue Elephant · designer frames
 description: Want prescription lenses in your Gentle Monster, Blue Elephant or designer frames in Seoul? We fit new lenses to frames and sunglasses you already own, with an English eye exam, at Jonggak Station.
 image: /images/shop/interior.jpg
 imageAlt: Frame gallery at Uncommon Eyewear Gran Seoul
+caseSlugs: [frames-from-abroad-high-astigmatism, ray-ban-meta-high-myopia, rimless-chrome-hearts-fit-first]
 answer: "Yes — at Uncommon Eyewear Gran Seoul (Jonggak Station, Seoul) you can bring frames or sunglasses you bought elsewhere — including Gentle Monster and Blue Elephant — and have prescription lenses put in, depending on the frame's condition and compatibility. The eye exam and fitting are free when you buy lenses from us, and the consultation is in English."
 serviceFaq:
   - q: Can you put prescription lenses in Gentle Monster sunglasses?
@@ -37,7 +38,8 @@ Many visitors to Seoul fall in love with a pair of Korean frames or sunglasses �
 
 - Gentle Monster and Blue Elephant frames and sunglasses
 - Designer and luxury frames
-- Rimless and semi-rimless frames
+- Rimless and semi-rimless frames — ask before the lenses are cut, because their width can't be adjusted afterwards
+- Smart glasses such as Ray-Ban Meta — each model is different, so ask first and we'll tell you what is possible
 - Older frames you love and don't want to replace
 
 If the frame isn't suitable — for example, a very curved sunglass shape with a strong prescription — we will tell you before you spend anything.

@@ -25,7 +25,7 @@ Surgery reshapes the cornea, but your eyes keep living a normal life afterwards.
 
 After surgery, the shape of the cornea is different, and a standard auto-refractor can give a misleading starting point — especially in low light, when the pupil is larger.
 
-We use the **ZEISS i.Profiler Plus**, which measures how your eye focuses light across the pupil, including in dim conditions. Combined with a careful subjective test, it helps us find a prescription that improves the situations that bother you most — often night driving.
+We use the **ZEISS i.Profiler plus**, which measures how your eye focuses light across the pupil, including in dim conditions. Combined with a careful subjective test, it helps us find a prescription that improves the situations that bother you most — often night driving.
 
 ## What kind of glasses help?
 

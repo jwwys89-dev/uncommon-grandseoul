@@ -5,6 +5,7 @@ eyebrow: Fitting · adjustment · Chrome Hearts · LINDBERG · rimless
 description: Glasses sliding down, pressing on your nose or behind your ears? Precise glasses fitting and adjustment in Seoul, including Chrome Hearts, LINDBERG and rimless frames, by an English-speaking optician at Jonggak.
 image: /images/shop/lindberg-fitting.jpg
 imageAlt: Fine-tuning a rimless LINDBERG frame
+caseSlugs: [rimless-chrome-hearts-fit-first, frames-from-abroad-high-astigmatism, prism-esophoria-us-customer]
 answer: "If your glasses slide down, sit crooked, or press on your nose or behind your ears, Uncommon Eyewear Gran Seoul at Jonggak Station adjusts them to your face — including high-end and rimless frames such as Chrome Hearts and LINDBERG, which can take 20–60 minutes. Custom fitting is free when you buy prescription lenses from us; for frames bought elsewhere it is 30,000 won (Korean frames and sunglasses) or 50,000 won (imported frames)."
 serviceFaq:
   - q: Why do my glasses keep sliding down?
@@ -19,6 +20,7 @@ related:
   - { t: "Prescription lenses for your own frames", url: "/prescription-lenses-for-your-frames/" }
   - { t: "Progressive lenses in Seoul", url: "/progressive-lenses-seoul/" }
   - { t: "Why fitting matters more than the brand", url: "/blog/progressive-lenses-fitting/" }
+  - { t: "How we work: our fitting order", url: "/how-we-work/" }
 ---
 
 The thing our customers praise most in their reviews is the fit. A good fit isn't just comfort — for progressive, high-prescription and astigmatism lenses, it decides whether you see clearly at every angle.

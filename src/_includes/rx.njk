@@ -1,0 +1,14 @@
+{#- A small, anonymised prescription table. Usage: {% from "rx.njk" import rxStrip %}{{ rxStrip(rx, "caption", compact) }} -#}
+{% macro rxStrip(rx, caption, compact) %}
+{%- if rx and (rx.r or rx.l) %}
+<table class="rx{% if compact %} compact{% endif %}">
+  <caption class="sr">{{ caption or "Prescription" }}</caption>
+  <thead><tr><th scope="col"><span class="sr">Eye</span></th>{% for c in (rx.cols or ["SPH", "CYL", "AXIS", "ADD"]) %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {%- if rx.r %}<tr><th scope="row">R</th>{% for v in rx.r %}<td>{{ v }}</td>{% endfor %}</tr>{% endif %}
+    {%- if rx.l %}<tr><th scope="row">L</th>{% for v in rx.l %}<td>{{ v }}</td>{% endfor %}</tr>{% endif %}
+  </tbody>
+</table>
+{%- if rx.note and not compact %}<p class="rx-note">{{ rx.note }}</p>{% endif %}
+{%- endif %}
+{% endmacro %}

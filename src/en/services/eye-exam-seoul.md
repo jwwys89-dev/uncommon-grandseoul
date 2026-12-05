@@ -4,7 +4,8 @@ h1: An English-speaking eye exam in Seoul
 eyebrow: Eye exam · Jonggak, Jongno
 description: Need an eye exam in Seoul in English? A licensed optician at Jonggak Station tests your eyes for glasses in English — a precise exam with ZEISS equipment, no doctor's prescription needed.
 image: /images/shop/exam-room.jpg
-imageAlt: Our exam room with ZEISS VISUFIT 1000 and ZEISS i.Profiler Plus
+imageAlt: Our exam room with ZEISS VISUFIT 1000 and ZEISS i.Profiler plus
+caseSlugs: [near-focusing-not-presbyopia, overseas-prescription-high-myopia, glare-filter-cataract-colours]
 answer: "Yes — you can get an eye exam for glasses in English at Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno. A licensed optician tests your eyes himself, in English. It's a precise, unhurried exam by appointment, and adults don't need a doctor's prescription to get glasses in Korea."
 serviceFaq:
   - q: Do I need a doctor's prescription to get glasses in Korea?
@@ -24,6 +25,9 @@ related:
   - { t: "Prescription lenses for your own frames", url: "/prescription-lenses-for-your-frames/" }
   - { t: "How to get glasses in Seoul as a foreigner", url: "/blog/getting-glasses-in-seoul/" }
   - { t: "Why office workers need a focusing test", url: "/blog/focusing-test-office-workers/" }
+  - { t: "How we work: our standards for every visit", url: "/how-we-work/" }
+  - { t: "Our equipment: what it measures", url: "/technology/" }
+  - { t: "Prism glasses & double vision", url: "/prism-glasses-seoul/" }
 ---
 
 Many optical shops in Seoul can test your eyes in a few minutes. We take the time a precise exam needs — because a prescription is only as good as the questions asked before it.
@@ -31,7 +35,7 @@ Many optical shops in Seoul can test your eyes in a few minutes. We take the tim
 ## What happens during the exam
 
 1. **Consultation.** How you use your eyes: work, screens, driving, sport, and what bothers you about your current glasses.
-2. **Objective measurement with ZEISS i.Profiler Plus.** A detailed map of how your eye focuses light, including in low light, used as a precise starting point.
+2. **Objective measurement with ZEISS i.Profiler plus.** A detailed map of how your eye focuses light, including in low light, used as a precise starting point.
 3. **Subjective refraction.** The "one or two?" part, fine-tuned with you, in English.
 4. **Near-vision focusing test.** Essential for anyone who spends long hours at a screen, even in their twenties.
 5. **Binocular vision check.** How your two eyes work together — the hidden cause of many headaches and tired eyes.

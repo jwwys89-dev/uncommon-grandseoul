@@ -3,11 +3,16 @@ layout: base.njk
 ---
 {%- set t = i18n[lang] -%}
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
-{%- set bookLink = site.booking_url or waLink -%}
+{%- if lang == "ko" -%}
+  {%- set bookLink = site.naver_booking_url or ("tel:" + site.phone) -%}
+{%- else -%}
+  {%- set bookLink = site.booking_url or waLink -%}
+{%- endif -%}
+{%- set shopName = site.name_en if lang == "en" else site.name_ko -%}
 <article class="service-page">
   <header class="section page-head">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ t.home }}">Home</a> <span aria-hidden="true">/</span> <span>{{ title }}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ t.home }}">{{ t.svc.home }}</a> <span aria-hidden="true">/</span> <span>{{ title }}</span></nav>
       <p class="eyebrow">{{ eyebrow }}</p>
       <h1>{{ h1 or title }}</h1>
     </div>
@@ -17,7 +22,7 @@ layout: base.njk
     <div class="service-main">
       {%- if answer %}
       <div class="answer-box">
-        <p class="answer-label">Short answer</p>
+        <p class="answer-label">{{ t.svc.answer }}</p>
         <p>{{ answer | safe }}</p>
       </div>
       {%- endif %}
@@ -41,9 +46,28 @@ layout: base.njk
       </section>
       {%- endif %}
 
+      {%- if caseSlugs %}
+      {%- set pageCases = collections.cases_en | bySlugs(caseSlugs) -%}
+      {%- if pageCases.length %}
+      <section class="service-cases" aria-labelledby="cases-h">
+        <h2 id="cases-h">{{ t.svc.cases }}</h2>
+        <p class="muted">{{ t.svc.casesLead }}</p>
+        <div class="case-list">
+          {%- for c in pageCases %}
+          <a class="case-link" href="{% if lang == 'ko' %}{{ c.data.naver }}{% else %}{{ c.url }}{% endif %}"{% if lang == 'ko' %} target="_blank" rel="noopener"{% endif %}>
+            <strong>{{ (c.data.ko_title or c.data.title) if lang == 'ko' else c.data.title }}&nbsp;<span aria-hidden="true">→</span></strong>
+            <span>{{ (c.data.ko_summary or c.data.description) if lang == 'ko' else c.data.description }}</span>
+          </a>
+          {%- endfor %}
+        </div>
+        <p><a class="link-arrow" href="{{ t.casesUrl }}">{{ t.cases.all }} →</a></p>
+      </section>
+      {%- endif %}
+      {%- endif %}
+
       {%- if serviceFaq %}
       <section class="service-faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">Frequently asked questions</h2>
+        <h2 id="faq-h">{{ t.svc.faq }}</h2>
         <div class="faq">
           {%- for f in serviceFaq %}
           <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
@@ -51,23 +75,29 @@ layout: base.njk
         </div>
       </section>
       {%- endif %}
+
+      <p class="scope-note">{{ t.svc.scope }}</p>
     </div>
 
     <aside class="service-side">
       <div class="side-card">
-        <p class="why-h">Visit us</p>
-        <p class="side-name">{{ site.name_en }}</p>
-        <p>{{ site.address_en }}<br><span class="muted">{{ site.address_ko }}</span></p>
-        <p class="muted">{{ site.landmarks_en or site.subway_en }}</p>
-        <p><strong>Hours</strong><br>{% for h in site.hours %}{{ h.days_en }} {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-        <p><strong>Language</strong><br>English &amp; Korean · appointment-based</p>
-        <a class="btn btn-primary btn-block" href="{{ bookLink }}" target="_blank" rel="noopener">Book an eye exam <span aria-hidden="true">↗</span></a>
+        <p class="why-h">{{ t.svc.visit }}</p>
+        <p class="side-name">{{ shopName }}</p>
+        <p>{{ site.address_en if lang == "en" else site.address_ko }}{% if lang == "en" %}<br><span class="muted">{{ site.address_ko }}</span>{% endif %}</p>
+        <p class="muted">{{ (site.landmarks_en or site.subway_en) if lang == "en" else site.subway_ko }}</p>
+        <p><strong>{{ t.svc.hours }}</strong><br>{% for h in site.hours %}{{ h.days_en if lang == "en" else h.days_ko }} {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+        <p><strong>{{ t.svc.language }}</strong><br>{{ t.svc.langValue }}</p>
+        <a class="btn btn-primary btn-block" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.svc.book }} <span aria-hidden="true">↗</span></a>
+        {%- if lang == "en" %}
         <a class="btn btn-outline btn-block" href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-outline btn-block" href="{{ site.google_maps_url }}" target="_blank" rel="noopener">Google Maps <span aria-hidden="true">↗</span></a>
+        {%- else %}
+        <a class="btn btn-outline btn-block" href="tel:{{ site.phone }}">{{ site.phone }} <span aria-hidden="true">↗</span></a>
+        {%- endif %}
+        <a class="btn btn-outline btn-block" href="{{ site.google_maps_url if lang == 'en' else site.naver_map_url }}" target="_blank" rel="noopener">{{ "Google Maps" if lang == "en" else "네이버 지도" }} <span aria-hidden="true">↗</span></a>
       </div>
       {%- if related %}
       <div class="side-links">
-        <p class="why-h">Related</p>
+        <p class="why-h">{{ t.svc.related }}</p>
         {%- for r in related %}<a href="{{ r.url }}">{{ r.t }} →</a>{% endfor %}
       </div>
       {%- endif %}

@@ -24,7 +24,7 @@ On both sides of that corridor there are areas of slight distortion. Every progr
 
 ## Why fitting is everything
 
-The corridor is narrow. If it is even a millimetre or two away from where your eye actually looks, you have to tilt your head or move your eyes awkwardly to find a clear area. That is when people feel dizzy, see "swimming" at the edges, or get neck pain.
+The corridor is narrow, so small positioning errors matter — in my experience even a millimetre or two can force you to tilt your head or move your eyes awkwardly to find a clear area. That is when people feel dizzy, see "swimming" at the edges, or get neck pain.
 
 A careful fitting measures:
 

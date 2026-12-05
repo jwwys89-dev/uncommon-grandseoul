@@ -1,0 +1,17 @@
+{#- One case-note card. Expects `c` (a page from collections.cases_en). English cards open the case; Korean cards open the original Naver post. -#}
+{%- from "rx.njk" import rxStrip -%}
+{%- set d = c.data -%}
+<article class="case-card">
+  <p class="post-meta"><span class="cat">{{ d.category | topicLabel(i18n[lang].topics.items) }}</span><span>{{ d.visit_ko if (lang == "ko" and d.visit_ko) else d.visit }}</span></p>
+  {%- if lang == "ko" %}
+  <h3><a href="{{ d.naver }}" target="_blank" rel="noopener">{{ d.ko_title or d.title }}</a></h3>
+  <p>{{ d.ko_summary or d.description }}</p>
+  {{ rxStrip(d.rx, i18n[lang].cases.rx, true) }}
+  <a class="link-more" href="{{ d.naver }}" target="_blank" rel="noopener">{{ i18n[lang].cases.read }} ↗</a>
+  {%- else %}
+  <h3><a href="{{ c.url }}">{{ d.title }}</a></h3>
+  <p>{{ d.description }}</p>
+  {{ rxStrip(d.rx, i18n[lang].cases.rx, true) }}
+  <a class="link-more" href="{{ c.url }}">{{ i18n[lang].cases.read }} ›</a>
+  {%- endif %}
+</article>

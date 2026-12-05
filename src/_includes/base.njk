@@ -60,9 +60,8 @@
       </a>
       <nav class="nav" aria-label="Main">
         <a href="{{ t.home }}#help">{{ t.nav.help }}</a>
-        <a href="{{ t.home }}#exam">{{ t.nav.exam }}</a>
-        <a href="{{ t.home }}#why">{{ t.nav.why }}</a>
-        <a href="{{ t.home }}#topics">{{ t.nav.topics }}</a>
+        <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
+        <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
         {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
         <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
         <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
@@ -71,7 +70,7 @@
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ 'Menu' if lang == 'en' else '메뉴' }}"><span></span><span></span><span></span></button>
         <a class="btn btn-primary btn-sm" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.nav.book }}</a>
         {%- if lang == "en" %}
-        <a class="lang-switch" href="{{ altKo or '/ko/' }}" hreflang="ko" lang="ko"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>한국어</a>
+        <a class="lang-switch" href="{{ switchKo or altKo or '/ko/' }}" hreflang="ko" lang="ko"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>한국어</a>
         {%- else %}
         <a class="lang-switch" href="{{ altEn or '/' }}" hreflang="en" lang="en"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>English</a>
         {%- endif %}
@@ -79,9 +78,8 @@
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
       <a href="{{ t.home }}#help">{{ t.nav.help }}</a>
-      <a href="{{ t.home }}#exam">{{ t.nav.exam }}</a>
-      <a href="{{ t.home }}#why">{{ t.nav.why }}</a>
-      <a href="{{ t.home }}#topics">{{ t.nav.topics }}</a>
+      <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
+      <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
       {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
       <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
       <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
@@ -104,15 +102,30 @@
       </div>
       {%- if lang == "en" %}
       <div class="footer-links">
+        <p class="footer-h">{{ t.footer.services }}</p>
         <a href="/get-glasses-in-seoul/">Get glasses in Seoul</a>
         <a href="/eye-exam-seoul/">Eye exam in English</a>
         <a href="/progressive-lenses-seoul/">Progressive lenses</a>
+        <a href="/high-myopia-glasses-seoul/">High myopia &amp; astigmatism</a>
+        <a href="/prism-glasses-seoul/">Prism glasses &amp; double vision</a>
+        <a href="/childrens-glasses-myopia-control-seoul/">Children's glasses &amp; myopia control</a>
         <a href="/prescription-lenses-for-your-frames/">Lenses for your own frames</a>
-        <a href="/glasses-adjustment-seoul/">Glasses fitting & adjustment</a>
+        <a href="/glasses-adjustment-seoul/">Glasses fitting &amp; adjustment</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">{{ t.footer.about }}</p>
+        <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
+        <a href="{{ t.techUrl }}">Our equipment</a>
+        <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
+        <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
         <a href="/directions/">Directions (photos)</a>
       </div>
       {%- else %}
       <div class="footer-links">
+        <p class="footer-h">{{ t.footer.about }}</p>
+        <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
+        <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
+        <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
         <a href="/ko/directions/">찾아오시는 길 (사진 안내)</a>
       </div>
       {%- endif %}

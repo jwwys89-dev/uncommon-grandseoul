@@ -5,7 +5,8 @@ h1: Get glasses in Seoul — with an English-speaking optician
 eyebrow: Visitors & residents · Jonggak, Jongno
 description: "Getting glasses in Seoul? Single-vision glasses ready the same day, progressive lenses in as little as 48 hours, tax-free for visitors (refund at the airport). Precise eye exams and expert fitting in English at Jonggak Station."
 image: /images/shop/exam-room.jpg
-imageAlt: Our exam room with ZEISS VISUFIT 1000 and ZEISS i.Profiler Plus
+imageAlt: Our exam room with ZEISS VISUFIT 1000 and ZEISS i.Profiler plus
+caseSlugs: [overseas-prescription-high-myopia, progressives-after-lasik-two-failures, frames-from-abroad-high-astigmatism]
 answer: "Yes — you can get prescription glasses in Seoul in English at Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1). A licensed optician does the eye exam, lens advice and fitting himself, in English. Single-vision glasses are ready the same day, progressive lenses in as little as 48 hours, and short-term visitors can shop tax-free and claim the refund at the airport."
 serviceFaq:
   - q: Can I get glasses made during a short trip to Seoul?
@@ -26,6 +27,8 @@ related:
   - { t: "Glasses fitting & adjustment", url: "/glasses-adjustment-seoul/" }
   - { t: "Optician near Gwanghwamun", url: "/optician-near-gwanghwamun/" }
   - { t: "Guide: how getting glasses in Korea works", url: "/blog/getting-glasses-in-seoul/" }
+  - { t: "How we work", url: "/how-we-work/" }
+  - { t: "Case notes", url: "/cases/" }
 ---
 
 Getting glasses in Korea is fast, and many visitors now plan it into their trip. Speed is easy to find in Seoul. What's harder to find is an optician who explains everything in English, takes time over the exam, and makes sure the glasses actually fit your face before you fly home.
@@ -44,7 +47,7 @@ If you wear progressive lenses and are only in Seoul for a few days, book an app
 ## What happens at your visit
 
 1. **We listen first.** Your work, screens, driving, sport, and what bothers you about your current glasses.
-2. **A careful eye exam in English.** We measure with ZEISS i.Profiler Plus and fine-tune the prescription with you — "one or two?" — down to 0.01 D steps where it helps.
+2. **A careful eye exam in English.** We start with a ZEISS i.Profiler plus wavefront scan and then fine-tune the prescription with you, step by step — "one or two?".
 3. **Lens advice you can understand.** We explain what each option does. If an upgrade won't make a real difference for you, we'll say so.
 4. **Frame and fitting measurements.** ZEISS VISUFIT 1000 measures exactly where your eyes sit in the frame you chose.
 5. **Fitting on your face at pick-up.** Temples, tilt and nose pads are adjusted so the glasses sit level and don't slide down.

@@ -1,0 +1,49 @@
+---
+layout: base.njk
+ogType: article
+---
+{%- set t = i18n[lang] -%}
+{%- from "rx.njk" import rxStrip -%}
+{%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
+{%- set bookLink = site.booking_url or waLink -%}
+<article class="case">
+  <header class="post-header wrap narrow">
+    <a class="link-back" href="{{ t.casesUrl }}">← {{ t.cases.back }}</a>
+    <p class="post-meta">{% if category %}<span class="cat">{{ category | topicLabel(t.topics.items) }}</span>{% endif %}{% if visit %}<span>{{ t.cases.from }} {{ visit }}</span>{% endif %}</p>
+    <h1>{{ title }}</h1>
+    {%- if description %}<p class="lead">{{ description }}</p>{% endif %}
+    <p class="byline">{{ t.blog.by }} <strong>{{ author }}</strong>, licensed optician</p>
+  </header>
+
+  <div class="wrap narrow">
+    {%- if at %}
+    <dl class="glance">
+      <div><dt>{{ t.cases.glance.problem }}</dt><dd>{{ at.problem }}</dd></div>
+      <div><dt>{{ t.cases.glance.measured }}</dt><dd>{{ at.measured }}</dd></div>
+      <div><dt>{{ t.cases.glance.chose }}</dt><dd>{{ at.chose }}</dd></div>
+      <div><dt>{{ t.cases.glance.result }}</dt><dd>{{ at.result }}</dd></div>
+    </dl>
+    {%- endif %}
+    {{ rxStrip(rx, t.cases.rx) }}
+  </div>
+
+  <div class="prose wrap narrow">
+    {{ content | safe }}
+  </div>
+
+  <aside class="wrap narrow">
+    <p class="case-foot">{{ t.cases.foot }}</p>
+    {%- if naver %}<p><a class="link-arrow" href="{{ naver }}" target="_blank" rel="noopener">{{ t.cases.original }} ↗</a></p>{% endif %}
+    {%- if related %}
+    <div class="case-related">
+      <p class="why-h">{{ t.svc.related }}</p>
+      {%- for r in related %}<a href="{{ r.url }}">{{ r.t }} →</a>{% endfor %}
+    </div>
+    {%- endif %}
+    <div class="post-cta">
+      <h2>{{ t.blog.ctaTitle }}</h2>
+      <p>{{ t.blog.ctaText }}</p>
+      <a class="btn btn-primary" href="{{ bookLink }}" target="_blank" rel="noopener">{{ t.nav.book }}</a>
+    </div>
+  </aside>
+</article>

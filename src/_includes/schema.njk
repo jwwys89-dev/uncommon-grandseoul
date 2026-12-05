@@ -56,8 +56,9 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prescription lenses for frames and sunglasses you already own", "url": base + "/prescription-lenses-for-your-frames/" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glasses fitting and adjustment, including high-end and rimless frames", "url": base + "/glasses-adjustment-seoul/" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glare filter lenses" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prism glasses and binocular vision assessment" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "High myopia and astigmatism lenses" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prism glasses and binocular vision assessment", "url": base + "/prism-glasses-seoul/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glasses for high myopia and high astigmatism", "url": base + "/high-myopia-glasses-seoul/" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Children's glasses, including myopia control lenses (children aged six and under need an eye doctor's prescription)", "url": base + "/childrens-glasses-myopia-control-seoul/" } }
     ]
   }
 }) -%}
@@ -71,7 +72,7 @@
   "jobTitle": "Licensed Optician",
   "worksFor": { "@id": base + "/#store" },
   "knowsLanguage": ["en", "ko"],
-  "knowsAbout": ["Progressive lenses", "Optical fitting", "Refraction", "Binocular vision", "Prism lenses", "High myopia", "Astigmatism", "Glare filter lenses", "ZEISS i.Profiler Plus", "ZEISS VISUFIT 1000"],
+  "knowsAbout": ["Progressive lenses", "Optical fitting", "Refraction", "Binocular vision", "Prism lenses", "High myopia", "Astigmatism", "Glare filter lenses", "ZEISS i.Profiler plus", "ZEISS VISUFIT 1000"],
   "url": base + "/blog/my-fathers-eyes/",
   "sameAs": personSame
 }) -%}
@@ -109,7 +110,7 @@
 {#- Articles -#}
 {%- if ogType == "article" -%}
 {%- set _x = graph.push({
-  "@type": "BlogPosting",
+  "@type": "Article" if caseNote else "BlogPosting",
   "@id": pageUrl + "#article",
   "headline": title,
   "description": description,
@@ -127,7 +128,10 @@
 {%- if ogType == "article" or serviceFaq -%}
 {%- set homeName = "Home" if lang == "en" else "홈" -%}
 {%- set crumbs = [{ "@type": "ListItem", "position": 1, "name": homeName, "item": (i18n[lang].home | absUrl(site.url)) }] -%}
-{%- if ogType == "article" -%}
+{%- if ogType == "article" and caseNote -%}
+{%- set _x = crumbs.push({ "@type": "ListItem", "position": 2, "name": i18n[lang].cases.indexTitle, "item": (i18n[lang].casesUrl | absUrl(site.url)) }) -%}
+{%- set _x = crumbs.push({ "@type": "ListItem", "position": 3, "name": title, "item": pageUrl }) -%}
+{%- elif ogType == "article" -%}
 {%- set _x = crumbs.push({ "@type": "ListItem", "position": 2, "name": i18n[lang].blog.title, "item": (i18n[lang].blogUrl | absUrl(site.url)) }) -%}
 {%- set _x = crumbs.push({ "@type": "ListItem", "position": 3, "name": title, "item": pageUrl }) -%}
 {%- else -%}

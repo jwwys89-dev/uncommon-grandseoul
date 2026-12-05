@@ -131,6 +131,7 @@ altKo: /ko/
       </li>
       {%- endfor %}
     </ol>
+    <p class="section-more"><a class="link-arrow" href="{{ t.howUrl }}">{{ t.exam.more }} →</a></p>
   </div>
 </section>
 
@@ -151,8 +152,29 @@ altKo: /ko/
       </div>
       {%- endfor %}
     </div>
+    <p class="section-more"><a class="link-arrow" href="{{ t.howUrl }}">{{ t.why.more }} →</a></p>
   </div>
 </section>
+
+{# ---------- CASE NOTES ---------- #}
+{%- set featuredCases = collections.cases_en | featured -%}
+{%- if featuredCases.length %}
+<section class="section" id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ t.cases.eyebrow }}</p>
+        <h2>{{ t.cases.title }}</h2>
+        <p class="section-lead flush">{{ t.cases.lead }}</p>
+      </div>
+      <a class="link-arrow" href="{{ t.casesUrl }}">{{ t.cases.all }} →</a>
+    </div>
+    <div class="case-grid">
+      {%- for c in featuredCases | limit(3) %}{% include "case-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 {# ---------- ABOUT THE OPTICIAN ---------- #}
 {%- set storyUrl = "/blog/my-fathers-eyes/" if lang == "en" else "/ko/blog/my-fathers-eyes/" -%}
@@ -216,6 +238,7 @@ altKo: /ko/
         {%- endfor %}
       </ol>
       <p class="fit-note">{{ t.precision.note }}</p>
+      <p><a class="link-arrow" href="{{ t.techUrl }}">{{ t.precision.more }} →</a></p>
     </div>
   </div>
   <div class="wrap photo-row">
@@ -255,9 +278,15 @@ altKo: /ko/
     <div class="topic-grid">
       {%- for tp in t.topics.items %}
       {%- set n = posts | byCategory(tp.key) | length -%}
+      {%- set nc = collections.cases_en | byCategory(tp.key) | length -%}
       {%- if n %}
       <a class="topic" href="{{ t.blogUrl }}#{{ tp.key }}">
         <span class="topic-head"><strong>{{ tp.t }} <span aria-hidden="true">→</span></strong><em>{{ n }} {{ (t.topics.count1 if n == 1 else t.topics.count) }}</em></span>
+        <span class="topic-d">{{ tp.d }}</span>
+      </a>
+      {%- elif nc %}
+      <a class="topic" href="{{ t.casesUrl }}#{{ tp.key }}">
+        <span class="topic-head"><strong>{{ tp.t }} <span aria-hidden="true">→</span></strong><em>{{ nc }} {{ (t.topics.caseCount1 if nc == 1 else t.topics.caseCount) }}</em></span>
         <span class="topic-d">{{ tp.d }}</span>
       </a>
       {%- else %}

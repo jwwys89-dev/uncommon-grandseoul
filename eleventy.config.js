@@ -13,6 +13,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("all_posts", (api) =>
     api.getFilteredByGlob("src/*/blog/*.md").filter(live));
 
+  // Case notes (real situations, anonymised). English pages only; the Korean list reuses the
+  // same entries (ko_title / ko_summary) and links to the original Naver blog posts.
+  eleventyConfig.addCollection("cases_en", (api) =>
+    api.getFilteredByGlob("src/en/cases/*.md").filter(live)
+      .sort((a, b) => (a.data.order || 99) - (b.data.order || 99)));
+  eleventyConfig.addFilter("featured", (arr) => (arr || []).filter((p) => p.data.featured));
+  // Pick case notes by file name, keeping the order given in the list.
+  eleventyConfig.addFilter("bySlugs", (arr, slugs) =>
+    (slugs || []).map((s) => (arr || []).find((p) => p.fileSlug === s)).filter(Boolean));
+
   eleventyConfig.addFilter("dateDisplay", (d, lang) =>
     new Date(d).toLocaleDateString(lang === "ko" ? "ko-KR" : "en-GB",
       { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" }));
