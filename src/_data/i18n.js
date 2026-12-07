@@ -10,12 +10,12 @@ export default {
     howUrl: "/how-we-work/",
     techUrl: "/technology/",
     casesUrl: "/cases/",
-    metaTitle: "English-Speaking Optician in Seoul (Jonggak) | Uncommon Eyewear",
+    metaTitle: "English-Speaking Optician in Seoul | Eye Exams & Glasses",
     metaDescription: "English-speaking optician at Jonggak Station, Seoul. Careful eye exams and precise fitting for progressive lenses, high myopia and astigmatism, prism glasses and glare filter lenses. Book online or by WhatsApp.",
 
     hero: {
       eyebrow: "Jonggak Station · Gran Seoul B1",
-      title: "English-speaking optician in Jongno, Seoul",
+      title: "English-speaking optician in central Seoul",
       name: "Uncommon Eyewear Gran Seoul",
       lead: "Eye exams, lens advice, fitting and follow-up — all explained in English. We listen to what bothers you, measure precisely, and finish your glasses to fit your face.",
       note: "100% appointment-based · precise eye exams",
@@ -277,13 +277,14 @@ export default {
     howUrl: "/ko/how-we-work/",
     techUrl: "/ko/how-we-work/#equipment",
     casesUrl: "/ko/cases/",
-    metaTitle: "종각역 안경원 | 누진다초점·고도근시·프리즘 전문 언커먼아이웨어 그랑서울점",
-    metaDescription: "종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler plus·VISUFIT 1000으로 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다. 누진다초점·고도근시·난시·프리즘 안경, 눈부심 필터렌즈. 예약제 운영.",
+    metaTitle: "서울 다초점·고도근시 안경 | 언커먼아이웨어 그랑서울점",
+    metaDescription: "서울 종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler plus·VISUFIT 1000으로 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다. 누진다초점·고도근시·난시·프리즘 안경, 눈부심 필터렌즈. 예약제 운영.",
 
     hero: {
       eyebrow: "종각역 그랑서울 지하 1층",
-      title: "종각역 안경원",
+      title: "다초점·고도근시 안경 피팅 전문",
       name: "언커먼아이웨어 그랑서울점",
+      sub: "서울 안경원 · 언커먼아이웨어 그랑서울점",
       lead: "시력검사·렌즈 상담부터 피팅과 사후관리까지. 생활 속 불편을 듣고, 정밀하게 측정해, 얼굴에 맞게 안경을 완성합니다.",
       note: "100% 예약제 · 정밀 시력검사",
       cta: "시력검사·안경 상담 예약",
