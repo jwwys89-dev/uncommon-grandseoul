@@ -278,7 +278,7 @@ export default {
     techUrl: "/ko/how-we-work/#equipment",
     casesUrl: "/ko/cases/",
     metaTitle: "서울 다초점·고도근시 안경 | 언커먼아이웨어 그랑서울점",
-    metaDescription: "서울 종각역 그랑서울 지하 1층 안경원. ZEISS i.Profiler plus·VISUFIT 1000으로 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다. 누진다초점·고도근시·난시·프리즘 안경, 눈부심 필터렌즈. 예약제 운영.",
+    metaDescription: "서울 종각역 그랑서울 지하 1층 안경원. 누진다초점·고도근시·난시·프리즘 안경을 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다. 예약제 운영.",
 
     hero: {
       eyebrow: "종각역 그랑서울 지하 1층",
