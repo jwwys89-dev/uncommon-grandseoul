@@ -15,6 +15,11 @@ draft: false
 계곡물에 발 담그고, 바닷가에서 라면을 끓여 먹던 그 며칠이
 지금도 내가 살아가는 이유가 된다.
 
+<figure class="story-photo">
+  <img src="/images/story/father-sunflowers.jpg" alt="해바라기 밭에서 아버지와 나란히 선 안경사 원용선" width="652" height="516" loading="lazy">
+  <figcaption>2008년, 아버지와</figcaption>
+</figure>
+
 내 카카오톡 프로필에는 이런 문장이 있다.
 "행운을 빈다, 내 아들아. 너는 해낼 수 있다. 사람들을 홀딱 반하게 해."
 미국 작가 폴 오스터의 자전적 작품 『고독의 발명』에 나오는 구절이다. 나는 지금도, 아버지가 하늘에서 이 말을 해주고 있다고 믿는다.

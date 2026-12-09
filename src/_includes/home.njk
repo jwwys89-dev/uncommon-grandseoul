@@ -9,9 +9,16 @@ altKo: /ko/
 {%- if lang == "en" -%}
   {%- set bookLink = site.booking_url or waLink -%}
   {%- set quickLink = waLink -%}
+  {%- set quickLabel = t.hero.links.wa -%}
 {%- else -%}
   {%- set bookLink = site.naver_booking_url or ("tel:" + site.phone) -%}
-  {%- set quickLink = "tel:" + site.phone -%}
+  {%- if site.kakao_chat_url -%}
+    {%- set quickLink = site.kakao_chat_url -%}
+    {%- set quickLabel = t.hero.links.wa -%}
+  {%- else -%}
+    {%- set quickLink = "tel:" + site.phone -%}
+    {%- set quickLabel = t.hero.links.call -%}
+  {%- endif -%}
 {%- endif -%}
 {%- set ext = 'target="_blank" rel="noopener"' -%}
 {%- set posts = collections.posts_en if lang == "en" else collections.posts_ko -%}
@@ -46,7 +53,7 @@ altKo: /ko/
       <a class="btn btn-primary btn-block" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ t.hero.cta }} <span aria-hidden="true">→</span></a>
       <div class="hero-links">
         <a href="#visit">{{ t.hero.links.visit }} <span aria-hidden="true">↓</span></a>
-        <a href="{{ quickLink }}" {% if quickLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ t.hero.links.wa }} <span aria-hidden="true">↗</span></a>
+        <a href="{{ quickLink }}" {% if quickLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ quickLabel }} <span aria-hidden="true">↗</span></a>
       </div>
       <dl class="facts">
         {%- for f in t.hero.facts %}
@@ -184,6 +191,10 @@ altKo: /ko/
       <p class="eyebrow">{{ t.about.eyebrow }}</p>
       <h2 class="display">{{ t.about.title }}</h2>
       <p class="about-sign"><strong>{{ t.about.name }}</strong><br><span>{{ t.about.role }}</span></p>
+      <figure class="about-photo">
+        <img src="/images/story/father-sunflowers-sm.jpg" alt="{{ t.about.photoAlt }}" width="480" height="380" loading="lazy">
+        <figcaption>{{ t.about.photoCaption }}</figcaption>
+      </figure>
     </div>
     <div>
       <blockquote class="pull">{{ t.about.quote }}</blockquote>
@@ -375,7 +386,11 @@ altKo: /ko/
       </dl>
       <div class="book-list">
         <a class="book-row primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}><span>{{ t.visit.bookExam }}</span><em>{{ "Online" if lang == "en" else "네이버" }}</em><b aria-hidden="true">↗</b></a>
-        <a class="book-row" href="{{ waLink }}" {{ ext | safe }}><span>{{ t.visit.wa }}</span><em>{{ "Chat" if lang == "en" else "English" }}</em><b aria-hidden="true">↗</b></a>
+        {%- if lang == "en" %}
+        <a class="book-row" href="{{ waLink }}" {{ ext | safe }}><span>{{ t.visit.wa }}</span><em>Chat</em><b aria-hidden="true">↗</b></a>
+        {%- elif site.kakao_chat_url %}
+        <a class="book-row" href="{{ site.kakao_chat_url }}" {{ ext | safe }}><span>{{ t.visit.kakao }}</span><em>{{ t.visit.chat }}</em><b aria-hidden="true">↗</b></a>
+        {%- endif %}
         <a class="book-row" href="tel:{{ site.phone }}"><span>{{ t.visit.call }}</span><em>{{ site.phone }}</em><b aria-hidden="true">↗</b></a>
         <a class="book-row" href="{{ site.google_maps_url }}" {{ ext | safe }}><span>{{ t.visit.maps }}</span><em></em><b aria-hidden="true">↗</b></a>
         <a class="book-row" href="{{ site.naver_map_url }}" {{ ext | safe }}><span>{{ t.visit.naver }}</span><em></em><b aria-hidden="true">↗</b></a>

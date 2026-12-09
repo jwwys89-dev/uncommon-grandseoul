@@ -91,6 +91,9 @@ layout: base.njk
         {%- if lang == "en" %}
         <a class="btn btn-outline btn-block" href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
         {%- else %}
+        {%- if site.kakao_chat_url %}
+        <a class="btn btn-outline btn-block" href="{{ site.kakao_chat_url }}" target="_blank" rel="noopener">{{ t.svc.chat }} <span aria-hidden="true">↗</span></a>
+        {%- endif %}
         <a class="btn btn-outline btn-block" href="tel:{{ site.phone }}">{{ site.phone }} <span aria-hidden="true">↗</span></a>
         {%- endif %}
         <a class="btn btn-outline btn-block" href="{{ site.google_maps_url if lang == 'en' else site.naver_map_url }}" target="_blank" rel="noopener">{{ "Google Maps" if lang == "en" else "네이버 지도" }} <span aria-hidden="true">↗</span></a>

@@ -10,8 +10,8 @@ export default {
     howUrl: "/how-we-work/",
     techUrl: "/technology/",
     casesUrl: "/cases/",
-    metaTitle: "English-Speaking Optician in Seoul | Eye Exams & Glasses",
-    metaDescription: "English-speaking optician at Jonggak Station, Seoul. Careful eye exams and precise fitting for progressive lenses, high myopia and astigmatism, prism glasses and glare filter lenses. Book online or by WhatsApp.",
+    metaTitle: "English-Speaking Optician in Seoul",
+    metaDescription: "Eye exams, glasses and progressive lens fitting in English at Jonggak Station.",
 
     hero: {
       eyebrow: "Jonggak Station · Gran Seoul B1",
@@ -245,7 +245,9 @@ export default {
       body: "My father lost the sight in one eye to diabetes, and with it, much of his will to live. That is when I understood that losing your sight shakes everything — your balance, your dignity, the way you see yourself. It's why I fit every pair of glasses as carefully as I can.",
       name: "Won Yong-sun",
       role: "Licensed optician · Uncommon Eyewear Gran Seoul",
-      cta: "Read my story"
+      cta: "Read my story",
+      photoAlt: "Optician Won Yong-sun standing next to his father in a sunflower field",
+      photoCaption: "With my father, 2008"
     },
     videos: {
       eyebrow: "Watch",
@@ -288,7 +290,7 @@ export default {
       lead: "시력검사·렌즈 상담부터 피팅과 사후관리까지. 생활 속 불편을 듣고, 정밀하게 측정해, 얼굴에 맞게 안경을 완성합니다.",
       note: "100% 예약제 · 정밀 시력검사",
       cta: "시력검사·안경 상담 예약",
-      links: { visit: "위치·영업시간", wa: "전화로 먼저 물어보기" },
+      links: { visit: "위치·영업시간", wa: "카카오톡으로 먼저 물어보기", call: "전화로 먼저 물어보기" },
       facts: [
         { k: "구글 리뷰", v: "5.0" },
         { k: "경력", v: "안경사 15년 · 누진다초점 4,000건 이상" },
@@ -433,6 +435,7 @@ export default {
       language: "언어",
       langValue: "한국어·영어 · 예약제",
       book: "시력검사·상담 예약",
+      chat: "카카오톡으로 문의",
       faq: "자주 묻는 질문",
       related: "관련 글",
       cases: "사례 노트",
@@ -485,6 +488,8 @@ export default {
       dirBtn: "찾아오시는 길 (사진)",
       bookExam: "검사·상담 예약",
       wa: "WhatsApp",
+      kakao: "카카오톡 채널 문의",
+      chat: "채팅",
       call: "전화 상담"
     },
 
@@ -509,7 +514,9 @@ export default {
       body: "아버지는 당뇨로 한쪽 눈의 시력을 잃으셨고, 그 이후 삶의 의미를 놓아버리셨습니다. 그때 알았습니다. 눈을 잃는다는 건 삶의 균형과 자존감, 자신을 바라보는 시선까지 흔들리는 일이라는 것을. 그래서 한 분 한 분 진심을 다해 맞춥니다.",
       name: "원용선",
       role: "안경사 · 언커먼아이웨어 그랑서울점",
-      cta: "이야기 읽기"
+      cta: "이야기 읽기",
+      photoAlt: "해바라기 밭에서 아버지와 나란히 선 안경사 원용선",
+      photoCaption: "2008년, 아버지와"
     },
     videos: {
       eyebrow: "영상",

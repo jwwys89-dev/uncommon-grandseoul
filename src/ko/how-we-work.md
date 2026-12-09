@@ -2,9 +2,10 @@
 layout: service.njk
 permalink: /ko/how-we-work/
 title: 검사·피팅 기준 — 언커먼아이웨어가 일하는 방식
+seoTitle: "검사·피팅 기준 — 일하는 방식 | 언커먼아이웨어 그랑서울점"
 h1: 꼼꼼한 검사, 정확한 피팅, 솔직한 설명 — 저희가 일하는 방식
 eyebrow: 검사·피팅 기준 · 언커먼아이웨어 그랑서울점
-description: "종각역 언커먼아이웨어 그랑서울점의 시력검사·피팅 기준. 먼저 듣고, 쓰던 안경과 비교하고, 도수는 함께 확인하고, 렌즈 제작 전에 피팅하고, 사후까지 확인합니다. 안과를 먼저 권하는 경우도 안내합니다."
+description: "먼저 듣고, 쓰던 안경과 비교하고, 렌즈 제작 전에 피팅하고, 사후까지 확인합니다. 안과를 먼저 권하는 경우도 안내합니다."
 image: /images/shop/consultation.jpg
 imageAlt: 상담·피팅 테이블
 altEn: /how-we-work/

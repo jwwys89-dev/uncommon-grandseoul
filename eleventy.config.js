@@ -34,6 +34,11 @@ export default function (eleventyConfig) {
     const img = thumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     return `<div class="yt" data-id="${id}"><a class="yt-play" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="Play video: ${t}"><img src="${img}" alt="${t}" loading="lazy"><span class="yt-btn" aria-hidden="true"></span>${duration ? `<span class="yt-dur">${duration}</span>` : ""}</a></div>`;
   });
+  // Wrap Markdown tables so a wide table scrolls sideways on a phone instead of stretching the whole page.
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n';
+    md.renderer.rules.table_close = () => "</table></div>\n";
+  });
   eleventyConfig.addFilter("byCategory", (posts, key) => (posts || []).filter((p) => p.data.category === key));
   eleventyConfig.addFilter("topicLabel", (key, topics) => ((topics || []).find((t) => t.key === key) || {}).t || key || "");
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));

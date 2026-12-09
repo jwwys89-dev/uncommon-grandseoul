@@ -251,6 +251,9 @@ p { margin: 0 0 1em; }
 
 /* Floating WhatsApp */
 .wa-float { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.18); z-index: 60; }
+/* Floating KakaoTalk (Korean pages) */
+.chat-float { position: fixed; right: 20px; bottom: 20px; height: 52px; padding: 0 22px 0 16px; border-radius: 26px; background: #FEE500; color: #191919; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.18); z-index: 60; }
+.chat-float:hover { background: #f5dc00; }
 
 /* Responsive */
 @media (max-width: 1060px) {
@@ -388,11 +391,14 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
   body { font-size: 16.5px; }
   .section { padding: 72px 0; }
   .mobile-menu { padding: 4px 20px 16px; }
-  .wa-float { display: none; }
+  .wa-float, .chat-float { display: none; }
   .mobile-bar { display: grid; grid-template-columns: 1.6fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
   .mobile-bar a { display: flex; align-items: center; justify-content: center; height: 48px; font-weight: 700; text-decoration: none; }
   .mb-book { background: var(--blue); color: #fff; }
   .mb-alt { border: 1px solid var(--ink); }
+  .mb-chat { background: #FEE500; color: #191919; }
+  .mobile-bar.has-chat { grid-template-columns: 1.15fr 1.25fr .8fr; gap: 6px; }
+  .mobile-bar.has-chat a { font-size: .92rem; white-space: nowrap; }
   body { padding-bottom: 72px; }
   body.menu-open { overflow: hidden; }
   .prose { font-size: 1.06rem; }
@@ -546,4 +552,89 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
   .glance > div:nth-child(2n) { padding-left: 0; border-left: 0; }
   .rx th, .rx td { padding: 8px 12px; }
   .method-note { padding: 22px 20px; }
+}
+
+
+/* ===== Mobile comfort pass ===== */
+/* Rows with long values (e-mail address, address) must never push the page wider than the screen. */
+.facts div { grid-template-columns: 120px minmax(0, 1fr); }
+.info div { grid-template-columns: 110px minmax(0, 1fr); }
+.facts dd, .info dd { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 620px) {
+  .facts div, .info div { grid-template-columns: 92px minmax(0, 1fr); }
+
+  /* Header: a little shorter, readable logo line, bigger tap areas */
+  .header-inner { height: 60px; gap: 16px; }
+  .logo { padding: 6px 0; }
+  .logo-sub { font-size: .6rem; letter-spacing: .15em; }
+  .lang-switch { min-height: 44px; padding: 0 4px; }
+  .menu-btn { width: 44px; height: 44px; }
+
+  /* Fixed bottom bar: extend the dark footer under it instead of leaving a white strip */
+  body { padding-bottom: 0; }
+  .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+
+  /* Smallest labels up to a readable size */
+  .eyebrow { font-size: .82rem; }
+  .why-h, .footer-h { font-size: .78rem; }
+  .answer-label { font-size: .78rem !important; }
+  .glance dt { font-size: .78rem; }
+  .post-meta, .book-row em, .topic-head em, .tag, .stat span { font-size: .84rem; }
+  .footer-bottom { font-size: .84rem; }
+  .rx thead th { font-size: .72rem; }
+  .rx.compact thead th { font-size: .68rem; }
+
+  /* Long service-page headlines: one line shorter on a phone */
+  .service-page .page-head h1 { font-size: 1.8rem; line-height: 1.28; }
+
+  /* Pills / chips: comfortable thumb targets */
+  .chip, .dir-tabs a { padding: 11px 14px; }
+  .lang-pill { padding: 12px 16px; }
+}
+
+/* Touch targets (phones and touch screens): enlarge the hit area without changing the look */
+@media (max-width: 620px), (pointer: coarse) {
+  .link-arrow, .link-more, .link-back, .crumbs a, .all-specialties summary { position: relative; }
+  .link-arrow::before, .link-more::before, .link-back::before, .all-specialties summary::before { content: ""; position: absolute; inset: -12px -8px; }
+  .crumbs a::before { content: ""; position: absolute; inset: -14px -8px; }
+  .footer-links { gap: 0; }
+  .footer-links a { padding: 10px 0; }
+  .footer-links .footer-h { margin-bottom: 4px; }
+  .side-links, .case-related { gap: 0; }
+  .side-links a, .case-related a { padding: 9px 0; }
+  .review-shot summary { padding: 10px 0; }
+  .post-card h3 a, .case-card h3 a { display: block; padding: 10px 0; margin: -10px 0; }
+}
+
+/* Very narrow phones (320–400px): stack label above value */
+@media (max-width: 400px) {
+  .info div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; }
+  .info dt { color: var(--ink-faint); font-size: .82rem; font-weight: 600; }
+}
+
+
+/* ===== Father's photo (home About section and story page) ===== */
+.about-photo { margin: 32px 0 0; max-width: 340px; }
+.about-photo img { width: 100%; height: auto; }
+.about-photo figcaption { margin-top: 8px; }
+.prose .story-photo { margin: 2em 0; max-width: 360px; }
+.prose .story-photo img { width: 100%; height: auto; margin: 0; }
+.prose .story-photo figcaption { margin-top: 10px; }
+@media (max-width: 620px) {
+  .about-photo { margin-top: 24px; max-width: none; }
+}
+
+
+/* ===== Wide content on narrow screens ===== */
+/* Markdown tables are wrapped by eleventy.config.js; a table wider than the screen scrolls inside its own box. */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 1.2em 0; }
+.table-wrap > table { margin: 0; }
+/* Single-column grids must be allowed to shrink below the widest word or table inside them. */
+@media (max-width: 960px) {
+  .service-grid, .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .prose table { font-size: .86rem; }
+  .prose th, .prose td { padding: 9px 6px; }
 }

@@ -12,6 +12,11 @@ Why did I come to care so much about fitting glasses?
 
 When I was a boy, I loved summer. Every summer vacation, my father and I went away together — just the two of us. Our feet in a cold mountain stream. Ramen cooked on a small burner by the sea. Those few days each year are still a big part of why I live the way I do.
 
+<figure class="story-photo">
+  <img src="/images/story/father-sunflowers.jpg" alt="Optician Won Yong-sun standing next to his father in a sunflower field" width="652" height="516" loading="lazy">
+  <figcaption>With my father, 2008</figcaption>
+</figure>
+
 My KakaoTalk profile carries a line from Paul Auster's memoir *The Invention of Solitude*. In the Korean translation I read, it says something like: *"Good luck, my son. You can do it. Make them all fall in love with you."* I still believe my father is saying those words to me from somewhere above.
 
 My father didn't have much schooling. But no one loved me more than he did.
