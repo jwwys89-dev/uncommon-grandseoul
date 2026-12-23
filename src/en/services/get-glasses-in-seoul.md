@@ -18,7 +18,7 @@ serviceFaq:
   - q: Do I need a doctor's prescription?
     a: No, not for adults. In Korea, licensed opticians test your eyes and make glasses without a prescription from an eye doctor. Children aged six and under need an ophthalmologist's prescription.
   - q: Do I need an appointment?
-    a: We work by appointment so your exam is never rushed. Book online or message us on WhatsApp — we'll tell you the earliest time available, including same-day slots when we have them.
+    a: No, but booking ahead is recommended so we can set aside enough time for you. Walk-ins are welcome too. Book online or message us on WhatsApp — we'll tell you the earliest time available, including same-day slots when we have them.
   - q: My glasses from another shop don't feel right. Can you help?
     a: "Yes. We re-check the fit and, if needed, the prescription. Fitting for frames bought elsewhere is 30,000 won (Korean frames and sunglasses) or 50,000 won (imported frames); it's free when you buy prescription lenses from us."
 related:
@@ -37,7 +37,7 @@ Getting glasses in Korea is fast, and many visitors now plan it into their trip.
 
 | What you need | When it's ready |
 |---|---|
-| Precise eye exam and consultation in English | By appointment, never rushed |
+| Precise eye exam and consultation in English | Never rushed — booking ahead recommended |
 | Single-vision glasses (distance, reading or computer) | **The same day** |
 | Progressive (multifocal) lenses | **As little as 48 hours** at the fastest |
 | Fitting adjustment of glasses you already own | During your visit |
@@ -60,7 +60,7 @@ Short-term visitors can buy glasses tax-free. We prepare the tax refund paperwor
 
 - **Fitting is what we're known for** — it's what customers praise most in their reviews. Temples, tilt and nose pads are adjusted to your face so your glasses sit level, never slip, and stay clear at every angle.
 - **English from start to finish** — not a translation app, the optician himself.
-- **One licensed optician, by appointment** — the person who tests your eyes is the person who fits your glasses.
+- **One licensed optician** — the person who tests your eyes is the person who fits your glasses.
 - **Precision for difficult prescriptions** — progressive lenses, high myopia, astigmatism and glare-sensitive eyes.
 - **Help when glasses from elsewhere don't feel right** — customers often come to us after glasses bought online or in a hurry kept sliding or felt blurry.
 - **Easy to reach** — connected underground to Jonggak Station (Line 1), between Jonggak and Gwanghwamun, a short walk from the Four Seasons Hotel Seoul.

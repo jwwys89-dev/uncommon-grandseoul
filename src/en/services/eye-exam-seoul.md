@@ -6,14 +6,14 @@ description: Need an eye exam in Seoul in English? A licensed optician at Jongga
 image: /images/shop/exam-room.jpg
 imageAlt: Our exam room with ZEISS VISUFIT 1000 and ZEISS i.Profiler plus
 caseSlugs: [near-focusing-not-presbyopia, overseas-prescription-high-myopia, glare-filter-cataract-colours]
-answer: "Yes — you can get an eye exam for glasses in English at Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno. A licensed optician tests your eyes himself, in English. It's a precise, unhurried exam by appointment, and adults don't need a doctor's prescription to get glasses in Korea."
+answer: "Yes — you can get an eye exam for glasses in English at Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno. A licensed optician tests your eyes himself, in English. It's a precise, unhurried exam, and adults don't need a doctor's prescription to get glasses in Korea. Booking ahead is recommended; walk-ins are welcome."
 serviceFaq:
   - q: Do I need a doctor's prescription to get glasses in Korea?
     a: No. In Korea, licensed opticians can test your eyes and make glasses for adults without an ophthalmologist's prescription. Children aged six and under need a prescription from an eye doctor.
   - q: Is the eye exam really done in English?
     a: Yes. The optician runs the whole exam and consultation in English — from the first questions to choosing lenses and the final fitting.
   - q: Is the exam rushed?
-    a: No. We work by appointment, so the consultation, the eye exam and lens advice are never rushed. How long it takes depends on your eyes and what you need.
+    a: No. The consultation, the eye exam and lens advice are never rushed, and booking ahead helps us set aside enough time for you. How long it takes depends on your eyes and what you need.
   - q: How much does an eye exam cost?
     a: The eye exam and fitting are free when you buy prescription lenses from us. If you only want an exam, please ask when you book.
   - q: Is an optician the same as an eye doctor?

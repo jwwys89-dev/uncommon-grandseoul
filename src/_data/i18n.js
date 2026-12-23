@@ -18,7 +18,7 @@ export default {
       title: "English-speaking optician in central Seoul",
       name: "Uncommon Eyewear Gran Seoul",
       lead: "Eye exams, lens advice, fitting and follow-up — all explained in English. We listen to what bothers you, measure precisely, and finish your glasses to fit your face.",
-      note: "100% appointment-based · precise eye exams",
+      note: "Booking recommended · precise eye exams",
       cta: "Book an eye exam",
       links: { visit: "Location & hours", wa: "Message on WhatsApp" },
       facts: [
@@ -62,7 +62,7 @@ export default {
         { q: "Do I need a doctor's prescription for glasses in Korea?", a: "No. In Korea, licensed opticians can test your eyes and make glasses for adults without a prescription from an eye doctor. Children aged six and under need an ophthalmologist's prescription. If we notice anything that needs a doctor, we will tell you." },
         { q: "Where can I find an English-speaking optician in Seoul?", a: "Uncommon Eyewear Gran Seoul, connected underground to Jonggak Station (Line 1) in Jongno, central Seoul. The licensed optician runs the eye exam, lens consultation and fitting himself, in English." },
         { q: "Is the consultation really in English?", a: "Yes. The optician consults in English directly, from the eye exam through to lens selection and pick-up." },
-        { q: "Can I walk in without a booking?", a: "We are appointment-based so we can give each person enough time. Please book online or message us first — we will do our best to fit you in." },
+        { q: "Can I walk in without a booking?", a: "Yes, walk-ins are welcome. Booking ahead is recommended so we can set aside enough time for you — book online or message us first. If you arrive without a booking, we will do our best to fit you in." },
         { q: "How long does it take to get my glasses?", a: "Single-vision glasses are ready the same day. Progressive lenses take as little as 48 hours; special tints or coatings, and very strong prescriptions, can take longer. We give you a date at your visit." },
         { q: "Can you put prescription lenses in my Gentle Monster or other frames?", a: "Usually, yes — depending on the frame's shape and condition. Bring frames or sunglasses you already own and we will check them first. The eye exam and fitting are free when you buy lenses from us." },
         { q: "Do you adjust glasses bought somewhere else?", a: "Yes, including high-end and rimless frames such as Chrome Hearts and LINDBERG. Fitting is free with lenses bought from us; for frames bought elsewhere there is a fitting fee." },
@@ -167,7 +167,7 @@ export default {
       visit: "Visit us",
       hours: "Hours",
       language: "Language",
-      langValue: "English & Korean · appointment-based",
+      langValue: "English & Korean",
       book: "Book an eye exam",
       faq: "Frequently asked questions",
       related: "Related",
@@ -209,8 +209,8 @@ export default {
 
     visit: {
       eyebrow: "Visit · Booking",
-      title: "We work by appointment so we can give each person enough time",
-      lead: "Please book before you come. Bring your current glasses and any questions — it helps us help you.",
+      title: "Booking ahead is recommended — walk-ins are welcome",
+      lead: "Bring your current glasses and any questions — it helps us help you.",
       address: "Address",
       hours: "Hours",
       time: "Time needed",
@@ -280,7 +280,7 @@ export default {
     techUrl: "/ko/how-we-work/#equipment",
     casesUrl: "/ko/cases/",
     metaTitle: "서울 다초점·고도근시 안경 | 언커먼아이웨어 그랑서울점",
-    metaDescription: "서울 종각역 그랑서울 지하 1층 안경원. 누진다초점·고도근시·난시·프리즘 안경을 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다. 예약제 운영.",
+    metaDescription: "서울 종각역 그랑서울 지하 1층 안경원. 누진다초점·고도근시·난시·프리즘 안경을 꼼꼼히 측정하고 얼굴에 맞게 피팅합니다.",
 
     hero: {
       eyebrow: "종각역 그랑서울 지하 1층",
@@ -288,7 +288,7 @@ export default {
       name: "언커먼아이웨어 그랑서울점",
       sub: "서울 안경원 · 언커먼아이웨어 그랑서울점",
       lead: "시력검사·렌즈 상담부터 피팅과 사후관리까지. 생활 속 불편을 듣고, 정밀하게 측정해, 얼굴에 맞게 안경을 완성합니다.",
-      note: "100% 예약제 · 정밀 시력검사",
+      note: "예약 권장 · 정밀 시력검사",
       cta: "시력검사·안경 상담 예약",
       links: { visit: "위치·영업시간", wa: "카카오톡으로 먼저 물어보기", call: "전화로 먼저 물어보기" },
       facts: [
@@ -329,7 +329,7 @@ export default {
       eyebrow: "방문 준비",
       title: "방문 전 궁금한 점",
       items: [
-        { q: "예약 없이 방문해도 되나요?", a: "예약제로 운영하고 있어 미리 연락 주시면 기다림 없이 충분한 시간을 드릴 수 있습니다. 방문 전 연락 주시면 최대한 시간을 맞춰 드립니다." },
+        { q: "예약 없이 방문해도 되나요?", a: "네, 예약 없이 방문하셔도 됩니다. 다만 미리 예약하시거나 연락 주시면 기다림 없이 충분한 시간을 드릴 수 있어 예약을 권장드립니다. 예약 없이 오신 경우에도 최대한 시간을 맞춰 드립니다." },
         { q: "안경은 언제 받을 수 있나요?", a: "단초점 렌즈는 당일 완성되고, 누진다초점은 가장 빠르면 48시간 이내에 받으실 수 있습니다. 특수 착색·코팅이나 도수가 아주 높은 경우는 더 걸릴 수 있습니다." },
         { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2주 뒤 적응까지 확인합니다. 적응에는 개인차가 있습니다." },
         { q: "예전에 누진다초점이 어지러워 포기했는데 다시 할 수 있을까요?", a: "원인이 렌즈보다 측정과 피팅인 경우가 많습니다. 처음부터 다시 측정하고, 체험 착용으로 여러 설계를 비교하고, 렌즈를 만들기 전에 피팅을 먼저 합니다. 적응을 장담할 수는 없고, 생활에 누진이 맞지 않으면 솔직히 말씀드립니다." },
@@ -433,7 +433,7 @@ export default {
       visit: "방문 안내",
       hours: "영업시간",
       language: "언어",
-      langValue: "한국어·영어 · 예약제",
+      langValue: "한국어·영어",
       book: "시력검사·상담 예약",
       chat: "카카오톡으로 문의",
       faq: "자주 묻는 질문",
@@ -476,7 +476,7 @@ export default {
 
     visit: {
       eyebrow: "방문 · 예약",
-      title: "한 분께 시간을 넉넉히 쓰기 위해 예약제로 운영합니다",
+      title: "예약을 권장드리며, 예약 없이 방문하셔도 됩니다",
       lead: "현재 사용 중인 안경과 궁금한 점을 준비해 주시면 상담에 도움이 됩니다.",
       address: "주소",
       hours: "시간",

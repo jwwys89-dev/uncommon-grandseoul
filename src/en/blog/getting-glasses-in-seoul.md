@@ -30,7 +30,7 @@ At a careful optical shop, an exam for glasses usually includes:
 4. **Binocular vision checks** to see how your two eyes work together. This is often skipped in quick exams, and it is the reason some people get headaches from "correct" glasses.
 5. **Frame and fitting measurements** so the optical centre of each lens sits in front of your pupil.
 
-At our shop every visit is by appointment, so none of these steps is rushed.
+At our shop, none of these steps is rushed.
 
 ## How long does it take?
 

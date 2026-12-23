@@ -5,14 +5,14 @@ eyebrow: Location · Jongno, central Seoul
 description: Looking for an optician near Gwanghwamun, Jonggak, City Hall or Insadong? Uncommon Eyewear Gran Seoul is in Gran Seoul B1, connected underground to Jonggak Station (Line 1). English spoken.
 image: /images/shop/storefront.jpg
 imageAlt: The entrance of Uncommon Eyewear Gran Seoul in Gran Seoul B1
-answer: "Uncommon Eyewear Gran Seoul is in the basement (B1) of Gran Seoul, 33 Jong-ro, Jongno-gu — connected underground to Jonggak Station (Line 1), between Jonggak and Gwanghwamun, and a short walk from the Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun. Open every day 10:00–20:00, by appointment, with eye exams and consultations in English."
+answer: "Uncommon Eyewear Gran Seoul is in the basement (B1) of Gran Seoul, 33 Jong-ro, Jongno-gu — connected underground to Jonggak Station (Line 1), between Jonggak and Gwanghwamun, and a short walk from the Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun. Open every day 10:00–20:00, with eye exams and consultations in English — booking recommended, walk-ins welcome."
 serviceFaq:
   - q: Which subway station is closest?
     a: Jonggak Station on Line 1. Gran Seoul is connected to the station by an underground passage.
   - q: Is it close to Gwanghwamun and City Hall?
     a: Yes. Gran Seoul sits between Jonggak and Gwanghwamun in central Jongno, within walking distance of Gwanghwamun Square, City Hall, Insadong and Euljiro.
   - q: What are your opening hours?
-    a: Every day from 10:00 to 20:00. We work by appointment, so please book or message us before you come.
+    a: Every day from 10:00 to 20:00. Booking ahead is recommended, and walk-ins are welcome.
   - q: Do you speak English?
     a: Yes. The optician consults in English throughout the eye exam, lens selection and fitting.
 related:
