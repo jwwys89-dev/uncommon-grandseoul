@@ -13,10 +13,10 @@ eleventyExcludeFromCollections: true
 - Nearby: Gwanghwamun, City Hall, Insadong, Euljiro; Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun
 - Hours: {% for h in site.hours %}{{ h.days_en }} {{ h.time }}{% if not loop.last %}; {% endif %}{% endfor %} (booking recommended; walk-ins welcome)
 - Languages: English and Korean (the optician consults in English himself)
-- Optician: {{ site.optician_en }} ({{ site.optician_ko }}), licensed optician, making glasses since 2011; ran his own optical shop outside Seoul before opening here in 2025; worked at an optical shop in Shanghai while studying Chinese (2014–2016); more than 4,000 progressive lens fittings
+- Optician: {{ site.optician_en }} ({{ site.optician_ko }}), licensed optician, making glasses since 2011; ran his own optical shop outside Seoul before opening here in 2025; worked at an optical shop in Shanghai while studying Chinese (2014–2016); more than 5,000 progressive lens fittings
 - Equipment: ZEISS i.Profiler plus (wavefront aberrometer, autorefractor and corneal topographer in one; up to 1,500 wavefront points), ZEISS VISUFIT 1000 (nine-camera, single-shot measurement of pupil distance, pupil height, frame tilt and lens-to-eye distance), phoropter and trial lenses
 - Method: instrument readings are a starting point. The prescription is confirmed with the customer in a step-by-step subjective exam and compared with the current glasses. Lenses are ordered after the frame has been fitted, using the measured values. Measured values are not promised to a fraction of a diopter or a millimetre.
-- Progressive lenses: detailed consultation, trial wear before buying, fitting before lenses are made, check-in two weeks after pick-up
+- Progressive lenses: detailed consultation, trial wear before buying, fitting before lenses are made, check-in two to three weeks after pick-up
 - Eye exam and fitting: free when prescription lenses are bought here
 - Signature strength: glasses fitting — temples, frame tilt and nose pads adjusted to each face so glasses sit level, do not slip and stay clear at every angle; also fits glasses bought elsewhere (30,000 won Korean frames/sunglasses, 50,000 won imported frames; free with lens purchase)
 - Turnaround: single-vision glasses same day; progressive lenses in as little as 48 hours
@@ -55,7 +55,7 @@ eleventyExcludeFromCollections: true
 - [{{ post.data.title }}]({{ post.url | absUrl(site.url) }}): {{ post.data.description }}
 {%- endfor %}
 
-## Videos (Korean, YouTube channel 종로안경도사)
+## Videos (spoken in Korean with English subtitles, YouTube channel 종로안경도사: {{ site.youtube_url }})
 {%- for v in videos %}
 - [{{ v.title_en }}](https://www.youtube.com/watch?v={{ v.id }}){% if v.article_en %} — English write-up: {{ v.article_en | absUrl(site.url) }}{% endif %}
 {%- endfor %}

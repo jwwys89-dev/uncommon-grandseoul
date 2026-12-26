@@ -638,3 +638,10 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
   .prose table { font-size: .86rem; }
   .prose th, .prose td { padding: 9px 6px; }
 }
+
+/* YouTube: hero link, channel button */
+.yt-mark { display: inline-block; position: relative; width: 24px; height: 17px; background: #ff0033; border-radius: 5px; vertical-align: -3px; margin-right: 10px; flex: none; }
+.yt-mark::after { content: ""; position: absolute; left: 9px; top: 4.5px; border-style: solid; border-width: 4px 0 4px 7px; border-color: transparent transparent transparent #fff; }
+.hero-links a.hero-video { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+.yt-channel { justify-content: flex-start; gap: 6px; }
+#videos .section-lead { margin-top: 12px; }

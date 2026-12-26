@@ -5,7 +5,7 @@ export default {
     langName: "English",
     home: "/",
     blogUrl: "/blog/",
-    nav: { help: "Services", how: "How we work", cases: "Case notes", reviews: "Reviews", blog: "Journal", visit: "Find us", book: "Book a visit" },
+    nav: { help: "Services", how: "How we work", cases: "Case notes", reviews: "Reviews", videos: "Videos", blog: "Journal", visit: "Find us", book: "Book a visit" },
     dirUrl: "/directions/",
     howUrl: "/how-we-work/",
     techUrl: "/technology/",
@@ -20,10 +20,10 @@ export default {
       lead: "Eye exams, lens advice, fitting and follow-up — all explained in English. We listen to what bothers you, measure precisely, and finish your glasses to fit your face.",
       note: "Booking recommended · precise eye exams",
       cta: "Book an eye exam",
-      links: { visit: "Location & hours", wa: "Message on WhatsApp" },
+      links: { visit: "Location & hours", wa: "Message on WhatsApp", video: "Watch our videos — English subtitles" },
       facts: [
         { k: "Google reviews", v: "5.0" },
-        { k: "Experience", v: "15 years · 4,000+ progressive lens fittings" },
+        { k: "Experience", v: "16th year as an optician · 5,000+ progressive lens fittings" },
         { k: "Equipment", v: "ZEISS i.Profiler plus · ZEISS VISUFIT 1000" }
       ],
       photoCaption: "Gran Seoul B1 · Jonggak Station, Line 1"
@@ -46,7 +46,7 @@ export default {
     specialties: {
       title: "Our specialties",
       items: [
-        { t: "Progressive lenses", d: "Precise fitting, trial wear before you decide, and a check-in two weeks later." },
+        { t: "Progressive lenses", d: "Precise fitting, trial wear before you decide, and a check-in two to three weeks later." },
         { t: "High myopia", d: "Thinner, lighter lenses and frames that keep strong prescriptions comfortable." },
         { t: "Astigmatism", d: "Accurate axis and centring so vision stays sharp at every angle." },
         { t: "Prism & binocular vision", d: "For double vision, eye strain and headaches caused by eye alignment." },
@@ -87,7 +87,7 @@ export default {
         { tag: "Examine", t: "We examine carefully", d: "A wavefront scan as a starting point, then your prescription refined with you — plus binocular balance, focusing and eye alignment." },
         { tag: "Choose", t: "We choose together", d: "We explain the results and suggest lenses and frames for your daily life." },
         { tag: "Fit", t: "We fit it to your face", d: "Frame adjusted level and stable first, then each pupil measured in 3D inside the frame you chose." },
-        { tag: "Care", t: "We keep checking", d: "Final vision check at pick-up. Progressive wearers get a check-in after two weeks." }
+        { tag: "Care", t: "We keep checking", d: "Final vision check at pick-up. Progressive wearers get a check-in after two to three weeks." }
       ]
     },
 
@@ -96,8 +96,8 @@ export default {
       title: "Why people choose us",
       groups: [
         { h: "The optician", items: [
-          { t: "15 years as an optician", d: "Making glasses since 2011." },
-          { t: "4,000+ progressive lens fittings", d: "Each one followed up two weeks later to make sure you've adapted." },
+          { t: "16th year as an optician", d: "Making glasses since 2011." },
+          { t: "5,000+ progressive lens fittings", d: "Each one followed up two to three weeks later to make sure you've adapted." },
           { t: "Worked at an optical shop in Shanghai", d: "While studying Chinese (2014–2016) — I know what it's like to sort out glasses in a foreign language." }
         ]},
         { h: "The eye exam", items: [
@@ -251,10 +251,10 @@ export default {
     },
     videos: {
       eyebrow: "Watch",
-      title: "From our YouTube channel",
-      lead: "Short videos from the shop. They are in Korean — turn on captions and choose English auto-translate, or read the English write-up below each one.",
+      title: "See how we work, on YouTube",
+      lead: "Videos from the shop on fitting, progressive lenses and eye exams. Spoken in Korean, with English subtitles.",
       read: "Read in English",
-      channel: "YouTube · 종로안경도사"
+      channel: "Visit our YouTube channel"
     },
     photos: {
       examRoom: "Exam room — ZEISS VISUFIT 1000 and i.Profiler plus",
@@ -293,7 +293,7 @@ export default {
       links: { visit: "위치·영업시간", wa: "카카오톡으로 먼저 물어보기", call: "전화로 먼저 물어보기" },
       facts: [
         { k: "구글 리뷰", v: "5.0" },
-        { k: "경력", v: "안경사 15년 · 누진다초점 4,000건 이상" },
+        { k: "경력", v: "16년 차 안경사 · 누진다초점 5,000건 이상" },
         { k: "장비", v: "ZEISS i.Profiler plus · ZEISS VISUFIT 1000" }
       ],
       photoCaption: "그랑서울 지하 1층 · 1호선 종각역"
@@ -316,7 +316,7 @@ export default {
     specialties: {
       title: "전문 분야",
       items: [
-        { t: "누진다초점 렌즈", d: "정밀 피팅과 체험 착용, 착용 2주 뒤 적응까지 확인합니다." },
+        { t: "누진다초점 렌즈", d: "정밀 피팅과 체험 착용, 착용 2~3주 뒤 적응까지 확인합니다." },
         { t: "고도근시", d: "얇고 가벼운 렌즈와 알맞은 테로 높은 도수도 편하게." },
         { t: "난시", d: "정확한 축과 중심 맞춤으로 어느 방향으로 봐도 선명하게." },
         { t: "프리즘 · 양안시 이상", d: "복시, 눈 피로, 두통 등 양안시 문제를 프리즘 렌즈로 개선합니다." },
@@ -331,7 +331,7 @@ export default {
       items: [
         { q: "예약 없이 방문해도 되나요?", a: "네, 예약 없이 방문하셔도 됩니다. 다만 미리 예약하시거나 연락 주시면 기다림 없이 충분한 시간을 드릴 수 있어 예약을 권장드립니다. 예약 없이 오신 경우에도 최대한 시간을 맞춰 드립니다." },
         { q: "안경은 언제 받을 수 있나요?", a: "단초점 렌즈는 당일 완성되고, 누진다초점은 가장 빠르면 48시간 이내에 받으실 수 있습니다. 특수 착색·코팅이나 도수가 아주 높은 경우는 더 걸릴 수 있습니다." },
-        { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2주 뒤 적응까지 확인합니다. 적응에는 개인차가 있습니다." },
+        { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2~3주 뒤 적응까지 확인합니다. 적응에는 개인차가 있습니다." },
         { q: "예전에 누진다초점이 어지러워 포기했는데 다시 할 수 있을까요?", a: "원인이 렌즈보다 측정과 피팅인 경우가 많습니다. 처음부터 다시 측정하고, 체험 착용으로 여러 설계를 비교하고, 렌즈를 만들기 전에 피팅을 먼저 합니다. 적응을 장담할 수는 없고, 생활에 누진이 맞지 않으면 솔직히 말씀드립니다." },
         { q: "안과 처방전이 있어야 하나요?", a: "만 6세 이하 아동을 제외하면 안경사가 직접 검사해 안경을 맞출 수 있습니다. 검사 중 안과 진료가 필요해 보이면 말씀드립니다." },
         { q: "다른 곳에서 산 안경도 피팅만 받을 수 있나요?", a: "네. 크롬하츠·린드버그 같은 고가 프레임과 무테 프레임도 조정합니다. 저희에게서 렌즈를 맞추시면 피팅은 무료이고, 다른 곳에서 구입한 프레임만 피팅하실 때는 국산 프레임·선글라스 3만 원, 수입 프레임 5만 원입니다." },
@@ -353,7 +353,7 @@ export default {
         { tag: "Examine", t: "꼼꼼히 검사합니다", d: "파면 측정으로 출발점을 잡고, 도수는 함께 확인하며 다듬습니다. 양안 균형, 조절력, 눈의 정렬까지 봅니다." },
         { tag: "Choose", t: "함께 고릅니다", d: "결과를 설명하고 생활에 맞는 렌즈와 프레임을 제안합니다." },
         { tag: "Fit", t: "얼굴에 맞춥니다", d: "먼저 수평과 착용감을 맞춘 뒤, 고르신 프레임을 쓴 상태에서 동공 위치를 3D로 측정합니다." },
-        { tag: "Care", t: "계속 살핍니다", d: "수령 시 시력을 다시 확인하고, 누진다초점은 2주 뒤 적응까지 확인합니다." }
+        { tag: "Care", t: "계속 살핍니다", d: "수령 시 시력을 다시 확인하고, 누진다초점은 2~3주 뒤 적응까지 확인합니다." }
       ]
     },
 
@@ -362,8 +362,8 @@ export default {
       title: "언커먼아이웨어 그랑서울점이 다른 이유",
       groups: [
         { h: "사람", items: [
-          { t: "안경사 15년", d: "2011년부터 한 길" },
-          { t: "누진다초점 4,000건 이상", d: "착용 2주 뒤 적응까지 확인" },
+          { t: "16년 차 안경사", d: "2011년부터 한 길" },
+          { t: "누진다초점 5,000건 이상", d: "착용 2~3주 뒤 적응까지 확인" },
           { t: "상하이 안경원 근무", d: "어학당을 다니며 일한 2014~2016년. 외국어로 안경 맞추는 불편을 직접 겪어봤고, 외국인 손님도 영어로 상담합니다." }
         ]},
         { h: "검사", items: [

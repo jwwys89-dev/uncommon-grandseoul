@@ -41,4 +41,4 @@ Two weeks after pick-up I phoned. "It's fine. No discomfort." He had come on his
 
 ## What to take from it
 
-A 3 D difference between the eyes does not rule out progressives. It means measuring and checking more carefully. Not everyone adapts equally well, so we always call after two weeks.
+A 3 D difference between the eyes does not rule out progressives. It means measuring and checking more carefully. Not everyone adapts equally well, so we always call after two to three weeks.

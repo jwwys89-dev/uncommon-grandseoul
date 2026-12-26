@@ -1,7 +1,7 @@
 ---
 title: "Before You Buy Progressive Lenses, Check These Three Things"
 seoTitle: "Progressive Lenses: 3 Things to Check Before You Buy | Seoul"
-description: After more than 4,000 progressive lens fittings, I've noticed that people who struggle with them usually skipped the same three steps. Here they are — so you can judge any optical shop for yourself.
+description: After more than 5,000 progressive lens fittings, I've noticed that people who struggle with them usually skipped the same three steps. Here they are — so you can judge any optical shop for yourself.
 date: 2026-12-04
 category: progressive
 image: /images/video/progressive-3-things.jpg
@@ -12,11 +12,11 @@ hideHero: true
 
 {% youtube "442rk5NIgsA", "/images/video/progressive-3-things.jpg", "Before you buy progressive lenses, check these 3 things", "9:05" %}
 
-*The video is in Korean. This article covers the same points in English.*
+*The video is in Korean with English subtitles. This article covers the same points in English.*
 
 Do you think more expensive progressive lenses are always more comfortable?
 
-In 15 years and more than 4,000 progressive fittings, I've met many people who had a bad experience with them. Almost all of them had skipped the same three steps:
+Now in my 16th year as an optician, with more than 5,000 progressive fittings, I've met many people who had a bad experience with them. Almost all of them had skipped the same three steps:
 
 1. **A detailed consultation**
 2. **Trial wear**
@@ -68,6 +68,6 @@ Most shops fit the glasses **after** the lenses are made, when you come to pick 
 2. **Trial wear** — experience the lenses before you buy.
 3. **Fitting before the lenses are cut** — not when you pick them up.
 
-I'd much rather do these three steps properly and see someone happy in a more affordable progressive lens than skip them and sell an expensive one. That's how I've fitted progressives for 15 years, and I don't plan to change.
+I'd much rather do these three steps properly and see someone happy in a more affordable progressive lens than skip them and sell an expensive one. That's how I've always fitted progressives, and I don't plan to change.
 
 If you're thinking about progressive lenses for the first time — or you've tried them before and gave up — book a visit. The consultation is in English.

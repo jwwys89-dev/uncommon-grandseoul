@@ -12,7 +12,7 @@ hideHero: true
 
 {% youtube "iSNoTcc0H34", "/images/video/shop-tour-100m.jpg", "A countryside optician brings ₩100M of eye-exam equipment to Seoul", "5:56" %}
 
-*The video is in Korean. This article covers the same points in English.*
+*The video is in Korean with English subtitles. This article covers the same points in English.*
 
 For nine years I ran an optical shop outside Seoul. When I opened a new one near Jonggak Station, I started a YouTube channel too — and the first video was a tour of the shop. Here's what's in it, and the one thing I most want you to take away.
 

@@ -1,0 +1,27 @@
+{# ---------- VIDEOS ---------- #}
+{%- if videos.length %}
+<section class="section section-alt" id="videos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ t.videos.eyebrow }}</p>
+        <h2>{{ t.videos.title }}</h2>
+        <p class="section-lead flush">{{ t.videos.lead }}</p>
+      </div>
+      {%- if site.youtube_url %}<a class="btn yt-channel" href="{{ site.youtube_url }}" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true"></span>{{ t.videos.channel }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    <div class="video-grid">
+      {%- for v in videos %}
+      {%- set vt = v.title_en if lang == "en" else (v.title_ko or v.title_en) -%}
+      {%- set va = v.article_en if lang == "en" else v.article_ko -%}
+      <article class="video-card">
+        {%- set vimg = v.thumb if lang == "en" else ("https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg") -%}
+        {% youtube v.id, vimg, vt, v.duration %}
+        <h3>{{ vt }}</h3>
+        {%- if va %}<a class="link-more" href="{{ va }}">{{ t.videos.read }} ›</a>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

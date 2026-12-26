@@ -34,6 +34,12 @@ The thing our customers praise most in their reviews is the fit. A good fit isn'
 
 Doing these in the right order matters: each one affects the next.
 
+## Watch: what happens at a fitting
+
+{% youtube "Es-uJSFeT3U", "/images/video/paid-fitting.jpg", "Paying for a Glasses Fitting? Why 1,000+ People Came in One Year", "4:48" %}
+
+*In Korean, with English subtitles.*
+
 ## Custom fitting fees
 
 | | Fee |

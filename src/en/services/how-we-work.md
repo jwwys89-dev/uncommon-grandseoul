@@ -79,7 +79,7 @@ Then we check that the frame is level, that both lenses sit at the same height, 
 
 ## 8. We prepare you, and we check in
 
-Before you leave, we tell you what to expect. If your prescription or astigmatism axis has changed, the floor may look tilted or distances may feel different for the first days. If you are new to progressives, we show you how to use them: point your nose at what you want to see, then move your eyes. If something feels wrong, come back — don't wait it out. Progressive wearers get a call after two weeks.
+Before you leave, we tell you what to expect. If your prescription or astigmatism axis has changed, the floor may look tilted or distances may feel different for the first days. If you are new to progressives, we show you how to use them: point your nose at what you want to see, then move your eyes. If something feels wrong, come back — don't wait it out. Progressive wearers get a call after two to three weeks.
 
 If you come back unhappy, the order is always the same: we listen first, check the glasses themselves (power, axis, lens positions, fit), compare them with our record, re-test if needed, and then explain the cause and your options — re-fit, remake, or wait.
 

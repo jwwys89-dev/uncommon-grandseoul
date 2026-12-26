@@ -54,6 +54,9 @@ altKo: /ko/
       <div class="hero-links">
         <a href="#visit">{{ t.hero.links.visit }} <span aria-hidden="true">↓</span></a>
         <a href="{{ quickLink }}" {% if quickLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ quickLabel }} <span aria-hidden="true">↗</span></a>
+        {%- if t.hero.links.video and videos.length %}
+        <a class="hero-video" href="#videos"><span><span class="yt-mark" aria-hidden="true"></span>{{ t.hero.links.video }}</span> <span aria-hidden="true">↓</span></a>
+        {%- endif %}
       </div>
       <dl class="facts">
         {%- for f in t.hero.facts %}
@@ -110,6 +113,9 @@ altKo: /ko/
     </div>
   </div>
 </section>
+
+{# English home: videos sit high on the page #}
+{%- if lang == "en" %}{% include "home-videos.njk" %}{% endif %}
 
 {# ---------- EXAM PROCESS ---------- #}
 <section class="section" id="exam">
@@ -204,32 +210,7 @@ altKo: /ko/
   </div>
 </section>
 
-{# ---------- VIDEOS ---------- #}
-{%- if videos.length %}
-<section class="section section-alt" id="videos">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">{{ t.videos.eyebrow }}</p>
-        <h2>{{ t.videos.title }}</h2>
-        <p class="section-lead flush">{{ t.videos.lead }}</p>
-      </div>
-      {%- if site.youtube_url %}<a class="link-arrow" href="{{ site.youtube_url }}" target="_blank" rel="noopener">{{ t.videos.channel }} ↗</a>{% endif %}
-    </div>
-    <div class="video-grid">
-      {%- for v in videos %}
-      {%- set vt = v.title_en if lang == "en" else (v.title_ko or v.title_en) -%}
-      {%- set va = v.article_en if lang == "en" else v.article_ko -%}
-      <article class="video-card">
-        {% youtube v.id, v.thumb, vt, v.duration %}
-        <h3>{{ vt }}</h3>
-        {%- if va %}<a class="link-more" href="{{ va }}">{{ t.videos.read }} ›</a>{% endif %}
-      </article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
+{%- if lang != "en" %}{% include "home-videos.njk" %}{% endif %}
 
 {# ---------- PRECISION ---------- #}
 <section class="section" id="precision">
