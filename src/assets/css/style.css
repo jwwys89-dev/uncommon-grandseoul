@@ -657,3 +657,4 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
 .tax-form .tax-hint { margin: 12px 0 0; font-size: .9rem; color: var(--ink-soft); }
 @media (max-width: 620px) { .tax-form { padding: 20px 16px; } .tax-actions .btn { width: 100%; } }
 @media (hover: none) { #tax-copy:hover { background: #fff; color: var(--ink); } }
+.dir-note { margin: -4px 0 24px; padding: 14px 18px; border-left: 4px solid var(--blue); background: var(--paper-2); font-weight: 600; }

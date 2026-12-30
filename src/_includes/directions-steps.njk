@@ -5,6 +5,9 @@
 <section class="dir-route" id="{{ r.id }}">
   <h2>{{ r[lang].title }}</h2>
   <p class="dir-intro">{{ r[lang].intro }}</p>
+  {%- if r[lang].note %}
+  <p class="dir-note">{{ r[lang].note }}</p>
+  {%- endif %}
   <ol class="dir-steps">
     {%- for s in r.steps %}
     <li>

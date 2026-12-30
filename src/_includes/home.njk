@@ -366,6 +366,7 @@ altKo: /ko/
           {%- for h in site.hours %}{{ h.days_en if lang == "en" else h.days_ko }} {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}
         </dd></div>
         <div><dt>{{ t.visit.time }}</dt><dd>{{ t.visit.timeValue }}</dd></div>
+        <div><dt>{{ t.visit.parking }}</dt><dd>{{ t.visit.parkingValue }}</dd></div>
         <div><dt>{{ t.visit.contact }}</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% if site.email %}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</dd></div>
       </dl>
       <div class="book-list">

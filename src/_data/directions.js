@@ -27,8 +27,8 @@ export default [
   },
   {
     id: "parking",
-    en: { title: "From the Gran Seoul car park", intro: "Gran Seoul has two towers. Tower 2 is the GS E&C office side; Tower 1 is the side with restaurants and shops — please use the Tower 1 elevators." },
-    ko: { title: "자차 이용 시 주차장에서 오시는 길", intro: "그랑서울에는 타워 1과 타워 2가 있습니다. 타워 2는 GS건설 본사 방향, 타워 1은 식당과 상가가 있는 방향입니다. 꼭 타워 1 엘리베이터를 이용해 주세요." },
+    en: { title: "From the Gran Seoul car park", intro: "Gran Seoul has two towers. Tower 2 is the GS E&C office side; Tower 1 is the side with restaurants and shops — please use the Tower 1 elevators.", note: "The first hour of parking is free for every visitor; after that it is paid. Let us know in the shop and we will register your car." },
+    ko: { title: "자차 이용 시 주차장에서 오시는 길", intro: "그랑서울에는 타워 1과 타워 2가 있습니다. 타워 2는 GS건설 본사 방향, 타워 1은 식당과 상가가 있는 방향입니다. 꼭 타워 1 엘리베이터를 이용해 주세요.", note: "방문하신 모든 손님께 주차 1시간 무료이며, 이후는 유료입니다. 매장에서 차량을 등록해 드립니다." },
     steps: [
       { img: "parking-1", en: "After parking, follow the signs for the <b>Tower 1 elevators</b> (Tower 1 is to the right on this sign; Tower 2 is the other way).", ko: "주차 후 <b>'타워1 엘리베이터'</b> 표지판(오른쪽 화살표)을 따라 이동해 주세요. 타워2는 반대 방향입니다." },
       { img: "parking-2", en: "Get off at <b>B1</b> and go into the <b>arched passage on your right</b>.", ko: "<b>지하 1층</b>에서 내린 뒤, 오른쪽에 보이는 <b>아치형 통로</b>로 들어갑니다." },
