@@ -54,6 +54,9 @@ altKo: /ko/
       <div class="hero-links">
         <a href="#visit">{{ t.hero.links.visit }} <span aria-hidden="true">↓</span></a>
         <a href="{{ quickLink }}" {% if quickLink.startsWith('http') %}{{ ext | safe }}{% endif %}>{{ quickLabel }} <span aria-hidden="true">↗</span></a>
+        {%- if lang == "ko" and site.show_tax_notice %}
+        <a class="hero-video" href="/ko/year-end-tax/"><span>안경 연말정산 안내</span> <span aria-hidden="true">→</span></a>
+        {%- endif %}
         {%- if t.hero.links.video and videos.length %}
         <a class="hero-video" href="#videos"><span><span class="yt-mark" aria-hidden="true"></span>{{ t.hero.links.video }}</span> <span aria-hidden="true">↓</span></a>
         {%- endif %}
@@ -107,7 +110,7 @@ altKo: /ko/
       {%- for f in t.faq.items %}
       <details>
         <summary>{{ f.q }}</summary>
-        <p>{{ f.a }}</p>
+        <p>{{ f.a }}{% if f.url %} <a href="{{ f.url }}">{{ f.link }}</a>{% endif %}</p>
       </details>
       {%- endfor %}
     </div>

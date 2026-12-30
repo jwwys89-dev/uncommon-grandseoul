@@ -85,6 +85,7 @@
         {%- if t.nav.videos and videos.length %}<a href="{{ t.home }}#videos">{{ t.nav.videos }}</a>{% endif %}
       <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
       <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
+      {%- if lang == "ko" %}<a href="/ko/year-end-tax/">연말정산 안내</a>{% endif %}
     </nav>
   </header>
 
@@ -129,6 +130,7 @@
         <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
         <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
         <a href="/ko/directions/">찾아오시는 길 (사진 안내)</a>
+        <a href="/ko/year-end-tax/">연말정산 안내</a>
       </div>
       {%- endif %}
       <div class="footer-links">
