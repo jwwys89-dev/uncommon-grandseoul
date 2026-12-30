@@ -3,10 +3,11 @@ layout: base.njk
 faqSchema: true
 altEn: /
 altKo: /ko/
+worldPath: ""
 ---
 {%- set t = i18n[lang] -%}
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
-{%- if lang == "en" -%}
+{%- if lang != "ko" -%}
   {%- set bookLink = site.booking_url or waLink -%}
   {%- set quickLink = waLink -%}
   {%- set quickLabel = t.hero.links.wa -%}
@@ -117,8 +118,8 @@ altKo: /ko/
   </div>
 </section>
 
-{# English home: videos sit high on the page #}
-{%- if lang == "en" %}{% include "home-videos.njk" %}{% endif %}
+{# English and other foreign-language homes: videos sit high on the page #}
+{%- if lang != "ko" %}{% include "home-videos.njk" %}{% endif %}
 
 {# ---------- EXAM PROCESS ---------- #}
 <section class="section" id="exam">
@@ -174,7 +175,7 @@ altKo: /ko/
 
 {# ---------- CASE NOTES ---------- #}
 {%- set featuredCases = collections.cases_en | featured -%}
-{%- if featuredCases.length %}
+{%- if t.cases and featuredCases.length %}
 <section class="section" id="cases">
   <div class="wrap">
     <div class="section-head">
@@ -193,7 +194,7 @@ altKo: /ko/
 {%- endif %}
 
 {# ---------- ABOUT THE OPTICIAN ---------- #}
-{%- set storyUrl = "/blog/my-fathers-eyes/" if lang == "en" else "/ko/blog/my-fathers-eyes/" -%}
+{%- set storyUrl = "/ko/blog/my-fathers-eyes/" if lang == "ko" else "/blog/my-fathers-eyes/" -%}
 <section class="section about" id="about">
   <div class="wrap split">
     <div>
@@ -213,7 +214,7 @@ altKo: /ko/
   </div>
 </section>
 
-{%- if lang != "en" %}{% include "home-videos.njk" %}{% endif %}
+{%- if lang == "ko" %}{% include "home-videos.njk" %}{% endif %}
 
 {# ---------- PRECISION ---------- #}
 <section class="section" id="precision">
@@ -263,6 +264,7 @@ altKo: /ko/
 </section>
 
 {# ---------- TOPICS ---------- #}
+{%- if t.topics %}
 <section class="section" id="topics">
   <div class="wrap split">
     <div>
@@ -294,6 +296,7 @@ altKo: /ko/
     </div>
   </div>
 </section>
+{%- endif %}
 
 {# ---------- REVIEWS ---------- #}
 {%- if reviews.length %}
@@ -319,7 +322,7 @@ altKo: /ko/
 {%- endif %}
 
 {# ---------- JOURNAL ---------- #}
-{%- if posts.length %}
+{%- if t.blog and posts.length %}
 <section class="section" id="journal">
   <div class="wrap">
     <div class="section-head">
@@ -356,23 +359,23 @@ altKo: /ko/
       <p class="section-lead">{{ t.visit.lead }}</p>
       <div class="map">
         <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q={{ site.address_ko | urlencode }}&z=17&hl={{ lang }}&output=embed"></iframe>
+          src="https://maps.google.com/maps?q={{ site.address_ko | urlencode }}&z=17&hl={{ "zh-CN" if lang == "zh" else ("zh-TW" if lang == "zh-hant" else lang) }}&output=embed"></iframe>
       </div>
     </div>
     <div>
       <dl class="info">
-        <div><dt>{{ t.visit.address }}</dt><dd>{{ site.address_en if lang == "en" else site.address_ko }}{% if lang == "en" %}<br><span class="muted">{{ site.address_ko }}</span>{% endif %}<br><span class="muted">{{ site.subway_en if lang == "en" else site.subway_ko }}</span></dd></div>
+        <div><dt>{{ t.visit.address }}</dt><dd>{{ site.address_ko if lang == "ko" else site.address_en }}{% if lang != "ko" %}<br><span class="muted">{{ site.address_ko }}</span>{% endif %}<br><span class="muted">{{ t.visit.subway or (site.subway_en if lang == "en" else site.subway_ko) }}</span></dd></div>
         <div><dt>{{ t.visit.hours }}</dt><dd>
-          {%- for h in site.hours %}{{ h.days_en if lang == "en" else h.days_ko }} {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+          {%- for h in site.hours %}{{ t.visit.days or (h.days_en if lang == "en" else h.days_ko) }} {{ h.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}
         </dd></div>
         <div><dt>{{ t.visit.time }}</dt><dd>{{ t.visit.timeValue }}</dd></div>
         <div><dt>{{ t.visit.parking }}</dt><dd>{{ t.visit.parkingValue }}</dd></div>
         <div><dt>{{ t.visit.contact }}</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% if site.email %}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</dd></div>
       </dl>
       <div class="book-list">
-        <a class="book-row primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}><span>{{ t.visit.bookExam }}</span><em>{{ "Online" if lang == "en" else "네이버" }}</em><b aria-hidden="true">↗</b></a>
-        {%- if lang == "en" %}
-        <a class="book-row" href="{{ waLink }}" {{ ext | safe }}><span>{{ t.visit.wa }}</span><em>Chat</em><b aria-hidden="true">↗</b></a>
+        <a class="book-row primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}><span>{{ t.visit.bookExam }}</span><em>{{ t.visit.online or ("Online" if lang == "en" else "네이버") }}</em><b aria-hidden="true">↗</b></a>
+        {%- if lang != "ko" %}
+        <a class="book-row" href="{{ waLink }}" {{ ext | safe }}><span>{{ t.visit.wa }}</span><em>{{ t.visit.chat or "Chat" }}</em><b aria-hidden="true">↗</b></a>
         {%- elif site.kakao_chat_url %}
         <a class="book-row" href="{{ site.kakao_chat_url }}" {{ ext | safe }}><span>{{ t.visit.kakao }}</span><em>{{ t.visit.chat }}</em><b aria-hidden="true">↗</b></a>
         {%- endif %}

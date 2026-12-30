@@ -12,10 +12,10 @@
     </div>
     <div class="video-grid">
       {%- for v in videos %}
-      {%- set vt = v.title_en if lang == "en" else (v.title_ko or v.title_en) -%}
-      {%- set va = v.article_en if lang == "en" else v.article_ko -%}
+      {%- set vt = v.title_en if lang != "ko" else (v.title_ko or v.title_en) -%}
+      {%- set va = v.article_en if lang != "ko" else v.article_ko -%}
       <article class="video-card">
-        {%- set vimg = v.thumb if lang == "en" else ("https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg") -%}
+        {%- set vimg = v.thumb if lang != "ko" else ("https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg") -%}
         {% youtube v.id, vimg, vt, v.duration %}
         <h3>{{ vt }}</h3>
         {%- if va %}<a class="link-more" href="{{ va }}">{{ t.videos.read }} ›</a>{% endif %}

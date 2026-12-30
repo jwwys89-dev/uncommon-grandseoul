@@ -1,5 +1,6 @@
 // Step-by-step photo directions. Edit text here; photos live in /images/directions/.
-export default [
+import world from "./dirWorld.js";
+const routes = [
   {
     id: "subway",
     en: { title: "From Jonggak Station (Line 1)", intro: "Jonggak is a big station. Gran Seoul is at the far end of the Exit 1 side, connected by an underground passage — you don't need to go outside." },
@@ -38,3 +39,14 @@ export default [
     ]
   }
 ];
+
+// Add the other languages (dirWorld.js) to each route and step.
+for (const [lang, byRoute] of Object.entries(world)) {
+  for (const r of routes) {
+    const w = byRoute[r.id];
+    if (w.steps.length !== r.steps.length) throw new Error(`dirWorld.js: ${lang}/${r.id} needs ${r.steps.length} steps`);
+    r[lang] = w;
+    r.steps.forEach((s, i) => { s[lang] = w.steps[i]; });
+  }
+}
+export default routes;

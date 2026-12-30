@@ -44,7 +44,7 @@ document.querySelectorAll(".yt").forEach((box) => {
   a && a.addEventListener("click", (e) => {
     e.preventDefault();
     const id = box.dataset.id;
-    const lang = document.documentElement.lang || "en";
+    const lang = document.documentElement.lang === "ko" ? "ko" : "en"; // subtitles exist in these two
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${lang}&cc_load_policy=1&cc_lang_pref=${lang}`;
     f.title = a.getAttribute("aria-label") || "YouTube video";
@@ -53,5 +53,13 @@ document.querySelectorAll(".yt").forEach((box) => {
     box.innerHTML = "";
     box.appendChild(f);
     box.classList.add("is-playing");
+  });
+});
+
+// Language menu: close it on an outside click or Escape.
+document.querySelectorAll(".lang-menu").forEach((m) => {
+  document.addEventListener("click", (e) => { if (!m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); }
   });
 });

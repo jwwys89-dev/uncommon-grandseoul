@@ -19,6 +19,6 @@
 </section>
 {%- endfor %}
 <div class="dir-taxi">
-  <p class="dir-taxi-t">{{ "Show this to your taxi driver" if lang == "en" else "택시 이용 시" }} · 택시 기사님께</p>
+  <p class="dir-taxi-t">{{ "Show this to your taxi driver" if lang == "en" else ("택시 이용 시" if lang == "ko" else i18n[lang].dir.taxi) }} · 택시 기사님께</p>
   <p class="dir-taxi-k">서울 종로구 종로 33 그랑서울 지하 1층 B107호<br><span>언커먼아이웨어 그랑서울점 (종각역)</span></p>
 </div>

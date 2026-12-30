@@ -1,17 +1,19 @@
 {%- set t = i18n[lang] -%}
-{%- set shopName = site.name_en if lang == "en" else site.name_ko -%}
-{%- set brandShort = "Uncommon Eyewear Seoul" if lang == "en" else shopName -%}
+{%- set intl = lang != "ko" -%}
+{%- set isWorld = lang != "en" and lang != "ko" -%}
+{%- set shopName = site.name_en if intl else site.name_ko -%}
+{%- set brandShort = "Uncommon Eyewear Seoul" if intl else shopName -%}
 {%- set pageTitle = (seoTitle or (title + " | " + brandShort)) if title else t.metaTitle -%}
 {%- set pageDesc = description or t.metaDescription -%}
 {%- set canonical = page.url | absUrl(site.url) -%}
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
-{%- if lang == "en" -%}
+{%- if intl -%}
   {%- set bookLink = site.booking_url or waLink -%}
 {%- else -%}
   {%- set bookLink = site.naver_booking_url or ("tel:" + site.phone) -%}
 {%- endif -%}
 <!DOCTYPE html>
-<html lang="{{ lang }}">
+<html lang="{{ t.htmlLang or lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +21,7 @@
   <meta name="description" content="{{ pageDesc }}">
   <link rel="canonical" href="{{ canonical }}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="author" content="{{ site.optician_en if lang == 'en' else site.optician_ko }}">
+  <meta name="author" content="{{ site.optician_en if intl else site.optician_ko }}">
   <meta name="geo.region" content="KR-11">
   <meta name="geo.placename" content="Jongno-gu, Seoul">
   <meta name="geo.position" content="{{ site.latitude }};{{ site.longitude }}">
@@ -30,6 +32,9 @@
   {%- if altEn and altKo %}
   <link rel="alternate" hreflang="en" href="{{ altEn | absUrl(site.url) }}">
   <link rel="alternate" hreflang="ko" href="{{ altKo | absUrl(site.url) }}">
+  {%- if worldPath is defined %}{% for l in langs %}{% if l.code != "en" and l.code != "ko" %}
+  <link rel="alternate" hreflang="{{ l.tag }}" href="{{ (l.home + worldPath) | absUrl(site.url) }}">
+  {%- endif %}{% endfor %}{% endif %}
   <link rel="alternate" hreflang="x-default" href="{{ altEn | absUrl(site.url) }}">
   {%- endif %}
   <meta property="og:type" content="{{ 'article' if ogType == 'article' else 'website' }}">
@@ -37,22 +42,24 @@
   <meta property="og:description" content="{{ pageDesc }}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:site_name" content="{{ shopName }}">
-  <meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'ko_KR' }}">
+  <meta property="og:locale" content="{{ t.og or ('en_US' if lang == 'en' else 'ko_KR') }}">
   <meta property="og:locale:alternate" content="{{ 'ko_KR' if lang == 'en' else 'en_US' }}">
   {%- set ogImg = image or "/images/og-default.jpg" %}
   <meta property="og:image" content="{{ ogImg | absUrl(site.url) }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
-  <link rel="alternate" type="application/rss+xml" title="{{ shopName }} — {{ t.blog.title }}" href="{{ '/feed.xml' if lang == 'en' else '/ko/feed.xml' }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ shopName }} — {{ t.blog.title if t.blog else 'Journal' }}" href="{{ '/feed.xml' if intl else '/ko/feed.xml' }}">
+  {%- if not isWorld %}
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  {%- endif %}
   <link rel="stylesheet" href="/assets/css/style.css">
   {%- include "schema.njk" %}
 </head>
 <body class="lang-{{ lang }}{% if ogType == 'article' %} is-article{% endif %}">
   {%- if ogType == 'article' %}<div class="progress" aria-hidden="true"><span></span></div>{% endif %}
-  <a class="skip" href="#main">{{ "Skip to content" if lang == "en" else "본문 바로가기" }}</a>
+  <a class="skip" href="#main">{{ t.ui.skip if t.ui else ("Skip to content" if lang == "en" else "본문 바로가기") }}</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="{{ t.home }}" aria-label="{{ shopName }}">
@@ -61,29 +68,33 @@
       <nav class="nav" aria-label="Main">
         <a href="{{ t.home }}#help">{{ t.nav.help }}</a>
         <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
-        <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
+        {% if t.casesUrl %}<a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>{% endif %}
         {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
         {%- if t.nav.videos and videos.length %}<a href="{{ t.home }}#videos">{{ t.nav.videos }}</a>{% endif %}
-        <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
+        {% if t.blogUrl %}<a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>{% endif %}
         <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
       </nav>
       <div class="header-actions">
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ 'Menu' if lang == 'en' else '메뉴' }}"><span></span><span></span><span></span></button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ t.ui.menu if t.ui else ('Menu' if lang == 'en' else '메뉴') }}"><span></span><span></span><span></span></button>
         <a class="btn btn-primary btn-sm" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.nav.book }}</a>
-        {%- if lang == "en" %}
-        <a class="lang-switch" href="{{ switchKo or altKo or '/ko/' }}" hreflang="ko" lang="ko"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>한국어</a>
-        {%- else %}
-        <a class="lang-switch" href="{{ altEn or '/' }}" hreflang="en" lang="en"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>English</a>
-        {%- endif %}
+        <details class="lang-menu">
+          <summary aria-label="{{ t.ui.language if t.ui else ('Language' if lang == 'en' else '언어') }}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>{{ langs | langName(lang) }}</span></summary>
+          <ul>
+            {%- for l in langs %}
+            {%- if l.code == "en" %}{% set lh = altEn or "/" %}{% elif l.code == "ko" %}{% set lh = switchKo or altKo or "/ko/" %}{% else %}{% set lh = l.home + (worldPath or "") %}{% endif %}
+            <li><a href="{{ page.url if l.code == lang else lh }}" hreflang="{{ l.tag }}" lang="{{ l.tag }}"{% if l.code == lang %} aria-current="true"{% endif %}>{{ l.name }}</a></li>
+            {%- endfor %}
+          </ul>
+        </details>
       </div>
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
       <a href="{{ t.home }}#help">{{ t.nav.help }}</a>
       <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
-      <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
+      {% if t.casesUrl %}<a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>{% endif %}
       {%- if reviews.length %}<a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>{% endif %}
         {%- if t.nav.videos and videos.length %}<a href="{{ t.home }}#videos">{{ t.nav.videos }}</a>{% endif %}
-      <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
+      {% if t.blogUrl %}<a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>{% endif %}
       <a href="{{ t.dirUrl }}">{{ t.nav.visit }}</a>
       {%- if lang == "ko" %}<a href="/ko/year-end-tax/">연말정산 안내</a>{% endif %}
     </nav>
@@ -100,8 +111,8 @@
         <p class="muted">{{ t.footer.tag }}</p>
       </div>
       <div>
-        <p>{{ site.address_en if lang == "en" else site.address_ko }}</p>
-        <p class="muted">{{ site.subway_en if lang == "en" else site.subway_ko }}</p>
+        <p>{{ site.address_en if intl else site.address_ko }}</p>
+        <p class="muted">{{ t.visit.subway or (site.subway_en if lang == "en" else site.subway_ko) }}</p>
       </div>
       {%- if lang == "en" %}
       <div class="footer-links">
@@ -119,30 +130,39 @@
         <p class="footer-h">{{ t.footer.about }}</p>
         <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
         <a href="{{ t.techUrl }}">Our equipment</a>
-        <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
-        <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
+        {% if t.casesUrl %}<a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>{% endif %}
+        {% if t.blogUrl %}<a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>{% endif %}
         <a href="/directions/">Directions (photos)</a>
+      </div>
+      {%- elif isWorld %}
+      <div class="footer-links">
+        <p class="footer-h">{{ t.nav.help }}</p>
+        <a href="{{ t.home }}#help">{{ t.nav.help }}</a>
+        <a href="{{ t.home }}#faq">{{ t.faq.title }}</a>
+        <a href="{{ t.home }}#reviews">{{ t.nav.reviews }}</a>
+        <a href="{{ t.dirUrl }}">{{ t.visit.dirBtn }}</a>
+        <a href="/" hreflang="en" lang="en">Full site in English</a>
       </div>
       {%- else %}
       <div class="footer-links">
         <p class="footer-h">{{ t.footer.about }}</p>
         <a href="{{ t.howUrl }}">{{ t.nav.how }}</a>
-        <a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>
-        <a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>
+        {% if t.casesUrl %}<a href="{{ t.casesUrl }}">{{ t.nav.cases }}</a>{% endif %}
+        {% if t.blogUrl %}<a href="{{ t.blogUrl }}">{{ t.nav.blog }}</a>{% endif %}
         <a href="/ko/directions/">찾아오시는 길 (사진 안내)</a>
         <a href="/ko/year-end-tax/">연말정산 안내</a>
       </div>
       {%- endif %}
       <div class="footer-links">
         <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
-        {%- if lang == "en" %}
+        {%- if intl %}
         <a href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp</a>
         {%- elif site.kakao_chat_url %}
         <a href="{{ site.kakao_chat_url }}" target="_blank" rel="noopener">카카오톡 채널 문의</a>
         {%- endif %}
         {%- if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
-        {%- if site.google_review_url %}<a href="{{ site.google_review_url }}" target="_blank" rel="noopener">{{ "Leave a Google review" if lang == "en" else "구글 리뷰 남기기" }}</a>{% endif %}
-        {%- if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank" rel="noopener">{{ "YouTube (English subtitles)" if lang == "en" else "YouTube · 종로안경도사" }}</a>{% endif %}
+        {%- if site.google_review_url %}<a href="{{ site.google_review_url }}" target="_blank" rel="noopener">{{ t.ui.gReview if t.ui else ("Leave a Google review" if lang == "en" else "구글 리뷰 남기기") }}</a>{% endif %}
+        {%- if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank" rel="noopener">{{ t.ui.youtube if t.ui else ("YouTube (English subtitles)" if lang == "en" else "YouTube · 종로안경도사") }}</a>{% endif %}
         {%- if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
       </div>
     </div>
@@ -151,7 +171,7 @@
 
   <div class="mobile-bar{% if lang == 'ko' and site.kakao_chat_url %} has-chat{% endif %}">
     <a class="mb-book" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>{{ t.nav.book }}</a>
-    {%- if lang == "en" %}
+    {%- if intl %}
     <a class="mb-alt" href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp</a>
     {%- else %}
     {%- if site.kakao_chat_url %}
@@ -165,7 +185,7 @@
     <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M16 5C9.4 5 4 9.1 4 14.3c0 3.3 2.2 6.2 5.5 7.9l-1.2 4.4c-.1.4.3.7.7.5l5.2-3.4c.6.1 1.2.1 1.8.1 6.6 0 12-4.1 12-9.3S22.6 5 16 5z"/><circle cx="10.5" cy="14.3" r="1.5" fill="#FEE500"/><circle cx="16" cy="14.3" r="1.5" fill="#FEE500"/><circle cx="21.5" cy="14.3" r="1.5" fill="#FEE500"/></svg><span>카카오톡 문의</span>
   </a>
   {%- endif %}
-  {%- if lang == "en" %}
+  {%- if intl %}
   <a class="wa-float" href="{{ waLink }}" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.6C28.9 8.6 23.1 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3 2.3 3.5 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
   </a>

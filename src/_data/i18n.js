@@ -1,4 +1,12 @@
 // All interface text and home-page copy, in English and Korean.
+// Other languages live in ./world/ (zh, zh-hant, ja, th, vi, ru, es).
+import zh from "./world/zh.js";
+import zhHant from "./world/zh-hant.js";
+import ja from "./world/ja.js";
+import th from "./world/th.js";
+import vi from "./world/vi.js";
+import ru from "./world/ru.js";
+import es from "./world/es.js";
 // Edit the text here; the layout picks the right language automatically.
 export default {
   en: {
@@ -168,7 +176,7 @@ export default {
       visit: "Visit us",
       hours: "Hours",
       language: "Language",
-      langValue: "English & Korean",
+      langValue: "English, Korean & basic Chinese",
       book: "Book an eye exam",
       faq: "Frequently asked questions",
       related: "Related",
@@ -544,5 +552,6 @@ export default {
     },
     footer: { tag: "We know glasses.", rights: "All rights reserved.", services: "서비스", about: "안내" },
     waText: "안녕하세요, 안경 상담 예약 문의드립니다."
-  }
+  },
+  zh, "zh-hant": zhHant, ja, th, vi, ru, es
 };

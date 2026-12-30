@@ -1,0 +1,21 @@
+---
+layout: base.njk
+altEn: /directions/
+altKo: /ko/directions/
+worldPath: directions/
+eleventyComputed:
+  title: "{{ i18n[lang].dir.title }}"
+  description: "{{ i18n[lang].dir.description }}"
+---
+{%- set t = i18n[lang] -%}
+<article class="service-page">
+  <header class="section page-head"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ t.home }}">{{ t.dir.homeLabel }}</a> <span aria-hidden="true">/</span> <span>{{ t.nav.visit }}</span></nav>
+    <p class="eyebrow">{{ t.hero.eyebrow }}</p>
+    <h1>{{ t.dir.h1 }}</h1>
+  </div></header>
+  <div class="wrap" style="padding-bottom:96px">
+    {% include "directions-steps.njk" %}
+    <p style="margin-top:32px"><a href="tel:{{ site.phone }}">{{ site.phone }}</a> · <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ site.booking_url }}" target="_blank" rel="noopener">{{ t.visit.bookExam }}</a></p>
+  </div>
+</article>

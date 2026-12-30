@@ -658,3 +658,31 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
 @media (max-width: 620px) { .tax-form { padding: 20px 16px; } .tax-actions .btn { width: 100%; } }
 @media (hover: none) { #tax-copy:hover { background: #fff; color: var(--ink); } }
 .dir-note { margin: -4px 0 24px; padding: 14px 18px; border-left: 4px solid var(--blue); background: var(--paper-2); font-weight: 600; }
+
+/* Language menu */
+.lang-menu { position: relative; font-size: .88rem; }
+.lang-menu summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; white-space: nowrap; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover { color: var(--blue); }
+.lang-menu ul { position: absolute; right: 0; top: 100%; z-index: 60; margin: 0; padding: 6px 0; list-style: none; min-width: 160px; background: #fff; border: 1px solid var(--ink); }
+.lang-menu li { margin: 0; }
+.lang-menu li a { display: block; padding: 11px 18px; text-decoration: none; white-space: nowrap; }
+.lang-menu li a:hover { background: var(--paper-2); color: var(--blue); }
+.lang-menu [aria-current] { font-weight: 700; }
+@media (max-width: 640px) { .lang-menu summary svg { display: none; } }
+
+/* Fonts for the other languages: each uses the reader's own system font */
+.lang-zh { --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+.lang-zh-hant { --sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+.lang-ja { --sans: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+.lang-th { --sans: "Sukhumvit Set", "Leelawadee UI", "Noto Sans Thai", Thonburi, system-ui, sans-serif; line-height: 1.8; }
+.lang-vi, .lang-ru, .lang-es { --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+.lang-ja h1, .lang-ja h2, .lang-ja h3 { word-break: auto-phrase; }
+.lang-th h1, .lang-th h2, .lang-th h3 { line-height: 1.5; }
+.lang-zh .eyebrow, .lang-zh-hant .eyebrow, .lang-ja .eyebrow, .lang-th .eyebrow { letter-spacing: .06em; }
+/* Longer words (Russian, Vietnamese, Spanish, Thai): let buttons wrap or stack instead of overflowing */
+.lang-th .btn, .lang-vi .btn, .lang-ru .btn, .lang-es .btn { white-space: normal; text-align: left; line-height: 1.35; }
+.lang-th .btn-sm, .lang-vi .btn-sm, .lang-ru .btn-sm, .lang-es .btn-sm { white-space: nowrap; }
+.lang-th .btn-pair, .lang-vi .btn-pair, .lang-ru .btn-pair, .lang-es .btn-pair { grid-template-columns: 1fr; flex-direction: column; }
+.lang-ru h1, .lang-ru h2, .lang-ru h3, .lang-es h1, .lang-es h2, .lang-es h3, .lang-vi h1, .lang-vi h2, .lang-vi h3 { overflow-wrap: break-word; }
+.lang-zh h1, .lang-zh-hant h1 { word-break: keep-all; overflow-wrap: anywhere; }

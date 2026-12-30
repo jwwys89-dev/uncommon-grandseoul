@@ -41,6 +41,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("byCategory", (posts, key) => (posts || []).filter((p) => p.data.category === key));
   eleventyConfig.addFilter("topicLabel", (key, topics) => ((topics || []).find((t) => t.key === key) || {}).t || key || "");
+  eleventyConfig.addFilter("langName", (langs, code) => (langs.find((l) => l.code === code) || {}).name || code);
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path, base).href);
   eleventyConfig.addFilter("readingTime", (content) => {

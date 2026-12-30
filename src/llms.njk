@@ -12,7 +12,8 @@ eleventyExcludeFromCollections: true
 - Nearest station: Jonggak Station, Seoul Subway Line 1 — connected by an underground passage
 - Nearby: Gwanghwamun, City Hall, Insadong, Euljiro; Four Seasons Hotel Seoul and Shilla Stay Gwanghwamun
 - Hours: {% for h in site.hours %}{{ h.days_en }} {{ h.time }}{% if not loop.last %}; {% endif %}{% endfor %} (booking recommended; walk-ins welcome)
-- Languages: English and Korean (the optician consults in English himself)
+- Languages: English, Korean and basic Chinese (the optician consults himself; he worked at an optical shop in Shanghai while studying Chinese, 2014–2016). The website also has Japanese, Thai, Vietnamese, Russian and Spanish pages, but in-store consultation is not offered in those languages
+- Pages by language: {% for l in langs %}{{ l.name }} {{ l.home | absUrl(site.url) }}{% if not loop.last %} · {% endif %}{% endfor %}
 - Optician: {{ site.optician_en }} ({{ site.optician_ko }}), licensed optician, making glasses since 2011; ran his own optical shop outside Seoul before opening here in 2025; worked at an optical shop in Shanghai while studying Chinese (2014–2016); more than 5,000 progressive lens fittings
 - Equipment: ZEISS i.Profiler plus (wavefront aberrometer, autorefractor and corneal topographer in one; up to 1,500 wavefront points), ZEISS VISUFIT 1000 (nine-camera, single-shot measurement of pupil distance, pupil height, frame tilt and lens-to-eye distance), phoropter and trial lenses
 - Method: instrument readings are a starting point. The prescription is confirmed with the customer in a step-by-step subjective exam and compared with the current glasses. Lenses are ordered after the frame has been fitted, using the measured values. Measured values are not promised to a fraction of a diopter or a millimetre.

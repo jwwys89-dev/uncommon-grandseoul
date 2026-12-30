@@ -31,7 +31,7 @@
   "geo": { "@type": "GeoCoordinates", "latitude": site.latitude, "longitude": site.longitude },
   "hasMap": site.google_maps_url,
   "openingHours": site.opening_hours_schema,
-  "knowsLanguage": ["en", "ko"],
+  "knowsLanguage": ["en", "ko", "zh"],
   "currenciesAccepted": "KRW",
   "areaServed": [
     { "@type": "City", "name": "Seoul" },
@@ -71,7 +71,7 @@
   "alternateName": site.optician_ko,
   "jobTitle": "Licensed Optician",
   "worksFor": { "@id": base + "/#store" },
-  "knowsLanguage": ["en", "ko"],
+  "knowsLanguage": ["en", "ko", "zh"],
   "knowsAbout": ["Progressive lenses", "Optical fitting", "Refraction", "Binocular vision", "Prism lenses", "High myopia", "Astigmatism", "Glare filter lenses", "ZEISS i.Profiler plus", "ZEISS VISUFIT 1000"],
   "url": base + "/blog/my-fathers-eyes/",
   "sameAs": personSame
@@ -83,7 +83,7 @@
   "@id": base + "/#website",
   "url": base + "/",
   "name": site.name_en,
-  "inLanguage": ["en", "ko"],
+  "inLanguage": ["en", "ko", "zh-Hans", "zh-Hant", "ja", "th", "vi", "ru", "es"],
   "publisher": { "@id": base + "/#store" }
 }) -%}
 
@@ -93,8 +93,8 @@
 {%- if v.upload_date -%}
 {%- set _x = graph.push({
   "@type": "VideoObject",
-  "name": v.title_en if lang == "en" else (v.title_ko or v.title_en),
-  "description": v.description_en if lang == "en" else (v.description_ko or v.description_en),
+  "name": v.title_en if lang != "ko" else (v.title_ko or v.title_en),
+  "description": v.description_en if lang != "ko" else (v.description_ko or v.description_en),
   "thumbnailUrl": (v.thumb | absUrl(site.url)) if v.thumb else ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"),
   "uploadDate": v.upload_date,
   "duration": v.duration_iso,

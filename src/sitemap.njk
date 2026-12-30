@@ -11,6 +11,9 @@ eleventyExcludeFromCollections: true
     {%- if p.data.altEn and p.data.altKo %}
     <xhtml:link rel="alternate" hreflang="en" href="{{ p.data.altEn | absUrl(site.url) }}"/>
     <xhtml:link rel="alternate" hreflang="ko" href="{{ p.data.altKo | absUrl(site.url) }}"/>
+    {%- if p.data.worldPath is defined %}{% for l in langs %}{% if l.code != "en" and l.code != "ko" %}
+    <xhtml:link rel="alternate" hreflang="{{ l.tag }}" href="{{ (l.home + p.data.worldPath) | absUrl(site.url) }}"/>
+    {%- endif %}{% endfor %}{% endif %}
     {%- endif %}
   </url>
 {%- endif %}{% endfor %}
