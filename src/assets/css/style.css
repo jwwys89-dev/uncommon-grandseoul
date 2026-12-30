@@ -686,3 +686,9 @@ figcaption { font-size: .84rem; color: var(--ink-faint); }
 .lang-th .btn-pair, .lang-vi .btn-pair, .lang-ru .btn-pair, .lang-es .btn-pair { grid-template-columns: 1fr; flex-direction: column; }
 .lang-ru h1, .lang-ru h2, .lang-ru h3, .lang-es h1, .lang-es h2, .lang-es h3, .lang-vi h1, .lang-vi h2, .lang-vi h3 { overflow-wrap: break-word; }
 .lang-zh h1, .lang-zh-hant h1 { word-break: keep-all; overflow-wrap: anywhere; }
+button.book-row { width: 100%; font: inherit; font-weight: 700; color: inherit; text-align: left; cursor: pointer; scroll-margin-top: 90px; }
+.wechat-qr { display: flex; gap: 18px; align-items: center; margin-top: 16px; padding: 16px; background: #fff; border: 1px solid var(--line); }
+.wechat-qr img { width: 140px; height: 140px; flex: none; }
+.book-row small { display: block; margin-top: 4px; font-size: .84rem; font-weight: 500; line-height: 1.5; color: var(--ink-soft); }
+/* A phone cannot scan its own screen, so the code is for larger screens only */
+@media (max-width: 960px) { .wechat-qr { display: none; } }

@@ -52,7 +52,7 @@ export default {
   "help": {
     "eyebrow": "服务 · 预约",
     "title": "我们能帮您什么？",
-    "lead": "请选择您需要的服务，可在线预约或通过 WhatsApp 联系我们。",
+    "lead": "请选择您需要的服务，可在线预约，也可以通过微信或 WhatsApp 联系我们。",
     "more": "详情（英文）",
     "book": "预约",
     "all": "全部专长",
@@ -339,6 +339,12 @@ export default {
     "online": "在线",
     "chat": "聊天",
     "wa": "WhatsApp",
+    "wechat": "微信",
+    "copy": "复制微信号",
+    "copied": "已复制",
+    "qrTitle": "用微信扫一扫添加我们",
+    "wechatHow": "点击复制后，打开微信，在搜索框中粘贴即可添加。",
+    "qrAlt": "Uncommon Eyewear 微信二维码",
     "call": "电话"
   },
   "about": {

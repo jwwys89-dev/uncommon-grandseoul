@@ -52,7 +52,7 @@ export default {
   "help": {
     "eyebrow": "服務 · 預約",
     "title": "我們能幫您什麼？",
-    "lead": "請選擇您需要的服務，可線上預約或透過 WhatsApp 聯絡我們。",
+    "lead": "請選擇您需要的服務，可線上預約，也可以透過 WeChat（微信）或 WhatsApp 聯絡我們。",
     "more": "詳情（英文）",
     "book": "預約",
     "all": "全部專長",
@@ -339,6 +339,12 @@ export default {
     "online": "線上",
     "chat": "聊天",
     "wa": "WhatsApp",
+    "wechat": "WeChat",
+    "copy": "複製 ID",
+    "copied": "已複製",
+    "qrTitle": "用 WeChat 掃描加我們好友",
+    "wechatHow": "點一下複製後，打開 WeChat，在搜尋框貼上即可加好友。",
+    "qrAlt": "Uncommon Eyewear WeChat QR Code",
     "call": "電話"
   },
   "about": {

@@ -63,3 +63,14 @@ document.querySelectorAll(".lang-menu").forEach((m) => {
     if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); }
   });
 });
+
+// Copy buttons (WeChat ID on the Chinese pages).
+document.querySelectorAll("[data-copy]").forEach((b) => {
+  const label = b.querySelector("em");
+  const text = label.textContent;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+    label.textContent = b.dataset.copied;
+    setTimeout(() => { label.textContent = text; }, 2500);
+  });
+});

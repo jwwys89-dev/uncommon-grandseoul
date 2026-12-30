@@ -58,6 +58,9 @@ worldPath: ""
         {%- if lang == "ko" and site.show_tax_notice %}
         <a class="hero-video" href="/ko/year-end-tax/"><span>안경 연말정산 안내</span> <span aria-hidden="true">→</span></a>
         {%- endif %}
+        {%- if t.visit.wechat and site.wechat_id %}
+        <a class="hero-video" href="#wechat"><span>{{ t.visit.wechat }}：{{ site.wechat_id }}</span> <span aria-hidden="true">↓</span></a>
+        {%- endif %}
         {%- if t.hero.links.video and videos.length %}
         <a class="hero-video" href="#videos"><span><span class="yt-mark" aria-hidden="true"></span>{{ t.hero.links.video }}</span> <span aria-hidden="true">↓</span></a>
         {%- endif %}
@@ -374,6 +377,9 @@ worldPath: ""
       </dl>
       <div class="book-list">
         <a class="book-row primary" href="{{ bookLink }}" {% if bookLink.startsWith('http') %}{{ ext | safe }}{% endif %}><span>{{ t.visit.bookExam }}</span><em>{{ t.visit.online or ("Online" if lang == "en" else "네이버") }}</em><b aria-hidden="true">↗</b></a>
+        {%- if t.visit.wechat and site.wechat_id %}
+        <button class="book-row" id="wechat" type="button" data-copy="{{ site.wechat_id }}" data-copied="{{ t.visit.copied }}"><span>{{ t.visit.wechat }}：{{ site.wechat_id }}<small>{{ t.visit.wechatHow }}</small></span><em aria-live="polite">{{ t.visit.copy }}</em><b aria-hidden="true">⧉</b></button>
+        {%- endif %}
         {%- if lang != "ko" %}
         <a class="book-row" href="{{ waLink }}" {{ ext | safe }}><span>{{ t.visit.wa }}</span><em>{{ t.visit.chat or "Chat" }}</em><b aria-hidden="true">↗</b></a>
         {%- elif site.kakao_chat_url %}
@@ -384,6 +390,12 @@ worldPath: ""
         <a class="book-row" href="{{ site.naver_map_url }}" {{ ext | safe }}><span>{{ t.visit.naver }}</span><em></em><b aria-hidden="true">↗</b></a>
         <a class="book-row" href="{{ t.dirUrl }}"><span>{{ t.visit.dirBtn }}</span><em></em><b aria-hidden="true">→</b></a>
       </div>
+      {%- if t.visit.qrTitle and site.wechat_id %}
+      <div class="wechat-qr">
+        <img src="/images/contact/wechat-qr.png" alt="{{ t.visit.qrAlt }}" width="140" height="140" loading="lazy">
+        <strong>{{ t.visit.qrTitle }}</strong>
+      </div>
+      {%- endif %}
     </div>
   </div>
 </section>
