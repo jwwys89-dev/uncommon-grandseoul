@@ -7,6 +7,9 @@ import th from "./world/th.js";
 import vi from "./world/vi.js";
 import ru from "./world/ru.js";
 import es from "./world/es.js";
+import worldBlog from "./world/blog.js";
+// Journal texts for these languages are kept together in ./world/blog.js
+const w = (code, t) => ({ ...t, ...worldBlog[code], blogUrl: `/${code}/blog/`, nav: { ...t.nav, blog: worldBlog[code].blog.title } });
 // Edit the text here; the layout picks the right language automatically.
 export default {
   en: {
@@ -73,7 +76,8 @@ export default {
         { q: "Can I walk in without a booking?", a: "Yes, walk-ins are welcome. Booking ahead is recommended so we can set aside enough time for you — book online or message us first. If you arrive without a booking, we will do our best to fit you in." },
         { q: "How long does it take to get my glasses?", a: "Single-vision glasses are ready the same day. Progressive lenses take as little as 48 hours; special tints or coatings, and very strong prescriptions, can take longer. We give you a date at your visit. You can pick them up at the shop or have them sent by courier within Korea." },
         { q: "Is parking available?", a: "Yes, in the Gran Seoul car park. The first hour is free for every visitor; after that it is paid. Let us know in the shop and we will register your car.", url: "/directions/#parking", link: "Directions from the car park" },
-        { q: "Can you put prescription lenses in my Gentle Monster or other frames?", a: "Usually, yes — depending on the frame's shape and condition. Bring frames or sunglasses you already own and we will check them first. The eye exam and fitting are free when you buy lenses from us." },
+        { q: "What glasses frames do you sell?", a: "We carry frames from our own family of brands. You can browse the designs on each brand's website before you come. If you have a particular model in mind, ask us first and we'll check whether it is in the shop.", brands: true },
+        { q: "I have a frame I didn't buy from you, such as Gentle Monster. Can you make the lenses and fit it?", a: "Of course. We check the frame's structure and condition first. You don't need a prescription: we test your eyes and work out an accurate one here (children aged six and under need an eye doctor's prescription). If you have a prescription, bring it, and if you would like your eyes tested once more anyway, we are happy to do it. We then adjust the frame to your face in fine steps, so it neither slides down nor grips too tightly. It is probably a fitting you haven't experienced at any other optician in the world. The eye exam and fitting are free when you buy lenses from us. To see exactly what a glasses fitting is:", url: "https://youtu.be/Es-uJSFeT3U", link: "watch this video (English subtitles)" },
         { q: "Do you adjust glasses bought somewhere else?", a: "Yes, including high-end and rimless frames such as Chrome Hearts and LINDBERG. Fitting is free with lenses bought from us; for frames bought elsewhere there is a fitting fee." },
         { q: "Can I bring my prescription from home?", a: "Yes. Bring your current glasses and any prescription you have. We use them as a reference, measure your eyes again and explain any difference — a prescription from abroad often doesn't match the glasses you actually wear." },
         { q: "Progressive lenses never worked for me. Can you help?", a: "Often the cause is measurement or fit rather than the lens itself — a distance prescription that was never fully corrected, a frame sitting in the wrong place, or a design that doesn't suit how you work. We start from scratch: your old pair is measured, you try several designs, and the frame is fitted before the lenses are made. We can't promise adaptation, and we'll tell you honestly if progressives aren't right for your day." },
@@ -346,6 +350,8 @@ export default {
         { q: "누진다초점, 처음인데 적응할 수 있을까요?", a: "정밀 측정과 피팅이 적응을 크게 좌우합니다. 체험 착용으로 먼저 경험해 보시고 결정하실 수 있고, 착용 2~3주 뒤 적응까지 확인합니다. 적응에는 개인차가 있습니다." },
         { q: "예전에 누진다초점이 어지러워 포기했는데 다시 할 수 있을까요?", a: "원인이 렌즈보다 측정과 피팅인 경우가 많습니다. 처음부터 다시 측정하고, 체험 착용으로 여러 설계를 비교하고, 렌즈를 만들기 전에 피팅을 먼저 합니다. 적응을 장담할 수는 없고, 생활에 누진이 맞지 않으면 솔직히 말씀드립니다." },
         { q: "안과 처방전이 있어야 하나요?", a: "만 6세 이하 아동을 제외하면 안경사가 직접 검사해 안경을 맞출 수 있습니다. 검사 중 안과 진료가 필요해 보이면 말씀드립니다." },
+        { q: "어떤 안경테를 판매하나요?", a: "언커먼아이웨어와 자매 브랜드의 안경테를 판매합니다. 아래 브랜드 홈페이지에서 디자인을 미리 살펴보실 수 있습니다. 찾으시는 모델이 있으면 방문 전에 문의해 주세요. 매장에 있는지 확인해 드립니다.", brands: true },
+        { q: "다른 곳에서 산 안경테도 안경렌즈와 피팅이 가능한가요?", a: "당연히 가능합니다. 처방전이 없어도 저희 안경원에서 정확한 도수를 맞춰 드립니다(만 6세 이하는 안과 처방 필요). 처방전이 있으면 가져오세요. 처방전이 있더라도 시력검사를 한 번 더 원하시면 당연히 도와드립니다. 테의 구조와 상태를 먼저 확인한 뒤, 흘러내리거나 너무 조이지 않도록 얼굴에 맞게 세밀하게 피팅해 드립니다. 아마 전 세계 어느 안경원에서도 받아 보지 못한 피팅일 겁니다. 안경 피팅이 무엇인지 정확히 알고 싶으시면 영상을 참고해 주세요.", url: "https://youtu.be/Es-uJSFeT3U", link: "안경 피팅 영상 보기" },
         { q: "다른 곳에서 산 안경도 피팅만 받을 수 있나요?", a: "네. 크롬하츠·린드버그 같은 고가 프레임과 무테 프레임도 조정합니다. 저희에게서 렌즈를 맞추시면 피팅은 무료이고, 다른 곳에서 구입한 프레임만 피팅하실 때는 국산 프레임·선글라스 3만 원, 수입 프레임 5만 원입니다." },
         { q: "해외에서 받은 처방전이나 예전 안경도 상담이 되나요?", a: "네. 지금 쓰는 안경과 처방전을 가져오시면 참고 자료로 보고 다시 측정해, 달라진 점을 설명드립니다. 오래되었거나 해외에서 받은 처방은 실제로 쓰는 안경과 다른 경우가 많습니다." },
         { q: "아이 근시 진행 억제 렌즈도 가능한가요?", a: "ZEISS 마이오케어 등 근시 진행 억제 렌즈를 제작하고, 다른 설계와의 차이도 설명드립니다. 평균적으로 진행을 늦추는 것이지 멈추는 것은 아니며 개인차가 있습니다. 만 7세부터 검사하고, 만 6세 이하는 법에 따라 안과 처방이 필요합니다." },
@@ -553,5 +559,5 @@ export default {
     footer: { tag: "We know glasses.", rights: "All rights reserved.", services: "서비스", about: "안내" },
     waText: "안녕하세요, 안경 상담 예약 문의드립니다."
   },
-  zh, "zh-hant": zhHant, ja, th, vi, ru, es
+  zh: w("zh", zh), "zh-hant": w("zh-hant", zhHant), ja: w("ja", ja), th: w("th", th), vi: w("vi", vi), ru: w("ru", ru), es: w("es", es)
 };

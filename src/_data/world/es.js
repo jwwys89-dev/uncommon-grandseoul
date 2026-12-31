@@ -129,8 +129,15 @@ export default {
         "link": "Cómo llegar desde el aparcamiento"
       },
       {
-        "q": "¿Podéis poner lentes en mi propia montura?",
-        "a": "Normalmente sí, según la forma y el estado de la montura. Tráela y la revisamos primero. El examen visual y el ajuste son gratis si compras las lentes con nosotros."
+        "q": "¿Qué monturas vendéis?",
+        "a": "Vendemos monturas de Uncommon Eyewear y de sus marcas hermanas. Puedes ver los diseños en la web de cada marca antes de venir. Si te interesa un modelo concreto, pregúntanos antes y comprobamos si lo tenemos en la tienda.",
+        "brands": true
+      },
+      {
+        "q": "No compré la montura en vuestra óptica. ¿Podéis hacer las lentes y ajustarla?",
+        "a": "Por supuesto. Primero revisamos la estructura y el estado de la montura. No necesitas receta: te graduamos aquí con precisión (los niños de 6 años o menos necesitan receta del oftalmólogo). Si tienes receta, tráela, y si aun así quieres que te graduemos otra vez, lo hacemos encantados. Después ajustamos la montura a tu cara con detalle, para que no se resbale ni apriete demasiado. Probablemente sea un ajuste que no has vivido en ninguna otra óptica del mundo. El examen visual y el ajuste son gratis si compras las lentes con nosotros. Para ver qué es exactamente un ajuste de gafas:",
+        "url": "https://youtu.be/Es-uJSFeT3U",
+        "link": "mira este vídeo (subtítulos en inglés)"
       },
       {
         "q": "¿Ajustáis gafas compradas en otro sitio?",

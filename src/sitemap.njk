@@ -8,7 +8,11 @@ eleventyExcludeFromCollections: true
   <url>
     <loc>{{ p.url | absUrl(site.url) }}</loc>
     <lastmod>{{ (p.data.updated or p.date) | isoDate }}</lastmod>
-    {%- if p.data.altEn and p.data.altKo %}
+    {%- if p.data.alts and p.data.alts.length > 1 %}
+    {%- for a in p.data.alts %}
+    <xhtml:link rel="alternate" hreflang="{{ a.tag }}" href="{{ a.url | absUrl(site.url) }}"/>
+    {%- endfor %}
+    {%- elif p.data.altEn and p.data.altKo %}
     <xhtml:link rel="alternate" hreflang="en" href="{{ p.data.altEn | absUrl(site.url) }}"/>
     <xhtml:link rel="alternate" hreflang="ko" href="{{ p.data.altKo | absUrl(site.url) }}"/>
     {%- if p.data.worldPath is defined %}{% for l in langs %}{% if l.code != "en" and l.code != "ko" %}

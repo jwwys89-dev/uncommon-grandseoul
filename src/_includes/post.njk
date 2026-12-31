@@ -5,14 +5,14 @@ ogType: article
 {%- set t = i18n[lang] -%}
 {%- set otherUrl = altKo if lang == "en" else altEn -%}
 {%- set waLink = "https://wa.me/" + site.whatsapp + "?text=" + (t.waText | urlencode) -%}
-{%- set bookLink = (site.booking_url or waLink) if lang == "en" else (site.naver_booking_url or ("tel:" + site.phone)) -%}
+{%- set bookLink = (site.booking_url or waLink) if lang != "ko" else (site.naver_booking_url or ("tel:" + site.phone)) -%}
 <article class="post">
   <header class="post-header wrap narrow">
     <a class="link-back" href="{{ t.blogUrl }}">← {{ t.blog.back }}</a>
-    <p class="post-meta">{{ page.date | dateDisplay(lang) }}{% if category %} · {{ category | topicLabel(t.topics.items) }}{% endif %} · {{ content | readingTime }} {{ "min read" if lang == "en" else "분 분량" }}</p>
+    <p class="post-meta">{{ page.date | dateDisplay(lang) }}{% if category %} · {{ category | topicLabel(t.topics.items) }}{% endif %} · {{ content | readingTime(lang) }} {{ t.blog.min or ("min read" if lang == "en" else "분 분량") }}</p>
     <h1>{{ title }}</h1>
     {%- if description %}<p class="lead">{{ description }}</p>{% endif %}
-    <p class="byline">{{ t.blog.by }} <strong>{{ author }}</strong>{% if lang == "en" %}, licensed optician{% endif %}</p>
+    <p class="byline">{{ t.blog.by }} <strong>{{ author }}</strong>{% if lang == "en" %}, licensed optician{% elif lang != "ko" %} · {{ t.about.role }}{% endif %}</p>
     {%- if otherUrl %}<p><a class="lang-pill" href="{{ otherUrl }}" hreflang="{{ 'ko' if lang == 'en' else 'en' }}">{{ t.blog.other }}</a></p>{% endif %}
   </header>
   {%- if image and not hideHero %}

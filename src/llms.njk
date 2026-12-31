@@ -20,6 +20,8 @@ eleventyExcludeFromCollections: true
 - Progressive lenses: detailed consultation, trial wear before buying, fitting before lenses are made, check-in two to three weeks after pick-up
 - Eye exam and fitting: free when prescription lenses are bought here
 - Signature strength: glasses fitting — temples, frame tilt and nose pads adjusted to each face so glasses sit level, do not slip and stay clear at every angle; also fits glasses bought elsewhere (30,000 won Korean frames/sunglasses, 50,000 won imported frames; free with lens purchase)
+- Frames sold: {% for b in brands %}{{ b.name }} ({{ b.d.en }}) {{ b.url }}{% if not loop.last %} · {% endif %}{% endfor %}
+- Frames bought elsewhere: prescription lenses and fitting are available; no prescription needed for ages 7 and up, as the eye exam is done in the shop
 - Turnaround: single-vision glasses same day; progressive lenses in as little as 48 hours
 - Parking: Gran Seoul car park, first hour free for every visitor, paid after that (the shop registers the car)
 - Finished glasses: shop pick-up or courier delivery within Korea
@@ -57,6 +59,8 @@ eleventyExcludeFromCollections: true
 {%- for post in collections.posts_en %}
 - [{{ post.data.title }}]({{ post.url | absUrl(site.url) }}): {{ post.data.description }}
 {%- endfor %}
+
+Journal in other languages: {% for l in langs %}{% if l.code != "en" %}{{ l.name }} {{ (l.home + "blog/") | absUrl(site.url) }}{% if not loop.last %} · {% endif %}{% endif %}{% endfor %}
 
 ## Videos (spoken in Korean with English subtitles, YouTube channel 종로안경도사: {{ site.youtube_url }})
 {%- for v in videos %}

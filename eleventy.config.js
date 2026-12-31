@@ -1,3 +1,6 @@
+import langs from "./src/_data/langs.js";
+import { isLive } from "./src/_includes/blog-data.js";
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
@@ -5,11 +8,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   // Blog collections, newest first. Drafts are hidden from the live site.
-  const live = (p) => !p.data.draft;
-  eleventyConfig.addCollection("posts_en", (api) =>
-    api.getFilteredByGlob("src/en/blog/*.md").filter(live).sort((a, b) => b.date - a.date));
-  eleventyConfig.addCollection("posts_ko", (api) =>
-    api.getFilteredByGlob("src/ko/blog/*.md").filter(live).sort((a, b) => b.date - a.date));
+  // Posts dated in the future stay hidden until that day.
+  const live = (p) => isLive(p.data.draft, p.date);
+  for (const { code } of langs) {
+    eleventyConfig.addCollection(`posts_${code}`, (api) =>
+      api.getFilteredByGlob(`src/${code}/blog/*.md`).filter(live).sort((a, b) => b.date - a.date));
+  }
   eleventyConfig.addCollection("all_posts", (api) =>
     api.getFilteredByGlob("src/*/blog/*.md").filter(live));
 
@@ -24,7 +28,7 @@ export default function (eleventyConfig) {
     (slugs || []).map((s) => (arr || []).find((p) => p.fileSlug === s)).filter(Boolean));
 
   eleventyConfig.addFilter("dateDisplay", (d, lang) =>
-    new Date(d).toLocaleDateString(lang === "ko" ? "ko-KR" : "en-GB",
+    new Date(d).toLocaleDateString(({ ko: "ko-KR", zh: "zh-CN", "zh-hant": "zh-TW", ja: "ja-JP", th: "th-TH", vi: "vi-VN", ru: "ru-RU", es: "es-ES" })[lang] || "en-GB",
       { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" }));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
@@ -42,10 +46,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("byCategory", (posts, key) => (posts || []).filter((p) => p.data.category === key));
   eleventyConfig.addFilter("topicLabel", (key, topics) => ((topics || []).find((t) => t.key === key) || {}).t || key || "");
   eleventyConfig.addFilter("langName", (langs, code) => (langs.find((l) => l.code === code) || {}).name || code);
+  eleventyConfig.addFilter("brandText", (list, lang) => " " + (list || []).map((b) => `${b.name} (${b.d[lang]}): ${b.url}`).join(" / "));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path, base).href);
-  eleventyConfig.addFilter("readingTime", (content) => {
+  eleventyConfig.addFilter("readingTime", (content, lang) => {
     const text = String(content || "").replace(/<[^>]+>/g, " ");
+    // Chinese, Japanese and Thai are written without spaces, so count characters instead of words.
+    const perMin = { zh: 400, "zh-hant": 400, ja: 500, th: 900 }[lang];
+    if (perMin) return Math.max(1, Math.round(text.replace(/\s+/g, "").length / perMin));
     const words = text.split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 200));
   });

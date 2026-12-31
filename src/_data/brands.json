@@ -1,0 +1,62 @@
+[
+  {
+    "name": "UNCOMMON EYEWEAR",
+    "url": "https://ucmeyewear.com/",
+    "d": {
+      "en": "our main line of glasses and sunglasses",
+      "ko": "대표 안경테·선글라스",
+      "zh": "主打眼镜架与太阳镜",
+      "zh-hant": "主要鏡框與太陽眼鏡",
+      "ja": "メインのメガネ・サングラス",
+      "th": "แว่นตาและแว่นกันแดดแบรนด์หลัก",
+      "vi": "dòng gọng kính và kính râm chính",
+      "ru": "основная линия оправ и солнцезащитных очков",
+      "es": "nuestra línea principal de gafas y gafas de sol"
+    }
+  },
+  {
+    "name": "美完鏡 (Miwangyeong)",
+    "url": "https://www.miwangyeong.com/",
+    "d": {
+      "en": "premium line",
+      "ko": "미완경 · 프리미엄 라인",
+      "zh": "高端系列",
+      "zh-hant": "高級系列",
+      "ja": "プレミアムライン",
+      "th": "ไลน์พรีเมียม",
+      "vi": "dòng cao cấp",
+      "ru": "премиальная линия",
+      "es": "línea premium"
+    }
+  },
+  {
+    "name": "PROGRESS",
+    "url": "https://www.everydayinprogress.com/",
+    "d": {
+      "en": "sports eyewear",
+      "ko": "스포츠 고글",
+      "zh": "运动眼镜",
+      "zh-hant": "運動眼鏡",
+      "ja": "スポーツ用アイウェア",
+      "th": "แว่นกีฬา",
+      "vi": "kính thể thao",
+      "ru": "спортивные очки",
+      "es": "gafas deportivas"
+    }
+  },
+  {
+    "name": "UNCOMMON KIDS",
+    "url": "https://www.ucmkids.com/",
+    "d": {
+      "en": "children's glasses",
+      "ko": "어린이 안경",
+      "zh": "儿童眼镜",
+      "zh-hant": "兒童眼鏡",
+      "ja": "子ども用メガネ",
+      "th": "แว่นเด็ก",
+      "vi": "kính trẻ em",
+      "ru": "детские очки",
+      "es": "gafas infantiles"
+    }
+  }
+]

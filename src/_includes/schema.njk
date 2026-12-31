@@ -117,7 +117,7 @@
   "image": (image | absUrl(site.url)) if image else (base + "/images/og-default.jpg"),
   "datePublished": page.date | isoDate,
   "dateModified": (updated or page.date) | isoDate,
-  "inLanguage": lang,
+  "inLanguage": i18n[lang].htmlLang or lang,
   "mainEntityOfPage": pageUrl,
   "author": { "@id": base + "/#optician" },
   "publisher": { "@id": base + "/#store" }
@@ -126,7 +126,7 @@
 
 {#- Breadcrumbs for articles and service pages -#}
 {%- if ogType == "article" or serviceFaq -%}
-{%- set homeName = "Home" if lang == "en" else "홈" -%}
+{%- set homeName = "Home" if lang == "en" else ("홈" if lang == "ko" else i18n[lang].dir.homeLabel) -%}
 {%- set crumbs = [{ "@type": "ListItem", "position": 1, "name": homeName, "item": (i18n[lang].home | absUrl(site.url)) }] -%}
 {%- if ogType == "article" and caseNote -%}
 {%- set _x = crumbs.push({ "@type": "ListItem", "position": 2, "name": i18n[lang].cases.indexTitle, "item": (i18n[lang].casesUrl | absUrl(site.url)) }) -%}
@@ -144,7 +144,7 @@
 {%- set faqSource = serviceFaq if serviceFaq else (i18n[lang].faq.items if faqSchema else []) -%}
 {%- if faqSource.length -%}
 {%- set faqItems = [] -%}
-{%- for f in faqSource -%}{%- set _x = faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }) -%}{%- endfor -%}
+{%- for f in faqSource -%}{%- set _x = faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a + (brands | brandText(lang) if f.brands else "") } }) -%}{%- endfor -%}
 {%- set _x = graph.push({ "@type": "FAQPage", "@id": pageUrl + "#faq", "mainEntity": faqItems }) -%}
 {%- endif -%}
 

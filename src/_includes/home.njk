@@ -22,7 +22,7 @@ worldPath: ""
   {%- endif -%}
 {%- endif -%}
 {%- set ext = 'target="_blank" rel="noopener"' -%}
-{%- set posts = collections.posts_en if lang == "en" else collections.posts_ko -%}
+{%- set posts = collections["posts_" + lang] -%}
 {%- set stepIcons = [
   '<svg viewBox="0 0 48 48"><path d="M6 10h24v14H16l-6 5v-5H6z"/><path d="M34 18h8v14h-4v5l-6-5H22v-4"/></svg>',
   '<svg viewBox="0 0 48 48"><path d="M3 24s8-12 21-12 21 12 21 12-8 12-21 12S3 24 3 24z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1.5"/></svg>',
@@ -114,7 +114,14 @@ worldPath: ""
       {%- for f in t.faq.items %}
       <details>
         <summary>{{ f.q }}</summary>
-        <p>{{ f.a }}{% if f.url %} <a href="{{ f.url }}">{{ f.link }}</a>{% endif %}</p>
+        <p>{{ f.a }}{% if f.url %} <a href="{{ f.url }}"{% if f.url.startsWith("http") %} target="_blank" rel="noopener"{% endif %}>{{ f.link }}</a>{% endif %}</p>
+        {%- if f.brands %}
+        <ul class="brand-links">
+          {%- for b in brands %}
+          <li><a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.name }}</a><span>{{ b.d[lang] }}</span></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
       </details>
       {%- endfor %}
     </div>
@@ -267,7 +274,7 @@ worldPath: ""
 </section>
 
 {# ---------- TOPICS ---------- #}
-{%- if t.topics %}
+{%- if t.topics and t.topics.title %}
 <section class="section" id="topics">
   <div class="wrap split">
     <div>

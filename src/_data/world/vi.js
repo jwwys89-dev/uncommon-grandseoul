@@ -129,8 +129,15 @@ export default {
         "link": "Đường đi từ bãi xe"
       },
       {
-        "q": "Có thể lắp tròng vào gọng tôi mang đến không?",
-        "a": "Thường là được, tùy hình dáng và tình trạng gọng. Hãy mang đến để chúng tôi kiểm tra trước. Đo mắt và chỉnh kính miễn phí khi bạn mua tròng tại tiệm."
+        "q": "Tiệm bán những loại gọng kính nào?",
+        "a": "Chúng tôi bán gọng của Uncommon Eyewear và các thương hiệu cùng nhà. Bạn có thể xem trước kiểu dáng trên trang web của từng thương hiệu. Nếu đã chọn được mẫu, hãy hỏi trước khi đến để chúng tôi kiểm tra tiệm có sẵn không.",
+        "brands": true
+      },
+      {
+        "q": "Gọng không mua ở tiệm thì có cắt tròng và chỉnh kính được không?",
+        "a": "Tất nhiên là được. Trước hết chúng tôi kiểm tra cấu trúc và tình trạng gọng. Không có đơn kính cũng không sao: chúng tôi đo mắt và xác định độ chính xác ngay tại tiệm (trẻ từ 6 tuổi trở xuống cần đơn của bác sĩ mắt). Nếu có đơn, hãy mang theo; dù đã có đơn mà bạn muốn đo lại, chúng tôi vẫn sẵn lòng. Sau đó chúng tôi chỉnh gọng thật kỹ theo khuôn mặt để kính không tuột cũng không ép quá chặt. Có lẽ đây là kiểu chỉnh kính bạn chưa từng trải nghiệm ở bất kỳ tiệm kính nào trên thế giới. Đo mắt và chỉnh kính miễn phí khi bạn mua tròng tại tiệm. Muốn biết chính xác chỉnh kính là gì:",
+        "url": "https://youtu.be/Es-uJSFeT3U",
+        "link": "xem video này (phụ đề tiếng Anh)"
       },
       {
         "q": "Tiệm có chỉnh kính mua ở nơi khác không?",

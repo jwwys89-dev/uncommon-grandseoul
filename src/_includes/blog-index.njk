@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 {%- set t = i18n[lang] -%}
-{%- set posts = collections.posts_en if lang == "en" else collections.posts_ko -%}
+{%- set posts = collections["posts_" + lang] -%}
 <section class="section page-head">
   <div class="wrap split">
     <div>

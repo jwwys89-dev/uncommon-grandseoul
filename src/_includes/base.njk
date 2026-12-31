@@ -29,7 +29,14 @@
   {%- if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
   {%- if site.naver_site_verification %}<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">{% endif %}
   {%- if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
-  {%- if altEn and altKo %}
+  {%- if alts and alts.length > 1 %}
+  {%- for a in alts %}
+  <link rel="alternate" hreflang="{{ a.tag }}" href="{{ a.url | absUrl(site.url) }}">
+  {%- endfor %}
+  {%- if altEn %}
+  <link rel="alternate" hreflang="x-default" href="{{ altEn | absUrl(site.url) }}">
+  {%- endif %}
+  {%- elif altEn and altKo %}
   <link rel="alternate" hreflang="en" href="{{ altEn | absUrl(site.url) }}">
   <link rel="alternate" hreflang="ko" href="{{ altKo | absUrl(site.url) }}">
   {%- if worldPath is defined %}{% for l in langs %}{% if l.code != "en" and l.code != "ko" %}
@@ -81,7 +88,7 @@
           <summary aria-label="{{ t.ui.language if t.ui else ('Language' if lang == 'en' else '언어') }}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>{{ langs | langName(lang) }}</span></summary>
           <ul>
             {%- for l in langs %}
-            {%- if l.code == "en" %}{% set lh = altEn or "/" %}{% elif l.code == "ko" %}{% set lh = switchKo or altKo or "/ko/" %}{% else %}{% set lh = l.home + (worldPath or "") %}{% endif %}
+            {%- if l.code == "en" %}{% set lh = altEn or "/" %}{% elif l.code == "ko" %}{% set lh = switchKo or altKo or "/ko/" %}{% else %}{% set lh = l.home + (worldPath or "") %}{% endif %}{% for a in alts %}{% if a.code == l.code %}{% set lh = a.url %}{% endif %}{% endfor %}
             <li><a href="{{ page.url if l.code == lang else lh }}" hreflang="{{ l.tag }}" lang="{{ l.tag }}"{% if l.code == lang %} aria-current="true"{% endif %}>{{ l.name }}</a></li>
             {%- endfor %}
           </ul>

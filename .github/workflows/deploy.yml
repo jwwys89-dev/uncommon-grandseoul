@@ -2,6 +2,9 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Every day at 09:17 Seoul time: publishes blog posts whose date has come.
+    - cron: "17 0 * * *"
   workflow_dispatch:
 permissions:
   contents: read

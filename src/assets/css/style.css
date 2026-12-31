@@ -692,3 +692,16 @@ button.book-row { width: 100%; font: inherit; font-weight: 700; color: inherit; 
 .book-row small { display: block; margin-top: 4px; font-size: .84rem; font-weight: 500; line-height: 1.5; color: var(--ink-soft); }
 /* A phone cannot scan its own screen, so the code is for larger screens only */
 @media (max-width: 960px) { .wechat-qr { display: none; } }
+
+/* FAQ: brand list */
+.brand-links { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.brand-links li { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.brand-links a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.brand-links span { opacity: .7; }
+
+/* Photos inside an article */
+.post-photo { margin: 28px 0; }
+.post-photo img { width: 100%; height: auto; display: block; }
+.post-photo.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.post-photo.pair figcaption { grid-column: 1 / -1; }
+.post-photo.tall img { max-width: 480px; }
