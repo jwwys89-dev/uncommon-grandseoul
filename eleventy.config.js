@@ -2,6 +2,15 @@ import langs from "./src/_data/langs.js";
 import { isLive } from "./src/_includes/blog-data.js";
 
 export default function (eleventyConfig) {
+  // KakaoTalk posts the referring page into the chat as "이전 페이지" with a preview card. Browsers
+  // send only the domain by default, so the card showed the English home page. Send the full
+  // address on KakaoTalk channel links so the card shows the Korean page the customer came from.
+  eleventyConfig.addTransform("kakaoFullReferrer", function (content) {
+    if (!String(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/<a\b[^>]*href="https?:\/\/pf\.kakao\.com\/[^>]*>/g, (tag) =>
+      tag.replace(/>$/, ' referrerpolicy="no-referrer-when-downgrade">'));
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
